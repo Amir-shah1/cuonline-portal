@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — COMSATS CuOnline (Abbottabad)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/portal.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+
+    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+      <div class="offcanvas-header border-bottom border-light border-opacity-15">
+        <div class="d-flex align-items-center gap-2">
+          <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
+          <div>
+            <div class="brand-title">COMSATS CuOnline</div>
+            <div class="brand-sub">Abbottabad Campus • SIS</div>
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body p-0" id="mobileDrawerBody"></div>
+    </div>
+
+    <div class="app-main">
+      <div id="topbarMount"></div>
+
+      <main class="app-content">
+        <div class="row g-3 mb-3">
+          <div class="col-6 col-md-3">
+            <div class="kpi-cell">
+              <div class="kpi-label">Cumulative GPA</div>
+              <div class="kpi-value num-tabular" id="kpiCgpa">3.52</div>
+              <div class="kpi-note num-tabular">36 total courses recorded</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="kpi-cell">
+              <div class="kpi-label">Registered Courses</div>
+              <div class="kpi-value num-tabular" id="kpiRegCourses">8</div>
+              <div class="kpi-note">Active enrollment · BCS-6A</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="kpi-cell">
+              <div class="kpi-label">Pending Assignments</div>
+              <div class="kpi-value num-tabular status-warn" id="kpiPending">3</div>
+              <div class="kpi-note"><a href="course-portal.html" class="text-decoration-none">Open pending list</a></div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="kpi-cell">
+              <div class="kpi-label">Outstanding Dues</div>
+              <div class="kpi-value num-tabular status-ok" id="kpiDues">PKR 0.00</div>
+              <div class="kpi-note">Semester fee up to date</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-lg-6">
+            <div class="panel h-100">
+              <div class="panel-header">
+                <h2 class="panel-title">Course Attendance — Overall (%)</h2>
+                <span class="small text-secondary num-tabular">Min: 75%</span>
+              </div>
+              <div class="panel-body">
+                <div class="chart-box">
+                  <canvas id="overallAttendanceChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="panel h-100">
+              <div class="panel-header">
+                <h2 class="panel-title">Session Performance</h2>
+                <span class="small text-secondary">Hover a bar to view subject</span>
+              </div>
+              <div class="panel-body">
+                <div class="chart-box">
+                  <canvas id="sessionPerformanceChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-7">
+            <div class="panel h-100">
+              <div class="panel-header">
+                <h2 class="panel-title">Semester GPA Progression</h2>
+                <span class="small text-secondary num-tabular">4.00 Scale</span>
+              </div>
+              <div class="panel-body">
+                <div class="chart-box">
+                  <canvas id="semesterGpaChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="panel h-100">
+              <div class="panel-header">
+                <h2 class="panel-title">Student Record Summary</h2>
+              </div>
+              <div class="panel-body">
+                <dl class="row mb-0 small num-tabular">
+                  <dt class="col-5 text-secondary fw-normal">Father Name</dt>
+                  <dd class="col-7 mb-2" id="metaFather"></dd>
+                  <dt class="col-5 text-secondary fw-normal">Program</dt>
+                  <dd class="col-7 mb-2" id="metaProgram"></dd>
+                  <dt class="col-5 text-secondary fw-normal">Date of Birth</dt>
+                  <dd class="col-7 mb-2" id="metaDob"></dd>
+                  <dt class="col-5 text-secondary fw-normal">CNIC</dt>
+                  <dd class="col-7 mb-2" id="metaCnic"></dd>
+                  <dt class="col-5 text-secondary fw-normal">Thesis Title</dt>
+                  <dd class="col-7 mb-0" id="metaThesis"></dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/shell.js"></script>
+  <script>
+    renderPortalShell("Dashboard", "dashboard");
+
+    const s = PORTAL_DATA.student;
+    document.getElementById("kpiCgpa").textContent = PORTAL_DATA.kpis.cgpa;
+    document.getElementById("kpiRegCourses").textContent = s.registeredCourses;
+    document.getElementById("kpiPending").textContent = PORTAL_DATA.kpis.pendingAssignments;
+    document.getElementById("kpiDues").textContent = PORTAL_DATA.kpis.outstandingDues;
+
+    document.getElementById("metaFather").textContent = s.fatherName;
+    document.getElementById("metaProgram").textContent = s.program;
+    document.getElementById("metaDob").textContent = s.dob;
+    document.getElementById("metaCnic").textContent = s.cnic;
+    document.getElementById("metaThesis").textContent = s.thesisTitle;
+
+    const gridColor = "#d6dde6";
+    const tickColor = "#435060";
+
+    const verticalCourseLabelPlugin = {
+      id: "verticalCourseLabelPlugin",
+      afterDatasetsDraw(chart) {
+        const { ctx } = chart;
+        const meta = chart.getDatasetMeta(0);
+        const courses = PORTAL_DATA.overallAttendance.courses;
+
+        meta.data.forEach((bar, i) => {
+          const text = courses[i];
+          const topY = bar.y;
+          const bottomY = bar.base;
+          const barHeight = bottomY - topY;
+          if (barHeight < 24) return;
+
+          ctx.save();
+          ctx.translate(bar.x, bottomY - 10);
+          ctx.rotate(-Math.PI / 2);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "500 10.5px Inter, -apple-system, sans-serif";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(text, 0, 0, barHeight - 16);
+          ctx.restore();
+        });
+      }
+    };
+
+    new Chart(document.getElementById("overallAttendanceChart"), {
+      type: "bar",
+      plugins: [verticalCourseLabelPlugin],
+      data: {
+        labels: PORTAL_DATA.overallAttendance.labels,
+        datasets: [{
+          label: "Attendance %",
+          data: PORTAL_DATA.overallAttendance.values,
+          backgroundColor: "#19589c",
+          borderRadius: 3,
+          maxBarThickness: 44
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${PORTAL_DATA.overallAttendance.courses[ctx.dataIndex]}: ${ctx.parsed.y}%`
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: tickColor } },
+          y: { min: 0, max: 100, grid: { color: gridColor }, ticks: { color: tickColor } }
+        }
+      }
+    });
+
+    const sessionBarColors = ["#19589c", "#2d1b69", "#15657a", "#3b6e8c", "#5a4b81", "#991b1b"];
+    const sessions = PORTAL_DATA.sessionPerformance.sessions;
+    const maxPerSession = Math.max(...sessions.map(sec =>
+      PORTAL_DATA.sessionPerformance.items.filter(item => item.session === sec).length
+    ));
+
+    const sessionDatasets = Array.from({ length: maxPerSession }, (_, slotIdx) => {
+      const slotItems = sessions.map(sec =>
+        PORTAL_DATA.sessionPerformance.items.filter(item => item.session === sec)[slotIdx] || null
+      );
+      return {
+        label: `Subject ${slotIdx + 1}`,
+        data: slotItems.map(item => item ? item.score : null),
+        metaItems: slotItems,
+        backgroundColor: sessionBarColors[slotIdx % sessionBarColors.length],
+        borderRadius: 2,
+        maxBarThickness: 14
+      };
+    });
+
+    new Chart(document.getElementById("sessionPerformanceChart"), {
+      type: "bar",
+      data: {
+        labels: sessions,
+        datasets: sessionDatasets
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              title: (items) => `Session: ${items[0].label}`,
+              label: (ctx) => {
+                const info = ctx.dataset.metaItems[ctx.dataIndex];
+                if (!info) return null;
+                return `${info.subject}: ${info.score}%`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: tickColor } },
+          y: { min: 0, max: 100, grid: { color: gridColor }, ticks: { color: tickColor } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById("semesterGpaChart"), {
+      type: "line",
+      data: {
+        labels: PORTAL_DATA.semesterGpa.labels,
+        datasets: [{
+          label: "SGPA",
+          data: PORTAL_DATA.semesterGpa.values,
+          borderColor: "#19589c",
+          backgroundColor: "rgba(25, 88, 156, 0.1)",
+          borderWidth: 2,
+          pointBackgroundColor: "#2d1b69",
+          pointRadius: 3.5,
+          fill: true,
+          tension: 0.15
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: tickColor } },
+          y: { min: 0, max: 4, grid: { color: gridColor }, ticks: { color: tickColor } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

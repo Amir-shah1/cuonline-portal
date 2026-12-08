@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam Entry Coupon — COMSATS CuOnline (Abbottabad)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/portal.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+
+    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+      <div class="offcanvas-header border-bottom border-light border-opacity-15">
+        <div class="d-flex align-items-center gap-2">
+          <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
+          <div>
+            <div class="brand-title">COMSATS CuOnline</div>
+            <div class="brand-sub">Abbottabad Campus • SIS</div>
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body p-0" id="mobileDrawerBody"></div>
+    </div>
+
+    <div class="app-main">
+      <div id="topbarMount"></div>
+
+      <main class="app-content">
+        <div class="d-flex justify-content-end mb-3 ecard-actions">
+          <button type="button" class="btn btn-sm btn-primary" style="background-color: var(--brand-blue); border-color: var(--brand-blue);" onclick="window.print()">
+            <i class="bi bi-printer me-1"></i>Print Exam Entry Coupon
+          </button>
+        </div>
+
+        <div class="coupon-sheet num-tabular">
+          <div class="coupon-topbar">
+            <span>COMSATS University Islamabad, Abbottabad Campus</span>
+            <span>EntryCouponWithQR</span>
+          </div>
+
+          <div class="text-center fw-bold small mb-2" id="couponSessionHeading"></div>
+
+          <div class="coupon-header">
+            <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="coupon-logo" />
+            <div class="text-center">
+              <div class="fs-5 fw-bold" style="color: var(--brand-indigo);">COMSATS University Islamabad</div>
+              <div class="fw-semibold" style="color: var(--brand-blue);">Abbottabad Campus</div>
+              <div class="small fw-semibold text-secondary mt-1" id="couponExamLabel"></div>
+            </div>
+            <img src="assets/student-photo.jpg" alt="Student Photo" class="coupon-photo" onerror="this.style.background='#e2e8f0'" />
+          </div>
+
+          <canvas id="couponQrCanvas" width="88" height="88" class="coupon-qr"></canvas>
+
+          <div class="row small mb-3">
+            <div class="col-4 text-secondary fw-semibold">RegNo:</div>
+            <div class="col-8 fw-semibold" id="couponRegNo"></div>
+            <div class="col-4 text-secondary fw-semibold">Name:</div>
+            <div class="col-8 fw-semibold" id="couponStudentName"></div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-bordered coupon-table mb-1">
+              <thead>
+                <tr>
+                  <th>S#</th>
+                  <th>Subject</th>
+                  <th>Teacher</th>
+                  <th>Date</th>
+                  <th>Day</th>
+                  <th>Time</th>
+                  <th>Venue</th>
+                  <th>Seat#</th>
+                </tr>
+              </thead>
+              <tbody id="couponSubjectBody"></tbody>
+            </table>
+          </div>
+
+          <div class="text-center small text-secondary mb-3">
+            Contact exam section for the correction of Name, Father Name and DoB till the end of final exams.
+          </div>
+
+          <div class="text-end">
+            <div class="d-inline-block text-center small">
+              <div class="coupon-sig-line"></div>
+              <div class="fw-semibold">Asst. Controller of Exams</div>
+            </div>
+          </div>
+
+          <hr class="my-3" />
+
+          <div class="text-center fw-semibold small mb-2">Exam Instructions</div>
+          <ul class="small text-secondary mb-0 ps-3" id="couponInstructionsList"></ul>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/shell.js"></script>
+  <script>
+    renderPortalShell("Exam Entry Coupon", "coupon");
+
+    const s = PORTAL_DATA.student;
+    const ec = PORTAL_DATA.entryCoupon;
+
+    document.getElementById("couponSessionHeading").textContent = ec.sessionHeading;
+    document.getElementById("couponExamLabel").textContent = ec.examLabel;
+    document.getElementById("couponRegNo").textContent = s.rollNo;
+    document.getElementById("couponStudentName").textContent = `${s.name} S/O ${s.fatherName}`;
+
+    document.getElementById("couponSubjectBody").innerHTML = ec.subjects.map(item => `
+      <tr>
+        <td>${item.sn}</td>
+        <td>${item.subject}</td>
+        <td>${item.teacher}</td>
+        <td>${item.date}</td>
+        <td>${item.day}</td>
+        <td>${item.time}</td>
+        <td>${item.venue}</td>
+        <td>${item.seat}</td>
+      </tr>
+    `).join("");
+
+    document.getElementById("couponInstructionsList").innerHTML = ec.instructions
+      .map(text => `<li class="mb-1">${text}</li>`)
+      .join("");
+
+    const canvas = document.getElementById("couponQrCanvas");
+    const ctx = canvas.getContext("2d");
+    const cells = 21;
+    const size = canvas.width;
+    const cell = Math.floor(size / cells);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, size, size);
+
+    function drawFinder(ox, oy) {
+      ctx.fillStyle = "#121a24";
+      ctx.fillRect(ox * cell, oy * cell, 7 * cell, 7 * cell);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect((ox + 1) * cell, (oy + 1) * cell, 5 * cell, 5 * cell);
+      ctx.fillStyle = "#121a24";
+      ctx.fillRect((ox + 2) * cell, (oy + 2) * cell, 3 * cell, 3 * cell);
+    }
+
+    drawFinder(0, 0);
+    drawFinder(cells - 7, 0);
+    drawFinder(0, cells - 7);
+
+    let seed = 0;
+    const payload = `${s.rollNo}|${s.name}|${ec.examLabel}`;
+    for (let i = 0; i < payload.length; i++) {
+      seed = (seed * 31 + payload.charCodeAt(i)) >>> 0;
+    }
+
+    ctx.fillStyle = "#121a24";
+    for (let r = 0; r < cells; r++) {
+      for (let c = 0; c < cells; c++) {
+        const inTopLeft = r < 8 && c < 8;
+        const inTopRight = r < 8 && c >= cells - 8;
+        const inBottomLeft = r >= cells - 8 && c < 8;
+        if (inTopLeft || inTopRight || inBottomLeft) continue;
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        if ((seed >>> 30) % 2 === 0) {
+          ctx.fillRect(c * cell, r * cell, cell, cell);
+        }
+      }
+    }
+  </script>
+</body>
+</html>
