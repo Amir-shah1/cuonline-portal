@@ -273,5 +273,280 @@ const PORTAL_DATA = {
       "Mobile phones, smart watches, electronic devices, books, and any other helping material are strictly prohibited in the examination hall. If found in possession of any student during the paper/exam, the devices/gadgets will be confiscated and sent to the Unfair Means Committee.",
       "Students shall leave belongings outside the Examination Hall at their own risk. Any student found in any illegal activity will be dealt with severely as per CUI Rules and Regulations."
     ]
+  },
+  coursesModule: {
+    summary: [
+      { sn: 1, title: "HCI and Computer Graphics", className: "BCS 6 A", faculty: "Faiza Hameed", lectures: 52, p: 48, a: 4, thyPct: "88%", labPct: "96%" },
+      { sn: 2, title: "Introduction to Computer Architecture", className: "BCS 6 A", faculty: "Muhammad Aftab", lectures: 48, p: 42, a: 6, thyPct: "100%", labPct: "77%" },
+      { sn: 3, title: "Linear Algebra", className: "BCS 6 A", faculty: "Zahoor Muhammad", lectures: 12, p: 11, a: 1, thyPct: "92%", labPct: "N/A" },
+      { sn: 4, title: "Machine Learning Fundamentals", className: "BCS 6 A", faculty: "Dr. Ahmad Khan", lectures: 50, p: 43, a: 7, thyPct: "97%", labPct: "71%" },
+      { sn: 5, title: "Mobile Application Development", className: "BCS 6 A", faculty: "Dr. Jawad Khan", lectures: 43, p: 40, a: 3, thyPct: "96%", labPct: "89%" },
+      { sn: 6, title: "Seerah of Holy Prophet S.A.W.", className: "BCS 6 A", faculty: "Virtual", lectures: 0, p: 0, a: 0, thyPct: "N/A", labPct: "N/A" },
+      { sn: 7, title: "Theory of Automata", className: "BCS 5 Rep", faculty: "Laiba Noor", lectures: 26, p: 24, a: 2, thyPct: "92%", labPct: "N/A" },
+      { sn: 8, title: "Understanding Quran", className: "BCS 7 B", faculty: "Virtual", lectures: 0, p: 0, a: 0, thyPct: "N/A", labPct: "N/A" }
+    ],
+    proceedingsByCourse: {
+      "HCI and Computer Graphics": {
+        faculty: "Faiza Hameed",
+        totalClasses: 52,
+        presents: 48,
+        absents: 4,
+        percentage: 92,
+        logs: [
+          { lec: 52, date: "Friday, Dec 04, 2026", topic: "lab task 11", status: "P" },
+          { lec: 51, date: "Friday, Dec 04, 2026", topic: "lab task 11", status: "P" },
+          { lec: 50, date: "Wednesday, Dec 02, 2026", topic: "A/B testing", status: "P" },
+          { lec: 49, date: "Tuesday, Dec 01, 2026", topic: "Analytics", status: "P" },
+          { lec: 48, date: "Monday, Nov 30, 2026", topic: "lecture", status: "P" },
+          { lec: 47, date: "Friday, Nov 27, 2026", topic: "Lab task 9", status: "P" },
+          { lec: 46, date: "Friday, Nov 27, 2026", topic: "Lab task 9", status: "P" },
+          { lec: 45, date: "Wednesday, Nov 26, 2026", topic: "Controlled Experiment", status: "P" },
+          { lec: 44, date: "Tuesday, Nov 24, 2026", topic: "Evaluation with user", status: "P" },
+          { lec: 43, date: "Friday, Nov 20, 2026", topic: "Student Week", status: "P" },
+          { lec: 42, date: "Friday, Nov 20, 2026", topic: "Student Week", status: "P" },
+          { lec: 41, date: "Wednesday, Nov 18, 2026", topic: "Student Week", status: "P" },
+          { lec: 40, date: "Tuesday, Nov 17, 2026", topic: "Student Week", status: "P" },
+          { lec: 39, date: "Friday, Nov 13, 2026", topic: "lab task 8", status: "P" },
+          { lec: 38, date: "Friday, Nov 13, 2026", topic: "lab task 8", status: "P" },
+          { lec: 37, date: "Wednesday, Nov 11, 2026", topic: "Evaluation without Users, Heuristic Evaluation, Cognitive and Walkthrough", status: "A" },
+          { lec: 36, date: "Friday, Nov 06, 2026", topic: "Mid Term Exam", status: "P" },
+          { lec: 35, date: "Friday, Nov 06, 2026", topic: "Mid Term Exam", status: "P" },
+          { lec: 34, date: "Wednesday, Nov 04, 2026", topic: "Mid Term Exam", status: "P" },
+          { lec: 33, date: "Tuesday, Nov 03, 2026", topic: "Mid Term Exam", status: "P" },
+          { lec: 32, date: "Friday, Oct 30, 2026", topic: "Lab mid", status: "P" },
+          { lec: 31, date: "Friday, Oct 30, 2026", topic: "Lab mid", status: "P" },
+          { lec: 30, date: "Wednesday, Oct 28, 2026", topic: "Agile UX, Design Patterns, and Data Visualization", status: "A" },
+          { lec: 29, date: "Tuesday, Oct 27, 2026", topic: "Prototyping Types & Techniques", status: "P" },
+          { lec: 28, date: "Friday, Oct 23, 2026", topic: "lab assignment 1", status: "P" },
+          { lec: 27, date: "Friday, Oct 23, 2026", topic: "Lab assignment 1", status: "P" },
+          { lec: 26, date: "Wednesday, Oct 21, 2026", topic: "Principles of GUIs, Elements of Visual Design, and User Interface Standards", status: "P" },
+          { lec: 25, date: "Tuesday, Oct 20, 2026", topic: "lecture", status: "P" },
+          { lec: 24, date: "Friday, Oct 16, 2026", topic: "Lab task 6 and quiz 2", status: "P" },
+          { lec: 23, date: "Friday, Oct 16, 2026", topic: "Lab task 6 and quiz 2", status: "P" },
+          { lec: 22, date: "Wednesday, Oct 14, 2026", topic: "Scenarios: Writing Scenarios, and Extracting Requirements", status: "P" },
+          { lec: 21, date: "Tuesday, Oct 13, 2026", topic: "Personas: Persona Creation, and Types of Personas", status: "A" },
+          { lec: 20, date: "Friday, Oct 09, 2026", topic: "lab task 5", status: "P" },
+          { lec: 19, date: "Friday, Oct 09, 2026", topic: "lab task 5", status: "P" },
+          { lec: 18, date: "Wednesday, Oct 07, 2026", topic: "Quantitative & Qualitative Data, and Analysis of Data", status: "P" },
+          { lec: 17, date: "Tuesday, Oct 06, 2026", topic: "Quantitative & Qualitative Data, and Analysis of Data", status: "P" },
+          { lec: 16, date: "Friday, Oct 02, 2026", topic: "lab task 4", status: "P" },
+          { lec: 15, date: "Friday, Oct 02, 2026", topic: "lab task 4", status: "A" },
+          { lec: 14, date: "Wednesday, Sep 30, 2026", topic: "quiz 1", status: "P" },
+          { lec: 13, date: "Tuesday, Sep 29, 2026", topic: "Data Gathering Techniques: Interviews, Focus Groups", status: "P" },
+          { lec: 12, date: "Friday, Sep 25, 2026", topic: "lab task 3", status: "P" },
+          { lec: 11, date: "Friday, Sep 25, 2026", topic: "lab task 3", status: "P" },
+          { lec: 10, date: "Wednesday, Sep 23, 2026", topic: "Universal Design: Accessibility and Design for Different Age Groups", status: "P" },
+          { lec: 9, date: "Tuesday, Sep 22, 2026", topic: "PACT Analysis: People, Activities, Context, and Technologies", status: "P" },
+          { lec: 8, date: "Friday, Sep 18, 2026", topic: "lab task 2", status: "P" },
+          { lec: 7, date: "Friday, Sep 18, 2026", topic: "lab task 2", status: "P" },
+          { lec: 6, date: "Wednesday, Sep 16, 2026", topic: "Interface Metaphors & Interaction Types, and Paradigms", status: "P" },
+          { lec: 5, date: "Tuesday, Sep 15, 2026", topic: "conceptualizing and conceptual models", status: "P" },
+          { lec: 4, date: "Friday, Sep 11, 2026", topic: "Lab task 1", status: "P" },
+          { lec: 3, date: "Friday, Sep 11, 2026", topic: "lab task 1", status: "P" },
+          { lec: 2, date: "Wednesday, Sep 09, 2026", topic: "Usability & User Experience Goals, Process, and Evaluation Measures", status: "P" },
+          { lec: 1, date: "Tuesday, Sep 08, 2026", topic: "Introduction to HCI", status: "P" }
+        ]
+      }
+    },
+    marksByCourse: {
+      "HCI and Computer Graphics (2+1)": {
+        faculty: "Faiza Hameed",
+        chartLabels: ["Assignment", "Lab Assignment", "MidTerm", "MidTerm Lab", "Quiz"],
+        chartValues: [90, 85, 85, 92.5, 76.92],
+        quiz: [
+          { sn: 1, date: "Oct 07, 2026", topic: "Quiz1", total: 10, obtained: 7, pct: 70 },
+          { sn: 2, date: "Oct 21, 2026", topic: "Quiz2", total: 13, obtained: 10, pct: 76.92 },
+          { sn: "-", date: "-", topic: "-", total: 23, obtained: 17, pct: 73.91 },
+          { sn: "-", date: "-", topic: "Projected Obtained:", total: 15, obtained: 11.09, pct: 73.93 }
+        ],
+        assignments: [
+          { sn: 1, date: "Oct 05, 2026", topic: "Assign1", total: 10, obtained: 8, pct: 80 },
+          { sn: 2, date: "Oct 19, 2026", topic: "Assign2", total: 10, obtained: 8, pct: 80 },
+          { sn: "-", date: "-", topic: "-", total: 20, obtained: 16, pct: 80 },
+          { sn: "-", date: "-", topic: "Projected Obtained:", total: 10, obtained: 8, pct: 80 }
+        ],
+        midterm: [
+          { sn: 1, date: "Nov 02, 2026", topic: "MidTerm", total: 25, obtained: 21.5, pct: 86 },
+          { sn: "-", date: "-", topic: "-", total: 25, obtained: 21.5, pct: 86 },
+          { sn: "-", date: "-", topic: "Projected Obtained:", total: 25, obtained: 21.5, pct: 86 }
+        ],
+        labAssignments: [
+          { sn: 1, date: "Oct 23, 2026", topic: "LabAssign1", total: 10, obtained: 8.5, pct: 85 },
+          { sn: "-", date: "-", topic: "-", total: 10, obtained: 8.5, pct: 85 },
+          { sn: "-", date: "-", topic: "Projected Obtained:", total: 25, obtained: 21.25, pct: 85 }
+        ],
+        midtermLab: [
+          { sn: 1, date: "Oct 28, 2026", topic: "MidTerm Lab", total: 20, obtained: 18.5, pct: 92.5 },
+          { sn: "-", date: "-", topic: "-", total: 20, obtained: 18.5, pct: 92.5 },
+          { sn: "-", date: "-", topic: "Projected Obtained:", total: 25, obtained: 23.13, pct: 92.48 }
+        ],
+        formula: "Forecast = ((Theory Total / Theorycredits) + (Lab Total / Labcredits)) / ((Theorycredits + Labcredits))"
+      }
+    }
+  },
+
+  coursePortal: {
+    pendingAssignments: [
+      { sn: 1, course: "HCI and Computer Graphics", title: "Assignment 3 and 4", deadline: "Dec 10 ,2026 23:59" },
+      { sn: 2, course: "HCI and Computer Graphics", title: "Assignment 3", deadline: "Dec 09 ,2026 23:59" },
+      { sn: 3, course: "Machine Learning Fundamentals", title: "Assignment 3", deadline: "Dec 09 ,2026 23:59" }
+    ],
+    assignmentsSummary: [
+      { sn: 1, course: "HCI and Computer Graphics", title: "Assignment 3 and 4", startDate: "04 Dec,2026", deadline: "Dec 10 ,2026 23:59", submission: "Pending", status: "Open", canSubmit: true },
+      { sn: 2, course: "HCI and Computer Graphics", title: "Assignment 3", startDate: "25 Nov,2026", deadline: "Dec 09 ,2026 23:59", submission: "Pending", status: "Open", canSubmit: true },
+      { sn: 3, course: "Machine Learning Fundamentals", title: "Assignment 3", startDate: "30 Nov,2026", deadline: "Dec 09 ,2026 23:59", submission: "Pending", status: "Open", canSubmit: true },
+      { sn: 4, course: "HCI and Computer Graphics", title: "Lab task 10", startDate: "04 Dec,2026", deadline: "Dec 04 ,2026 12:00", submission: "Submitted", status: "Closed", canSubmit: true },
+      { sn: 5, course: "Introduction to Computer Architecture", title: "lab assignment 02", startDate: "03 Dec,2026", deadline: "Dec 03 ,2026 11:59", submission: "Submitted", status: "Closed", canSubmit: true },
+      { sn: 6, course: "HCI and Computer Graphics", title: "Lab 9", startDate: "27 Nov,2026", deadline: "Nov 27 ,2026 23:59", submission: "Submitted", status: "Closed", canSubmit: true },
+      { sn: 7, course: "Mobile Application Development", title: "Lab Mid term", startDate: "13 Nov,2026", deadline: "Nov 13 ,2026 23:59", submission: "Submitted", status: "Closed", canSubmit: true },
+      { sn: 8, course: "HCI and Computer Graphics", title: "Lab 8", startDate: "13 Nov,2026", deadline: "Nov 13 ,2026 12:00", submission: "Submitted", status: "Closed", canSubmit: true },
+      { sn: 9, course: "HCI and Computer Graphics", title: "Lab Mid", startDate: "30 Oct,2026", deadline: "Oct 30 ,2026 10:00", submission: "Submitted", status: "Closed", canSubmit: true },
+      { sn: 10, course: "Mobile Application Development", title: "Assignment 2", startDate: "19 Oct,2026", deadline: "Oct 23 ,2026 23:59", submission: "NotSubmitted", status: "Closed", canSubmit: false },
+      { sn: 11, course: "HCI and Computer Graphics", title: "Lab Assignment 1", startDate: "23 Oct,2026", deadline: "Oct 23 ,2026 12:00", submission: "Submitted", status: "Closed", canSubmit: true },
+      { sn: 12, course: "Theory of Automata", title: "Assignment 2", startDate: "18 Oct,2026", deadline: "Oct 20 ,2026 23:59", submission: "NotSubmitted", status: "Closed", canSubmit: false },
+      { sn: 13, course: "HCI and Computer Graphics", title: "Assignment 2", startDate: "12 Oct,2026", deadline: "Oct 19 ,2026 23:59", submission: "Submitted", status: "Closed", canSubmit: true },
+      { sn: 14, course: "Mobile Application Development", title: "Assignment 1", startDate: "15 Oct,2026", deadline: "Oct 19 ,2026 23:59", submission: "NotSubmitted", status: "Closed", canSubmit: false },
+      { sn: 15, course: "HCI and Computer Graphics", title: "Lab task 6", startDate: "16 Oct,2026", deadline: "Oct 16 ,2026 12:00", submission: "NotSubmitted", status: "Closed", canSubmit: false },
+      { sn: 16, course: "Machine Learning Fundamentals", title: "Assignment 2", startDate: "05 Oct,2026", deadline: "Oct 14 ,2026 23:59", submission: "NotSubmitted", status: "Closed", canSubmit: false },
+      { sn: 17, course: "Machine Learning Fundamentals", title: "Assignment 1", startDate: "01 Oct,2026", deadline: "Oct 14 ,2026 23:59", submission: "NotSubmitted", status: "Closed", canSubmit: false },
+      { sn: 18, course: "HCI and Computer Graphics", title: "Lab task 5", startDate: "09 Oct,2026", deadline: "Oct 09 ,2026 23:55", submission: "NotSubmitted", status: "Closed", canSubmit: false },
+      { sn: 19, course: "Theory of Automata", title: "Assignment 1", startDate: "05 Oct,2026", deadline: "Oct 07 ,2026 23:59", submission: "Submitted", status: "Closed", canSubmit: true },
+      { sn: 20, course: "HCI and Computer Graphics", title: "Assignment 1", startDate: "28 Sep,2026", deadline: "Oct 05 ,2026 23:59", submission: "Submitted", status: "Closed", canSubmit: true },
+      { sn: 21, course: "HCI and Computer Graphics", title: "Lab task 4", startDate: "02 Oct,2026", deadline: "Oct 02 ,2026 12:00", submission: "Submitted", status: "Closed", canSubmit: true },
+      { sn: 22, course: "HCI and Computer Graphics", title: "lab task 3", startDate: "25 Sep,2026", deadline: "Sep 25 ,2026 23:55", submission: "Submitted", status: "Closed", canSubmit: true },
+      { sn: 23, course: "Introduction to Computer Architecture", title: "Lab Assignment 01", startDate: "17 Sep,2026", deadline: "Sep 21 ,2026 23:59", submission: "Submitted", status: "Closed", canSubmit: true },
+      { sn: 24, course: "HCI and Computer Graphics", title: "lab task 2", startDate: "18 Sep,2026", deadline: "Sep 18 ,2026 12:00", submission: "Submitted", status: "Closed", canSubmit: true },
+      { sn: 25, course: "HCI and Computer Graphics", title: "Lab task 1", startDate: "11 Sep,2026", deadline: "Sep 11 ,2026 12:00", submission: "Submitted", status: "Closed", canSubmit: true },
+      { sn: 26, course: "Introduction to Computer Architecture", title: "lab task 1", startDate: "10 Sep,2026", deadline: "Sep 10 ,2026 11:59", submission: "Submitted", status: "Closed", canSubmit: true }
+    ],
+    contentsByCourse: {
+      "Machine Learning Fundamentals": [
+        { sn: 1, title: "K-means clustering", desc: "K-means clustering", date: "07 Dec,2026" },
+        { sn: 2, title: "Lab: Ensemble Learning", desc: "Lab: Ensemble Learning", date: "03 Dec,2026" },
+        { sn: 3, title: "Practice Questions SVM, Naive Bayes and Ensemble Learning", desc: "Practice Questions SVM, Naive Bayes and Ensemble Learning", date: "30 Nov,2026" },
+        { sn: 4, title: "Ensemble Learning (Slides)", desc: "Ensemble Learning (Slides)", date: "30 Nov,2026" },
+        { sn: 5, title: "Ensemble Learning (Notes)", desc: "Ensemble Learning (Notes)", date: "30 Nov,2026" },
+        { sn: 6, title: "SVM Lecture-notes", desc: "SVM Lecture-notes", date: "25 Nov,2026" },
+        { sn: 7, title: "SVM Lecture-Slides", desc: "SVM Lecture-Slides", date: "25 Nov,2026" },
+        { sn: 8, title: "Naive Bayes Classification", desc: "Naive Bayes Classification", date: "11 Nov,2026" },
+        { sn: 9, title: "Practice Questions: KNN+DT+EvalMetrics", desc: "Practice Questions: KNN+DT+EvalMetrics", date: "31 Oct,2026" },
+        { sn: 10, title: "Lab MidExam Preparation Materials", desc: "Lab MidExam Preparation Materials", date: "29 Oct,2026" },
+        { sn: 11, title: "Decision Trees (Regression)", desc: "Decision Trees (Regression)", date: "26 Oct,2026" },
+        { sn: 12, title: "Decision Trees (Classification)", desc: "Decision Trees (Classification)", date: "26 Oct,2026" },
+        { sn: 13, title: "K-NN", desc: "K-NN", date: "14 Oct,2026" },
+        { sn: 14, title: "Performance Metrics for classification and regression", desc: "Performance Metrics for classification and regression", date: "12 Oct,2026" },
+        { sn: 15, title: "Lab: ANN", desc: "Lab: ANN", date: "06 Oct,2026" },
+        { sn: 16, title: "Neural Networks", desc: "Neural Networks", date: "05 Oct,2026" },
+        { sn: 17, title: "Lab: Logistic Regression", desc: "Lab: Logistic Regression", date: "01 Oct,2026" },
+        { sn: 18, title: "Practice Questions: Linear and Logistic Regression", desc: "Practice Questions: Linear and Logistic Regression", date: "01 Oct,2026" },
+        { sn: 19, title: "Course Outlines", desc: "Course Outlines", date: "01 Oct,2026" },
+        { sn: 20, title: "Regularization", desc: "Regularization", date: "23 Sep,2026" },
+        { sn: 21, title: "Logistic Regression", desc: "Logistic Regression", date: "21 Sep,2026" },
+        { sn: 22, title: "Lab: Regression", desc: "Lab: Regression", date: "17 Sep,2026" },
+        { sn: 23, title: "Multi-variables linear regression", desc: "Multi-variables linear regression", date: "16 Sep,2026" },
+        { sn: 24, title: "One variable linear regression", desc: "One variable linear regression", date: "16 Sep,2026" },
+        { sn: 25, title: "Introduction to ML, types, applications and challenges", desc: "Introduction to ML, types, applications and challenges", date: "15 Sep,2026" },
+        { sn: 26, title: "Python Tutorial", desc: "https://www.w3schools.com/python/", date: "10 Sep,2026" }
+      ],
+      "HCI and Computer Graphics": [
+        { sn: 1, title: "A/B Testing & Controlled Experiments", desc: "Lecture slides and evaluation checklist", date: "02 Dec,2026" },
+        { sn: 2, title: "Visual Design & Prototyping Notes", desc: "UI layout principles and wireframe techniques", date: "27 Oct,2026" }
+      ]
+    },
+    mcqTests: [
+      { sn: 1, testTitle: "Quiz-4", courseTitle: "Information Security(CSC232 )", start: "Jul 14 ,2026 12:40 PM", end: "Jul 14 ,2026 12:45 PM" },
+      { sn: 2, testTitle: "quiz-3", courseTitle: "Information Security(CSC232 )", start: "Jul 07 ,2026 12:55 PM", end: "Jul 07 ,2026 1:00 PM" },
+      { sn: 3, testTitle: "Quiz-2", courseTitle: "Information Security(CSC232 )", start: "May 14 ,2026 12:50 PM", end: "May 14 ,2026 1:00 PM" },
+      { sn: 4, testTitle: "Quiz#1", courseTitle: "Information Security(CSC232 )", start: "Apr 28 ,2026 4:50 PM", end: "Apr 28 ,2026 4:57 PM" }
+    ],
+    subjectiveTestsEmptyMessage: "No Assignment Found For Registered Courses"
+  },
+
+  resultCard: {
+    gradeLabels: ["A", "A+", "B", "B+", "C", "C+", "D", "D+", "F"],
+    gradeCounts: [12, 1, 1, 3, 1, 1, 1, 1, 1],
+    semesters: [
+      {
+        title: "Result Semester: Spring 2024",
+        sgpa: "3.35",
+        status: "Good",
+        courses: [
+          { code: "CSC101", title: "Applications of Information and Communication Technologies", credit: "3", marks: "81", lg: "B+", gp: "3.33" },
+          { code: "CSC102", title: "Discrete Structures", credit: "3", marks: "88", lg: "A", gp: "4" },
+          { code: "HUM104", title: "Functional English", credit: "3", marks: "79", lg: "B+", gp: "3.33" },
+          { code: "HUM112", title: "Islamic Studies", credit: "2", marks: "86", lg: "A", gp: "4" },
+          { code: "HUM122", title: "Fundamentals of Psychology", credit: "3", marks: "79", lg: "B+", gp: "3.33" },
+          { code: "MTH101", title: "Pre-Calculus I", credit: "3", marks: "Non Credit Course", lg: "Non Credit Course", gp: "Non Credit Course" },
+          { code: "PHY124", title: "Applied Physics", credit: "3", marks: "71", lg: "B", gp: "3" }
+        ]
+      },
+      {
+        title: "Result Semester: Fall 2024",
+        sgpa: "3.63",
+        status: "Good",
+        courses: [
+          { code: "CSC103", title: "Programming Fundamentals", credit: "4", marks: "92", lg: "A", gp: "4" },
+          { code: "EEE241", title: "Fundamentals of Digital Logic Design", credit: "3", marks: "85", lg: "A", gp: "4" },
+          { code: "HUM111", title: "Islamic and Constitutional Relations", credit: "2", marks: "85", lg: "A", gp: "4" },
+          { code: "HUM102", title: "Report Writing", credit: "2", marks: "85", lg: "A", gp: "4" },
+          { code: "MGT200", title: "Personal Development and Engagement", credit: "2", marks: "85", lg: "A", gp: "4" },
+          { code: "MTH262", title: "Introduction to Statistics", credit: "3", marks: "78", lg: "B+", gp: "3.33" },
+          { code: "MTH102", title: "Pre-Calculus II", credit: "3", marks: "Non Credit Course", lg: "Non Credit Course", gp: "Non Credit Course" }
+        ]
+      },
+      {
+        title: "Result Semester: Spring 2025",
+        sgpa: "3.49",
+        status: "Good",
+        courses: [
+          { code: "CSC211", title: "Data Structures", credit: "4", marks: "89", lg: "A", gp: "4" },
+          { code: "CSC241", title: "Object Oriented Programming", credit: "4", marks: "85", lg: "A", gp: "4" },
+          { code: "CSC270", title: "Database Systems", credit: "4", marks: "81", lg: "B+", gp: "3.33" },
+          { code: "CSC275", title: "Computer Networks", credit: "3", marks: "81", lg: "B+", gp: "3.33" },
+          { code: "MTH105", title: "Multivariable Calculus", credit: "3", marks: "72", lg: "B", gp: "3" }
+        ]
+      },
+      {
+        title: "Result Semester: Fall 2025",
+        sgpa: "3.60",
+        status: "Good",
+        courses: [
+          { code: "CSC271", title: "Data Structures & Algorithms", credit: "4", marks: "85", lg: "B+", gp: "3.33" },
+          { code: "CSC291", title: "Software Engineering", credit: "3", marks: "87", lg: "A", gp: "4" },
+          { code: "CSC301", title: "Design and Analysis of Algorithms", credit: "3", marks: "85", lg: "A", gp: "4" },
+          { code: "CSC323", title: "Operating Systems", credit: "3", marks: "85", lg: "A", gp: "4" },
+          { code: "CSC336", title: "Web Technologies", credit: "3", marks: "86", lg: "A", gp: "4" }
+        ]
+      },
+      {
+        title: "Result Semester: Spring 2026",
+        sgpa: "3.48",
+        status: "Good",
+        courses: [
+          { code: "CSC232", title: "Information Security", credit: "3", marks: "85", lg: "A", gp: "4" },
+          { code: "CSC301", title: "Design and Analysis of Algorithms", credit: "3", marks: "78", lg: "B+", gp: "3.33" },
+          { code: "CSC325", title: "Computer Organization and Assembly Language", credit: "3", marks: "72", lg: "B", gp: "3" },
+          { code: "CSC412", title: "Advanced Programming", credit: "3", marks: "87", lg: "A", gp: "4" },
+          { code: "CSE305", title: "Software Requirement Engineering", credit: "3", marks: "85", lg: "A", gp: "4" },
+          { code: "MTH105", title: "Multivariable Calculus", credit: "3", marks: "64", lg: "C", gp: "2" }
+        ]
+      },
+      {
+        title: "Result Semester: Fall 2026",
+        sgpa: "-",
+        status: "-",
+        courses: [
+          { code: "AIC354", title: "Machine Learning Fundamentals", credit: "3", marks: "-", lg: "-", gp: "-" },
+          { code: "CSC303", title: "Mobile Application Development", credit: "3", marks: "-", lg: "-", gp: "-" },
+          { code: "CSC312", title: "Theory of Automata", credit: "3", marks: "-", lg: "-", gp: "-" },
+          { code: "CSC365", title: "HCI and Computer Graphics", credit: "3", marks: "-", lg: "-", gp: "-" },
+          { code: "EEE341", title: "Introduction to Computer Architecture", credit: "3", marks: "-", lg: "-", gp: "-" },
+          { code: "HUM111", title: "Understanding Quran", credit: "1", marks: "-", lg: "-", gp: "-" },
+          { code: "HUM111", title: "Seerah of Holy Prophet S.A.W.", credit: "1", marks: "-", lg: "-", gp: "-" },
+          { code: "MTH231", title: "Linear Algebra", credit: "3", marks: "-", lg: "-", gp: "-" }
+        ]
+      }
+    ]
   }
+  
 };

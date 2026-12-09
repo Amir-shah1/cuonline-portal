@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses & Marks — COMSATS CuOnline (Abbottabad)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/portal.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+
+    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+      <div class="offcanvas-header border-bottom border-light border-opacity-15">
+        <div class="d-flex align-items-center gap-2">
+          <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
+          <div>
+            <div class="brand-title">COMSATS CuOnline</div>
+            <div class="brand-sub">Abbottabad Campus • SIS</div>
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body p-0" id="mobileDrawerBody"></div>
+    </div>
+
+    <div class="app-main">
+      <div id="topbarMount"></div>
+
+      <main class="app-content">
+        <ul class="nav nav-tabs mb-3" id="courseSubTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-summary-btn" data-bs-toggle="tab" data-bs-target="#pane-summary" type="button" role="tab">Summary</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-proceedings-btn" data-bs-toggle="tab" data-bs-target="#pane-proceedings" type="button" role="tab">Class Proceedings</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-marks-btn" data-bs-toggle="tab" data-bs-target="#pane-marks" type="button" role="tab">Q.A/Sess/Final Marks</button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- 1. Summary -->
+          <div class="tab-pane fade show active" id="pane-summary" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Student's Courses Summary</h2>
+                <span class="small text-secondary">Click a course to open its proceedings or marks</span>
+              </div>
+              <div class="panel-body">
+                <div class="small text-secondary mb-2">
+                  1. Click Course Title to view Class Proceedings &nbsp;·&nbsp; 2. Click attendance percentage to view Marks
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-bordered timetable-grid mb-0 num-tabular">
+                    <thead>
+                      <tr>
+                        <th>S#</th>
+                        <th>Course Title</th>
+                        <th>Class</th>
+                        <th>Faculty</th>
+                        <th>Lectures</th>
+                        <th>P</th>
+                        <th>A</th>
+                        <th>Thy%</th>
+                        <th>LAB%</th>
+                      </tr>
+                    </thead>
+                    <tbody id="summaryTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Class Proceedings -->
+          <div class="tab-pane fade" id="pane-proceedings" role="tabpanel">
+            <div class="panel mb-3">
+              <div class="panel-header">
+                <h2 class="panel-title">Class Proceedings</h2>
+              </div>
+              <div class="panel-body num-tabular">
+                <div class="row g-2 align-items-center mb-3 small">
+                  <div class="col-md-6">
+                    <label for="procCourseSelect" class="fw-semibold me-2">Course:</label>
+                    <select id="procCourseSelect" class="form-select form-select-sm d-inline-block w-auto"></select>
+                  </div>
+                  <div class="col-md-6">
+                    <span class="fw-semibold">Faculty Member:</span>
+                    <span id="procFacultyName" class="ms-1"></span>
+                  </div>
+                </div>
+
+                <div class="row g-2 small mb-2">
+                  <div class="col-6 col-md-3"><strong>Total Classes:</strong> <span id="procTotal"></span></div>
+                  <div class="col-6 col-md-3"><strong>Presents:</strong> <span id="procPresents"></span></div>
+                  <div class="col-6 col-md-3"><strong>Absents:</strong> <span id="procAbsents"></span></div>
+                  <div class="col-6 col-md-3"><strong>Percentage:</strong> <span id="procPct"></span></div>
+                </div>
+
+                <div class="progress mb-3" style="height: 14px;">
+                  <div id="procProgressBar" class="progress-bar" role="progressbar" style="background-color: var(--brand-blue);"></div>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="table table-bordered timetable-grid mb-0">
+                    <thead>
+                      <tr>
+                        <th>Lecture#</th>
+                        <th>Date</th>
+                        <th>Topics</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="proceedingsLogsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Q.A/Sess/Final Marks -->
+          <div class="tab-pane fade" id="pane-marks" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Quiz Assignment Marks</h2>
+              </div>
+              <div class="panel-body num-tabular">
+                <div class="legend-strip mb-3">
+                  <span class="legend-chip">A+</span>
+                  <span class="legend-chip">A</span>
+                  <span class="legend-chip">A-</span>
+                  <span class="legend-chip">B+</span>
+                  <span class="legend-chip">B</span>
+                  <span class="legend-chip">B-</span>
+                  <span class="legend-chip">C+</span>
+                  <span class="legend-chip">C</span>
+                  <span class="legend-chip">C-</span>
+                  <span class="legend-chip">D+</span>
+                  <span class="legend-chip">D</span>
+                  <span class="legend-chip">F</span>
+                </div>
+
+                <div class="row g-2 align-items-center small mb-3">
+                  <div class="col-md-6">
+                    <label for="marksCourseSelect" class="fw-semibold me-2">Course:</label>
+                    <select id="marksCourseSelect" class="form-select form-select-sm d-inline-block w-auto"></select>
+                  </div>
+                  <div class="col-md-6">
+                    <span class="fw-semibold">Faculty Member:</span>
+                    <span id="marksFacultyName" class="ms-1"></span>
+                  </div>
+                </div>
+
+                <div class="panel mb-3">
+                  <div class="panel-header">
+                    <h3 class="panel-title">Obtained Percentage</h3>
+                    <span class="small text-secondary">Exam Performance</span>
+                  </div>
+                  <div class="panel-body">
+                    <div class="chart-box">
+                      <canvas id="marksChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="marksSectionsContainer"></div>
+
+                <div class="text-center small text-secondary mt-3" id="marksFormulaText"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/shell.js"></script>
+  <script>
+    renderPortalShell("Courses & Marks", "courses");
+
+    const cm = PORTAL_DATA.coursesModule;
+    let marksChartInstance = null;
+
+    // Populate Summary
+    document.getElementById("summaryTableBody").innerHTML = cm.summary.map(row => `
+      <tr>
+        <td>${row.sn}</td>
+        <td><a href="#" class="fw-semibold text-decoration-none open-proc-link" data-course="${row.title}">${row.title}</a></td>
+        <td>${row.className}</td>
+        <td>${row.faculty}</td>
+        <td>${row.lectures}</td>
+        <td>${row.p}</td>
+        <td>${row.a}</td>
+        <td><a href="#" class="text-decoration-none open-marks-link">${row.thyPct}</a></td>
+        <td><a href="#" class="text-decoration-none open-marks-link">${row.labPct}</a></td>
+      </tr>
+    `).join("");
+
+    // Populate Class Proceedings
+    const procSelect = document.getElementById("procCourseSelect");
+    const procCourses = Object.keys(cm.proceedingsByCourse);
+    procSelect.innerHTML = procCourses.map(c => `<option value="${c}">${c}</option>`).join("");
+
+    function renderProceedings(courseTitle) {
+      const data = cm.proceedingsByCourse[courseTitle] || cm.proceedingsByCourse[procCourses[0]];
+      document.getElementById("procFacultyName").textContent = data.faculty;
+      document.getElementById("procTotal").textContent = data.totalClasses;
+      document.getElementById("procPresents").textContent = data.presents;
+      document.getElementById("procAbsents").textContent = data.absents;
+      document.getElementById("procPct").textContent = `${data.percentage}%`;
+
+      const bar = document.getElementById("procProgressBar");
+      bar.style.width = `${data.percentage}%`;
+      bar.textContent = `${data.percentage}%`;
+
+      document.getElementById("proceedingsLogsBody").innerHTML = data.logs.map(item => `
+        <tr>
+          <td>${item.lec}</td>
+          <td>${item.date}</td>
+          <td>${item.topic}</td>
+          <td class="fw-semibold ${item.status === "A" ? "status-warn" : "status-ok"}">${item.status}</td>
+        </tr>
+      `).join("");
+    }
+
+    procSelect.addEventListener("change", () => renderProceedings(procSelect.value));
+    renderProceedings(procSelect.value);
+
+    // Populate Q.A/Sess/Final Marks
+    const marksSelect = document.getElementById("marksCourseSelect");
+    const marksCourses = Object.keys(cm.marksByCourse);
+    marksSelect.innerHTML = marksCourses.map(c => `<option value="${c}">${c}</option>`).join("");
+
+    function renderMarksTableBlock(title, colTopicLabel, rows) {
+      return `
+        <div class="mb-3">
+          <div class="marks-section-bar">${title}</div>
+          <div class="table-responsive">
+            <table class="table table-bordered timetable-grid mb-0">
+              <thead>
+                <tr>
+                  <th>Serial</th>
+                  <th>Date</th>
+                  <th>${colTopicLabel}</th>
+                  <th>Total</th>
+                  <th>Obtained</th>
+                  <th>%</th>
+                  <th>Bar</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(r => `
+                  <tr>
+                    <td>${r.sn}</td>
+                    <td>${r.date}</td>
+                    <td>${r.topic}</td>
+                    <td>${r.total}</td>
+                    <td>${r.obtained}</td>
+                    <td>${r.pct}</td>
+                    <td>
+                      <span class="pct-meter">
+                        <span class="pct-meter-fill" style="width: ${Math.min(100, Math.max(0, r.pct))}%;"></span>
+                      </span>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMarks(courseKey) {
+      const m = cm.marksByCourse[courseKey] || cm.marksByCourse[marksCourses[0]];
+      document.getElementById("marksFacultyName").textContent = m.faculty;
+      document.getElementById("marksFormulaText").textContent = m.formula;
+
+      document.getElementById("marksSectionsContainer").innerHTML =
+        renderMarksTableBlock("Quiz", "Quiz Topic", m.quiz) +
+        renderMarksTableBlock("Assignment Marks", "Assignment Topic", m.assignments) +
+        renderMarksTableBlock("MidTerm Marks", "Topic", m.midterm) +
+        renderMarksTableBlock("Lab Assignment Marks", "Assignment Topic", m.labAssignments) +
+        renderMarksTableBlock("Mid Term Lab", "Sessional Topic", m.midtermLab);
+
+      if (marksChartInstance) marksChartInstance.destroy();
+      marksChartInstance = new Chart(document.getElementById("marksChart"), {
+        type: "bar",
+        data: {
+          labels: m.chartLabels,
+          datasets: [{
+            label: "Obtained %",
+            data: m.chartValues,
+            backgroundColor: ["#19589c", "#2d1b69", "#15657a", "#3b6e8c", "#5a4b81"],
+            borderRadius: 3,
+            maxBarThickness: 46
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false } },
+            y: { min: 0, max: 100 }
+          }
+        }
+      });
+    }
+
+    marksSelect.addEventListener("change", () => renderMarks(marksSelect.value));
+    renderMarks(marksSelect.value);
+
+    // Tab jump handlers from Summary links
+    document.querySelectorAll(".open-proc-link").forEach(link => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const name = link.dataset.course;
+        if (cm.proceedingsByCourse[name]) {
+          procSelect.value = name;
+          renderProceedings(name);
+        }
+        new bootstrap.Tab(document.getElementById("tab-proceedings-btn")).show();
+      });
+    });
+
+    document.querySelectorAll(".open-marks-link").forEach(link => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        new bootstrap.Tab(document.getElementById("tab-marks-btn")).show();
+      });
+    });
+  </script>
+</body>
+</html>

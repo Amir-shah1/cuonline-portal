@@ -7,9 +7,9 @@ function renderPortalShell(pageTitle, activeKey) {
       { key: "ecard", label: "Student E-Card", href: "student-ecard.html", icon: "bi-person-vcard" }
     ]},
     { group: "Academics", items: [
-      { key: "courses", label: "Courses & Marks", href: "courses.html", icon: "bi-book" },
-      { key: "portal", label: "Course Portal", href: "course-portal.html", icon: "bi-folder2" },
-      { key: "result", label: "Result Card", href: "results-obe.html#result", icon: "bi-card-checklist" },
+        { key: "courses", label: "Courses & Marks", href: "courses.html", icon: "bi-book" },
+        { key: "portal", label: "Course Portal", href: "course-portal.html", icon: "bi-folder2" },
+        { key: "result", label: "Result Card", href: "result-card.html", icon: "bi-card-checklist" },
       { key: "obe", label: "OBE (CLO / PLO)", href: "results-obe.html#obe", icon: "bi-diagram-3" }
     ]},
     { group: "Schedule & Exams", items: [

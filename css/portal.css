@@ -421,3 +421,46 @@ a:hover {
   border-bottom: 1px solid var(--ink-primary);
   margin: 2rem auto 0.25rem;
 }
+
+.legend-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: center;
+}
+
+.legend-chip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 3px;
+  border: 1px solid var(--line-hairline);
+  background-color: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+
+.marks-section-bar {
+  background-color: var(--brand-blue);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 3px 3px 0 0;
+  text-align: center;
+}
+
+.pct-meter {
+  height: 10px;
+  width: 90px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--line-hairline);
+  border-radius: 2px;
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.pct-meter-fill {
+  height: 100%;
+  background-color: var(--brand-blue);
+}

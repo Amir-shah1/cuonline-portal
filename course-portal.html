@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Portal — COMSATS CuOnline (Abbottabad)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/portal.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+
+    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+      <div class="offcanvas-header border-bottom border-light border-opacity-15">
+        <div class="d-flex align-items-center gap-2">
+          <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
+          <div>
+            <div class="brand-title">COMSATS CuOnline</div>
+            <div class="brand-sub">Abbottabad Campus • SIS</div>
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body p-0" id="mobileDrawerBody"></div>
+    </div>
+
+    <div class="app-main">
+      <div id="topbarMount"></div>
+
+      <main class="app-content">
+        <ul class="nav nav-tabs mb-3" id="portalSubTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-summary-btn" data-bs-toggle="tab" data-bs-target="#pane-summary" type="button" role="tab">Assignments Summary</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-pending-btn" data-bs-toggle="tab" data-bs-target="#pane-pending" type="button" role="tab">Pending Assignments</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-contents-btn" data-bs-toggle="tab" data-bs-target="#pane-contents" type="button" role="tab">Course Contents</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-mcq-btn" data-bs-toggle="tab" data-bs-target="#pane-mcq" type="button" role="tab">MCQ Test</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-subjective-btn" data-bs-toggle="tab" data-bs-target="#pane-subjective" type="button" role="tab">Subjective Test</button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- Assignments Summary -->
+          <div class="tab-pane fade show active" id="pane-summary" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Course Portal Summary</h2>
+              </div>
+              <div class="panel-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-bordered timetable-grid mb-0 num-tabular">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Course Title</th>
+                        <th>Title</th>
+                        <th>Start-Date</th>
+                        <th>DeadLine</th>
+                        <th>Submission</th>
+                        <th>Status</th>
+                        <th>Dowload</th>
+                        <th>Submit</th>
+                      </tr>
+                    </thead>
+                    <tbody id="assignmentsSummaryBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pending Assignments -->
+          <div class="tab-pane fade" id="pane-pending" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Course Portal Pending Assignments</h2>
+              </div>
+              <div class="panel-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-bordered timetable-grid mb-0 num-tabular">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Course Title</th>
+                        <th>Assignment Title</th>
+                        <th>DeadLine</th>
+                        <th>Dowload</th>
+                        <th>Submit Now</th>
+                        <th>Submit</th>
+                      </tr>
+                    </thead>
+                    <tbody id="pendingAssignmentsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Course Contents -->
+          <div class="tab-pane fade" id="pane-contents" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header flex-wrap">
+                <h2 class="panel-title">Course Contents(Lecture Notes,Quiz/Assignment Solutions,Research Papers etc)</h2>
+                <div class="d-flex align-items-center gap-2 small">
+                  <label for="contentCourseSelect" class="fw-semibold mb-0">Select Course</label>
+                  <select id="contentCourseSelect" class="form-select form-select-sm w-auto"></select>
+                </div>
+              </div>
+              <div class="panel-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-bordered timetable-grid mb-0 num-tabular">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>UploadDate</th>
+                        <th>Download Files</th>
+                      </tr>
+                    </thead>
+                    <tbody id="courseContentsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MCQ Test -->
+          <div class="tab-pane fade" id="pane-mcq" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">COMSATS University Islamabad Online Testing Service Dashboard</h2>
+              </div>
+              <div class="panel-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-bordered timetable-grid mb-0 num-tabular">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Test Title</th>
+                        <th>Course Title</th>
+                        <th>Start Date Time</th>
+                        <th>End Date Time</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="mcqTestsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subjective Test -->
+          <div class="tab-pane fade" id="pane-subjective" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Subjective Tests Summary</h2>
+              </div>
+              <div class="panel-body">
+                <div class="border rounded p-3 small text-secondary" id="subjectiveEmptyMsg"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/shell.js"></script>
+  <script>
+    renderPortalShell("Course Portal", "portal");
+
+    const cp = PORTAL_DATA.coursePortal;
+
+    // 1. Assignments Summary
+    document.getElementById("assignmentsSummaryBody").innerHTML = cp.assignmentsSummary.map(row => {
+      const subClass = row.submission === "Submitted" ? "status-ok" : (row.submission === "Pending" ? "status-warn" : "text-danger fw-semibold");
+      const statusClass = row.status === "Open" ? "status-ok" : "text-danger fw-semibold";
+      const submitCell = row.canSubmit
+        ? `<a href="#submit" class="text-decoration-none" onclick="alert('Upload ready for: ${row.title}'); return false;">Upload File</a>`
+        : `<span class="text-muted">Closed</span>`;
+      return `
+        <tr>
+          <td>${row.sn}</td>
+          <td>${row.course}</td>
+          <td>${row.title}</td>
+          <td>${row.startDate}</td>
+          <td>${row.deadline}</td>
+          <td class="${subClass}">${row.submission}</td>
+          <td class="${statusClass}">${row.status}</td>
+          <td><a href="#download" class="text-decoration-none" onclick="alert('Downloading materials for: ${row.title}'); return false;">Download</a></td>
+          <td>${submitCell}</td>
+        </tr>
+      `;
+    }).join("");
+
+    // 2. Pending Assignments
+    document.getElementById("pendingAssignmentsBody").innerHTML = cp.pendingAssignments.map(row => `
+      <tr>
+        <td>${row.sn}</td>
+        <td>${row.course}</td>
+        <td>${row.title}</td>
+        <td>${row.deadline}</td>
+        <td><a href="#download" class="text-decoration-none" onclick="alert('Downloading files for: ${row.title}'); return false;">Download Files</a></td>
+        <td><a href="#upload-now" class="text-decoration-none" onclick="alert('Uploading file for: ${row.title}'); return false;">Upload File</a></td>
+        <td><a href="#submit-final" class="text-decoration-none" onclick="alert('Submitting assignment: ${row.title}'); return false;">Upload File</a></td>
+      </tr>
+    `).join("");
+
+    // 3. Course Contents
+    const contentSelect = document.getElementById("contentCourseSelect");
+    const contentCourses = Object.keys(cp.contentsByCourse);
+    contentSelect.innerHTML = contentCourses.map(c => `<option value="${c}">${c}</option>`).join("");
+
+    function renderCourseContents(courseName) {
+      const items = cp.contentsByCourse[courseName] || [];
+      document.getElementById("courseContentsBody").innerHTML = items.map(item => `
+        <tr>
+          <td>${item.sn}</td>
+          <td>${item.title}</td>
+          <td>${item.desc}</td>
+          <td>${item.date}</td>
+          <td><a href="#file" class="text-decoration-none" onclick="alert('Downloading: ${item.title}'); return false;">Download</a></td>
+        </tr>
+      `).join("");
+    }
+
+    contentSelect.addEventListener("change", () => renderCourseContents(contentSelect.value));
+    renderCourseContents(contentSelect.value);
+
+    // 4. MCQ Test
+    document.getElementById("mcqTestsBody").innerHTML = cp.mcqTests.map(t => `
+      <tr>
+        <td>${t.sn}</td>
+        <td>${t.testTitle}</td>
+        <td>${t.courseTitle}</td>
+        <td>${t.start}</td>
+        <td>${t.end}</td>
+        <td><a href="#result" class="text-decoration-none" onclick="alert('Viewing result for ${t.testTitle}'); return false;">View Result</a></td>
+      </tr>
+    `).join("");
+
+    // 5. Subjective Test
+    document.getElementById("subjectiveEmptyMsg").textContent = cp.subjectiveTestsEmptyMessage;
+
+    // Activate hash tab if navigated via #pending or another tab hash
+    const hashMap = {
+      "#summary": "tab-summary-btn",
+      "#pending": "tab-pending-btn",
+      "#contents": "tab-contents-btn",
+      "#mcq": "tab-mcq-btn",
+      "#subjective": "tab-subjective-btn"
+    };
+    const targetBtnId = hashMap[window.location.hash];
+    if (targetBtnId) {
+      new bootstrap.Tab(document.getElementById(targetBtnId)).show();
+    }
+  </script>
+</body>
+</html>
