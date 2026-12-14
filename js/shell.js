@@ -10,7 +10,7 @@ function renderPortalShell(pageTitle, activeKey) {
         { key: "courses", label: "Courses & Marks", href: "courses.html", icon: "bi-book" },
         { key: "portal", label: "Course Portal", href: "course-portal.html", icon: "bi-folder2" },
         { key: "result", label: "Result Card", href: "result-card.html", icon: "bi-card-checklist" },
-      { key: "obe", label: "OBE (CLO / PLO)", href: "results-obe.html#obe", icon: "bi-diagram-3" }
+        { key: "obe", label: "OBE (CLO / PLO)", href: "obe.html", icon: "bi-diagram-3" },
     ]},
     { group: "Schedule & Exams", items: [
         { key: "timetable", label: "Time Table", href: "timetable.html", icon: "bi-calendar3" },

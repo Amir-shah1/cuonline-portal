@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OBE (CLO / PLO) — COMSATS CuOnline (Abbottabad)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/portal.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+
+    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+      <div class="offcanvas-header border-bottom border-light border-opacity-15">
+        <div class="d-flex align-items-center gap-2">
+          <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
+          <div>
+            <div class="brand-title">COMSATS CuOnline</div>
+            <div class="brand-sub">Abbottabad Campus • SIS</div>
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body p-0" id="mobileDrawerBody"></div>
+    </div>
+
+    <div class="app-main">
+      <div id="topbarMount"></div>
+
+      <main class="app-content">
+        <div class="panel mb-3" style="background-color: #f8fafc;">
+          <div class="panel-body py-2 px-3 small">
+            <strong>How OBE works here:</strong> <strong>CLO</strong> = skill/topic outcome inside a single course (measured via quizzes, labs, and exams). <strong>PLO</strong> = degree-level outcome across your program; the numbers in the matrix show how many course outcomes map to each PLO[cite: 48, 49, 50, 51].
+          </div>
+        </div>
+
+        <ul class="nav nav-tabs mb-3" id="obeTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-plo-details-btn" data-bs-toggle="tab" data-bs-target="#pane-plo-details" type="button" role="tab">Program PLO Details</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-current-clo-btn" data-bs-toggle="tab" data-bs-target="#pane-current-clo" type="button" role="tab">Current Semester CLO</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-semester-clo-btn" data-bs-toggle="tab" data-bs-target="#pane-semester-clo" type="button" role="tab">Semester wise CLO</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-plo-achieve-btn" data-bs-toggle="tab" data-bs-target="#pane-plo-achieve" type="button" role="tab">PLO Achievement</button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- 1. Program PLO Details -->
+          <div class="tab-pane fade show active" id="pane-plo-details" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Program PLO Details</h2>
+                <span class="small text-secondary">Mapped CLO counts per course across PLO1–PLO12</span>
+              </div>
+              <div class="panel-body">
+                <div class="panel mb-3">
+                  <div class="panel-header justify-content-center">
+                    <h3 class="panel-title">Course PLOs</h3>
+                  </div>
+                  <div class="panel-body">
+                    <div class="chart-box">
+                      <canvas id="coursePlosChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="table table-bordered timetable-grid mb-0 num-tabular">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Code</th>
+                        <th>Title</th>
+                        <th>PLO1</th>
+                        <th>PLO2</th>
+                        <th>PLO3</th>
+                        <th>PLO4</th>
+                        <th>PLO5</th>
+                        <th>PLO6</th>
+                        <th>PLO7</th>
+                        <th>PLO8</th>
+                        <th>PLO9</th>
+                        <th>PLO10</th>
+                        <th>PLO11</th>
+                        <th>PLO12</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ploDetailsBody"></tbody>
+                    <tfoot id="ploDetailsFoot"></tfoot>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Current Semester CLO -->
+          <div class="tab-pane fade" id="pane-current-clo" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Current Semester CLO</h2>
+                <span class="small text-secondary">Theory and Lab CLO attainment % by course</span>
+              </div>
+              <div class="panel-body">
+                <div class="panel mb-3">
+                  <div class="panel-header">
+                    <h3 class="panel-title">Theory CLO Average %</h3>
+                    <span class="small text-secondary">TheoryCLO Attainment (Course Wise)</span>
+                  </div>
+                  <div class="panel-body">
+                    <div class="chart-box">
+                      <canvas id="theoryCloChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel-header">
+                    <h3 class="panel-title">LAB CLO Average %</h3>
+                    <span class="small text-secondary">LABCLO Attainment (Course-Wise)</span>
+                  </div>
+                  <div class="panel-body">
+                    <div class="chart-box">
+                      <canvas id="labCloChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Semester wise CLO -->
+          <div class="tab-pane fade" id="pane-semester-clo" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">CLO Attainment OverAll Percentage</h2>
+              </div>
+              <div class="panel-body num-tabular">
+                <div class="panel mb-3">
+                  <div class="panel-header justify-content-center">
+                    <h3 class="panel-title">Semester CLO Attainment (Average %)</h3>
+                  </div>
+                  <div class="panel-body">
+                    <div class="chart-box">
+                      <canvas id="semesterCloChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="table-responsive mb-3">
+                  <table class="table table-bordered timetable-grid mb-0">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>CLO</th>
+                        <th>CLOAvg</th>
+                      </tr>
+                    </thead>
+                    <tbody id="cloAvgTableBody"></tbody>
+                  </table>
+                </div>
+
+                <h3 class="panel-title mb-2">CLO Attainment Course Wise Percentage</h3>
+                <div class="table-responsive">
+                  <table class="table table-bordered timetable-grid mb-0">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Session</th>
+                        <th>Course_No</th>
+                        <th>Title</th>
+                        <th>CLO1</th>
+                        <th>CLO2</th>
+                        <th>CLO3</th>
+                        <th>CLO4</th>
+                        <th>CLO5</th>
+                        <th>CLO6</th>
+                        <th>CLO7</th>
+                        <th>CLO8</th>
+                        <th>CLO9</th>
+                        <th>CLO10</th>
+                        <th>CLO11</th>
+                      </tr>
+                    </thead>
+                    <tbody id="cloCourseWiseBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. PLO Achievement -->
+          <div class="tab-pane fade" id="pane-plo-achieve" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">PLO Achievement</h2>
+              </div>
+              <div class="panel-body num-tabular">
+                <div class="row small mb-3">
+                  <div class="col-md-4 text-secondary fw-semibold">Student RegNo:</div>
+                  <div class="col-md-8 fw-semibold" id="obeStudentRegNo"></div>
+                  <div class="col-md-4 text-secondary fw-semibold">Student Name:</div>
+                  <div class="col-md-8 fw-semibold" id="obeStudentName"></div>
+                </div>
+
+                <div class="panel mb-3">
+                  <div class="panel-header">
+                    <h3 class="panel-title">PLOs Below 50%</h3>
+                  </div>
+                  <div class="panel-body small text-secondary" id="ploBelow50Text"></div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel-header">
+                    <h3 class="panel-title">Cohort level CLO Attainment</h3>
+                  </div>
+                  <div class="panel-body p-0">
+                    <div class="table-responsive">
+                      <table class="table table-bordered timetable-grid mb-0">
+                        <thead>
+                          <tr>
+                            <th>#</th>
+                            <th>Course Name</th>
+                            <th>Class</th>
+                            <th>Teacher</th>
+                            <th>Type</th>
+                            <th>PLO1</th>
+                            <th>PLO2</th>
+                            <th>PLO3</th>
+                            <th>PLO4</th>
+                            <th>PLO5</th>
+                          </tr>
+                        </thead>
+                        <tbody id="cohortCloBody"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/shell.js"></script>
+  <script>
+    renderPortalShell("OBE (CLO / PLO)", "obe");
+
+    const obe = PORTAL_DATA.obeModule;
+    const s = PORTAL_DATA.student;
+
+    // 1. Program PLO Details
+    new Chart(document.getElementById("coursePlosChart"), {
+      type: "bar",
+      data: {
+        labels: obe.ploChartLabels,
+        datasets: [{
+          label: "Total",
+          data: obe.ploChartValues,
+          backgroundColor: ["#19589c", "#55a868", "#d95f62", "#4ea8de", "#6c4a8c", "#e9b824", "#2a9d8f"],
+          borderRadius: 2,
+          maxBarThickness: 44
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false } },
+          y: { beginAtZero: true }
+        }
+      }
+    });
+
+    document.getElementById("ploDetailsBody").innerHTML = obe.ploCourses.map(row => `
+      <tr>
+        <td>${row.sn}</td>
+        <td>${row.code}</td>
+        <td>${row.title}</td>
+        ${row.plos.map(v => `<td>${v}</td>`).join("")}
+      </tr>
+    `).join("");
+
+    document.getElementById("ploDetailsFoot").innerHTML = `
+      <tr style="background-color: #fafbfd; font-weight: 600;">
+        <td colspan="3">Total Mapped</td>
+        ${obe.ploTotalsRow.map(v => `<td>${v}</td>`).join("")}
+      </tr>
+    `;
+
+    // 2. Current Semester CLO Charts
+    const seriesColors = ["#19589c", "#55a868", "#d95f62"];
+    new Chart(document.getElementById("theoryCloChart"), {
+      type: "bar",
+      data: {
+        labels: obe.currentSemesterClo.theoryLabels,
+        datasets: obe.currentSemesterClo.theorySeries.map((arr, idx) => ({
+          label: `CLO ${idx + 1}`,
+          data: arr,
+          backgroundColor: seriesColors[idx % seriesColors.length],
+          borderRadius: 2,
+          maxBarThickness: 22
+        }))
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 11 } } } },
+        scales: { x: { grid: { display: false } }, y: { min: 0, max: 100 } }
+      }
+    });
+
+    new Chart(document.getElementById("labCloChart"), {
+      type: "bar",
+      data: {
+        labels: obe.currentSemesterClo.labLabels,
+        datasets: obe.currentSemesterClo.labSeries.map((arr, idx) => ({
+          label: `Lab CLO ${idx + 1}`,
+          data: arr,
+          backgroundColor: seriesColors[idx % seriesColors.length],
+          borderRadius: 2,
+          maxBarThickness: 28
+        }))
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 11 } } } },
+        scales: { x: { grid: { display: false } }, y: { min: 0, max: 100 } }
+      }
+    });
+
+    // 3. Semester wise CLO
+    new Chart(document.getElementById("semesterCloChart"), {
+      type: "bar",
+      data: {
+        labels: obe.semesterWiseClo.overall.map(x => x.clo),
+        datasets: [{
+          label: "Average %",
+          data: obe.semesterWiseClo.overall.map(x => x.avg),
+          backgroundColor: ["#19589c", "#55a868", "#e9b824", "#d95f62", "#4ea8de", "#2a9d8f", "#e76f51"],
+          borderRadius: 2,
+          maxBarThickness: 44
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { x: { grid: { display: false } }, y: { min: 0, max: 100 } }
+      }
+    });
+
+    document.getElementById("cloAvgTableBody").innerHTML = obe.semesterWiseClo.overall.map(row => `
+      <tr>
+        <td>${row.sn}</td>
+        <td>${row.clo}</td>
+        <td>${row.avg}</td>
+      </tr>
+    `).join("");
+
+    document.getElementById("cloCourseWiseBody").innerHTML = obe.semesterWiseClo.courseWise.map(row => `
+      <tr>
+        <td>${row.sn}</td>
+        <td>${row.session}</td>
+        <td>${row.code}</td>
+        <td>${row.title}</td>
+        ${row.clos.map(v => `<td>${v}</td>`).join("")}
+      </tr>
+    `).join("");
+
+    // 4. PLO Achievement
+    document.getElementById("obeStudentRegNo").textContent = s.rollNo;
+    document.getElementById("obeStudentName").textContent = s.name;
+    document.getElementById("ploBelow50Text").textContent = obe.ploAchievement.below50Note;
+
+    document.getElementById("cohortCloBody").innerHTML = obe.ploAchievement.cohortRows.map(row => `
+      <tr>
+        <td>${row.sn}</td>
+        <td>${row.course}</td>
+        <td>${row.cls}</td>
+        <td>${row.teacher}</td>
+        <td>${row.type}</td>
+        <td>${row.plo1}</td>
+        <td>${row.plo2}</td>
+        <td>${row.plo3}</td>
+        <td>${row.plo4}</td>
+        <td>${row.plo5}</td>
+      </tr>
+    `).join("");
+  </script>
+</body>
+</html>

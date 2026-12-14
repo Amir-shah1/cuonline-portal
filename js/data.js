@@ -547,6 +547,87 @@ const PORTAL_DATA = {
         ]
       }
     ]
-  }
+  },
+
+  obeModule: {
+    ploChartLabels: ["PLO1", "PLO2", "PLO3", "PLO8", "PLO9", "PLO10", "PLO12"],
+    ploChartValues: [38, 11, 3, 4, 1, 3, 1],
+    ploTotalsRow: ["0", "0", "0", "0", "0", "0", "0", "4", "1", "3", "0", "1"],
+    ploCourses: [
+      { sn: 1, code: "AIC354", title: "Machine Learning Fundamentals(1-2)", plos: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 2, code: "CSC101", title: "Applications of Information and Communication Technologies(1-2)", plos: [4, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 3, code: "CSC102", title: "Discrete Structures(0-3)", plos: [4, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 4, code: "CSC103", title: "Programming Fundamentals(1-3)", plos: [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 5, code: "CSC210", title: "Professional Practices(0-2)", plos: [0, 0, 3, 0, 0, 0, 0, 0, 1, 0, 0, 0] },
+      { sn: 6, code: "CSC211", title: "Data Structures(1-3)", plos: [6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 7, code: "CSC232", title: "Information Security(1-2)", plos: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 8, code: "CSC241", title: "Object Oriented Programming(1-3)", plos: [2, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 9, code: "CSC262", title: "Artificial Intelligence(1-2)", plos: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 10, code: "CSC270", title: "Database Systems(1-3)", plos: [6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 11, code: "CSC275", title: "Computer Networks(1-2)", plos: [6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 12, code: "CSC291", title: "Software Engineering(0-3)", plos: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 13, code: "CSC301", title: "Design and Analysis of Algorithms(0-3)", plos: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 14, code: "CSC303", title: "Mobile Application Development(1-2)", plos: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 15, code: "CSC312", title: "Theory of Automata(0-3)", plos: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 16, code: "CSC323", title: "Operating Systems(1-2)", plos: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 17, code: "CSC325", title: "Computer Organization and Assembly Language(1-2)", plos: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 18, code: "CSC336", title: "Web Technologies(1-2)", plos: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 19, code: "CSC365", title: "HCI and Computer Graphics(1-2)", plos: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 20, code: "CSC412", title: "Advanced Programming(1-2)", plos: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 21, code: "CSE305", title: "Software Requirement Engineering(0-3)", plos: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 22, code: "EEE241", title: "Fundamentals of Digital Logic Design(1-2)", plos: [3, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 23, code: "EEE341", title: "Introduction to Computer Architecture(1-2)", plos: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 24, code: "HUM104", title: "Functional English(0-3)", plos: [0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 1] },
+      { sn: 25, code: "HUM122", title: "Fundamentals of Psychology(0-2)", plos: [0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0] },
+      { sn: 26, code: "MTH104", title: "Calculus and Analytic Geometry(0-3)", plos: [2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 27, code: "MTH105", title: "Multivariable Calculus(0-3)", plos: [3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 28, code: "MTH231", title: "Linear Algebra(0-3)", plos: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { sn: 29, code: "PHY124", title: "Applied Physics(1-2)", plos: [3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }
+    ],
+    currentSemesterClo: {
+      theoryLabels: ["AIC354", "CSC303", "CSC312", "CSC365", "EEE341", "MTH231"],
+      theorySeries: [
+        [34, 44, 40, 60, 48, 24],
+        [0, 44, 50, 60, 54, 17],
+        [0, 21, 80, 30, 0, 0]
+      ],
+      labLabels: ["CSC303", "EEE341", "AIC354", "CSC365"],
+      labSeries: [
+        [93, 90, 83, 91],
+        [0, 0, 93, 0]
+      ]
+    },
+    semesterWiseClo: {
+      overall: [
+        { sn: 1, clo: "CLO1", avg: 90 },
+        { sn: 2, clo: "CLO2", avg: 73.67 },
+        { sn: 3, clo: "CLO3", avg: 80 },
+        { sn: 4, clo: "CLO4", avg: 87.25 },
+        { sn: 5, clo: "CLO5", avg: 73.5 },
+        { sn: 6, clo: "CLO6", avg: 87.75 },
+        { sn: 7, clo: "CLO7", avg: 90 }
+      ],
+      courseWise: [
+        { sn: 1, session: "Spring 2024", code: "CSC101", title: "Applications of Information and Communication Technologies", clos: [96, 60, 62, 66, 10, 79, 90, "-", "-", "-", "-"] },
+        { sn: 2, session: "Spring 2024", code: "CSC102", title: "Discrete Structures", clos: [85, 70, 82, 98, 75, 100, "-", "-", "-", "-", "-"] },
+        { sn: 3, session: "Fall 2024", code: "CSC103", title: "Programming Fundamentals", clos: [89, 91, 96, 97, 90, "-", "-", "-", "-", "-", "-"] },
+        { sn: 4, session: "Spring 2025", code: "CSC241", title: "Object Oriented Programming", clos: ["-", "-", 88, 90, "-", "-", "-", "-", "-", "-", "-"] },
+        { sn: 5, session: "Spring 2025", code: "CSC270", title: "Database Systems", clos: ["-", "-", "-", 83, 82, "-", "-", "-", "-", "-", "-"] },
+        { sn: 6, session: "Spring 2025", code: "CSC275", title: "Computer Networks", clos: ["-", "-", "-", 93, 90, "-", "-", "-", "-", "-", "-"] }
+      ]
+    },
+    ploAchievement: {
+      below50Note: "No PLO currently below 50% threshold.",
+      cohortRows: [
+        { sn: 1, course: "Applications of Information and Communication Technologies", cls: "BCS 1 A", teacher: "Sara Shafique", type: "Lab Course", plo1: "2.24", plo2: "3", plo3: "-", plo4: "-", plo5: "-" },
+        { sn: 2, course: "Discrete Structures", cls: "BCS 1 A", teacher: "Muhammad Yasir", type: "Only Thr", plo1: "3.12", plo2: "3.92", plo3: "-", plo4: "-", plo5: "-" },
+        { sn: 3, course: "Programming Fundamentals", cls: "BCS 2 D", teacher: "Fuzei Jamil", type: "Lab Course", plo1: "3.64", plo2: "-", plo3: "-", plo4: "-", plo5: "-" },
+        { sn: 4, course: "Object Oriented Programming", cls: "BCS 3 A", teacher: "Dr. Abdul Nasir Khan", type: "Lab Course", plo1: "-", plo2: "3.44", plo3: "-", plo4: "-", plo5: "-" },
+        { sn: 5, course: "Database Systems", cls: "BCS 3 A", teacher: "Wajahat Ghaffar", type: "Lab Course", plo1: "3.28", plo2: "-", plo3: "-", plo4: "-", plo5: "-" },
+        { sn: 6, course: "Computer Networks", cls: "BCS 3 A", teacher: "Yasar Khan", type: "Lab Course", plo1: "3.64", plo2: "-", plo3: "-", plo4: "-", plo5: "-" }
+      ]
+    }
+  },
+  
   
 };
