@@ -19,7 +19,7 @@ function renderPortalShell(pageTitle, activeKey) {
     ]},
     { group: "Finance", items: [
       { key: "fee", label: "Fee Challans & History", href: "fee.html", icon: "bi-receipt" },
-      { key: "scholarship", label: "Scholarships & Sibling", href: "finance.html#scholarship", icon: "bi-mortarboard" }
+      { key: "scholarship", label: "Scholarships & Sibling", href: "scholarships-siblings.html", icon: "bi-mortarboard" },
     ]},
     { group: "Services", items: [
       { key: "aps", label: "Application Processing", href: "services.html#aps", icon: "bi-send" },

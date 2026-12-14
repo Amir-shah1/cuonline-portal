@@ -656,6 +656,62 @@ const PORTAL_DATA = {
     ],
     boardingFeeMessage: "No Fee Information Found",
     otherMiscFeeMessage: "No Fee Information Found"
+  },
+
+  scholarshipSiblingModule: {
+    awards: [
+      {
+        sn: 1,
+        scholarship: "CUI Merit Scholarship (Top 5%)",
+        date: "15/09/2026",
+        session: "Fall 2026",
+        fee: "35,000",
+        meal: "0",
+        boarding: "0",
+        stipend: "0",
+        bookAllowance: "0",
+        total: "35,000",
+        chequeNo: "CUI/ATD/MS/2026-104",
+        remarks: "Tuition fee waiver credited for semester academic standing"
+      },
+      {
+        sn: 2,
+        scholarship: "HEC Need-Based Scholarship",
+        date: "12/03/2026",
+        session: "Spring 2026",
+        fee: "25,000",
+        meal: "0",
+        boarding: "0",
+        stipend: "12,000",
+        bookAllowance: "3,000",
+        total: "40,000",
+        chequeNo: "HEC/ATD/NB/88412",
+        remarks: "Approved by COMSATS Abbottabad Financial Aid Committee"
+      },
+      {
+        sn: 3,
+        scholarship: "CUI Endowment Fund Assistance",
+        date: "10/10/2025",
+        session: "Fall 2025",
+        fee: "20,000",
+        meal: "0",
+        boarding: "0",
+        stipend: "0",
+        bookAllowance: "0",
+        total: "20,000",
+        chequeNo: "CUI/ATD/EF/55190",
+        remarks: "Partial semester tuition support"
+      }
+    ],
+    availablePrograms: [
+      { name: "CUI Merit Scholarship", coverage: "Up to 50%–100% Tuition Fee Waiver", eligibility: "Top semester GPA holders in each batch/section at CUI Abbottabad" },
+      { name: "HEC Need-Based Scholarship", coverage: "Tuition Fee + Monthly Stipend", eligibility: "Demonstrated financial need verified by Institutional Scholarship Award Committee" },
+      { name: "Prime Minister's Fee Reimbursement / Honhaar", coverage: "Full Tuition Fee Coverage", eligibility: "Eligible domicile & minimum CGPA criteria per government notification" },
+      { name: "Kinship / Sibling Fee Concession", coverage: "10%–25% Tuition Fee Rebate", eligibility: "Two or more real brothers/sisters enrolled concurrently at COMSATS University" }
+    ],
+    siblingSessions: ["FA21", "SP22", "FA22", "SP23", "FA23", "SP24", "FA24", "SP25", "FA25", "SP26", "FA26"],
+    siblingPrograms: ["BCS", "BSE", "BBA", "BEE", "BPH", "BSB", "CVE"],
+    siblingsList: []
   }
   
 };
