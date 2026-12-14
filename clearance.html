@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>University Clearance — COMSATS CuOnline (Abbottabad)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/portal.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+
+    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+      <div class="offcanvas-header border-bottom border-light border-opacity-15">
+        <div class="d-flex align-items-center gap-2">
+          <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
+          <div>
+            <div class="brand-title">COMSATS CuOnline</div>
+            <div class="brand-sub">Abbottabad Campus • SIS</div>
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body p-0" id="mobileDrawerBody"></div>
+    </div>
+
+    <div class="app-main">
+      <div id="topbarMount"></div>
+
+      <main class="app-content">
+        <ul class="nav nav-tabs mb-3" id="clearanceTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-view-clearance-btn" data-bs-toggle="tab" data-bs-target="#pane-view-clearance" type="button" role="tab">View Status</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-apply-clearance-btn" data-bs-toggle="tab" data-bs-target="#pane-apply-clearance" type="button" role="tab">Apply</button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- 1. View Clearance Details -->
+          <div class="tab-pane fade show active" id="pane-view-clearance" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">View Clearance Details</h2>
+              </div>
+              <div class="panel-body num-tabular">
+                <div class="text-center mb-3 ecard-actions">
+                  <a href="#print-clearance" class="text-decoration-none small fw-semibold" onclick="window.print(); return false;">
+                    Print Clearance Form
+                  </a>
+                </div>
+
+                <div id="clearanceRecordsContainer"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Apply for Clearance -->
+          <div class="tab-pane fade" id="pane-apply-clearance" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Apply for University Clearance</h2>
+              </div>
+              <div class="panel-body small num-tabular">
+                <form id="clearanceApplyForm">
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <label for="clrReason" class="form-label fw-semibold mb-1">Clearance Purpose</label>
+                      <select id="clrReason" class="form-select form-select-sm" required>
+                        <option value="">-- Select Purpose --</option>
+                        <option value="Degree / Transcript Verification">Degree / Transcript Verification</option>
+                        <option value="Migration / Transfer">Migration / Transfer</option>
+                        <option value="Semester Withdrawal / Graduation">Semester Withdrawal / Graduation</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="clrRemarks" class="form-label fw-semibold mb-1">Remarks (Optional)</label>
+                      <input type="text" id="clrRemarks" class="form-control form-control-sm" placeholder="Additional note for student affairs" />
+                    </div>
+                  </div>
+
+                  <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="clrConfirm" required />
+                    <label class="form-check-label" for="clrConfirm">I confirm that my student details and academic record are accurate.</label>
+                  </div>
+
+                  <button type="submit" class="btn btn-sm btn-primary" style="background-color: var(--brand-blue); border-color: var(--brand-blue);">
+                    Submit Clearance Request
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/shell.js"></script>
+  <script>
+    renderPortalShell("University Clearance", "clearance");
+
+    const cm = PORTAL_DATA.clearanceModule;
+    const records = [...cm.initialRecords];
+
+    function renderClearance() {
+      const box = document.getElementById("clearanceRecordsContainer");
+      if (records.length === 0) {
+        box.innerHTML = `<div class="border rounded p-3 small text-secondary">${cm.emptyMessage}</div>`;
+        return;
+      }
+      box.innerHTML = records.map(rec => `
+        <div class="mb-3">
+          <div class="small fw-semibold mb-2">
+            Purpose: ${rec.purpose} &nbsp;·&nbsp; Submitted: ${rec.date} &nbsp;·&nbsp; <span class="status-warn">${rec.overallStatus}</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-bordered timetable-grid mb-0">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Department / Office</th>
+                  <th>Status</th>
+                  <th>Remarks</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rec.departments.map((d, idx) => `
+                  <tr>
+                    <td>${idx + 1}</td>
+                    <td>${d.name}</td>
+                    <td class="status-warn">${d.status}</td>
+                    <td>${d.remarks}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("clearanceApplyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const purpose = document.getElementById("clrReason").value;
+      const note = document.getElementById("clrRemarks").value.trim() || "-";
+      records.push({
+        purpose,
+        date: new Date().toLocaleDateString("en-CA"),
+        overallStatus: "Pending Clearance",
+        departments: cm.departments.map(name => ({
+          name,
+          status: "Pending",
+          remarks: note
+        }))
+      });
+      renderClearance();
+      e.target.reset();
+      new bootstrap.Tab(document.getElementById("tab-view-clearance-btn")).show();
+    });
+
+    renderClearance();
+  </script>
+</body>
+</html>

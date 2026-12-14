@@ -24,7 +24,7 @@ function renderPortalShell(pageTitle, activeKey) {
     { group: "Services", items: [
       { key: "aps", label: "Application Processing", href: "applications.html", icon: "bi-send" },
       { key: "boarding", label: "Boarding & Library", href: "boarding-library.html", icon: "bi-building" },
-      { key: "clearance", label: "University Clearance", href: "services.html#clearance", icon: "bi-check-square" }
+      { key: "clearance", label: "University Clearance", href: "clearance.html", icon: "bi-check-square" },
     ]},
     { group: "Account", items: [
       { key: "app", label: "Mobile App Activation", href: "account.html#app", icon: "bi-phone" },

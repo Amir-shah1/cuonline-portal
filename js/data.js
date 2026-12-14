@@ -767,6 +767,19 @@ const PORTAL_DATA = {
     booksCatalog: [],
     initialReservations: [],
     initialBorrowHistory: []
+  },
+
+  clearanceModule: {
+    emptyMessage: "No Record Found",
+    departments: [
+      "Academic / Registrar Office",
+      "Accounts & Fee Section",
+      "Central Library",
+      "Department of Computer Science",
+      "Student Affairs / Boarding",
+      "Transport / IT Lab"
+    ],
+    initialRecords: []
   }
   
 };
