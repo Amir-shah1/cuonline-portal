@@ -27,7 +27,7 @@ function renderPortalShell(pageTitle, activeKey) {
       { key: "clearance", label: "University Clearance", href: "clearance.html", icon: "bi-check-square" },
     ]},
     { group: "Account", items: [
-      { key: "app", label: "Mobile App Activation", href: "account.html#app", icon: "bi-phone" },
+      { key: "app", label: "Mobile App Activation", href: "mobile-app.html", icon: "bi-phone" },
       { key: "settings", label: "Settings", href: "account.html#settings", icon: "bi-sliders" }
     ]}
   ];

@@ -780,6 +780,16 @@ const PORTAL_DATA = {
       "Transport / IT Lab"
     ],
     initialRecords: []
+  },
+
+  mobileAppModule: {
+    appName: "CUOnline CUI Abbottabad",
+    playStoreLabel: "Download",
+    steps: [
+      "1 - Download the App CUOnline CUI Abbottabad from Google Play Store.",
+      "2 - Activate the App from this Page.",
+      "3 - Use same Password for Portal and App Login."
+    ]
   }
   
 };
