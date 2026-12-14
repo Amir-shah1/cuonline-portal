@@ -629,5 +629,33 @@ const PORTAL_DATA = {
     }
   },
   
+  feeModule: {
+    contact: {
+      officeName: "Accounts & Fee Section — COMSATS University Islamabad, Abbottabad Campus",
+      phone: "0992-383591-6",
+      email: "accounts.fee@cuiatd.edu.pk",
+      note: "Contact the Accounts / Fee office with your registration number (CIIT/SP24-BCS-018/ATD) and Challan No for 1Bill or fee ledger queries."
+    },
+    challans: [
+      {
+        sr: 1,
+        session: "SP24",
+        feeType: "Student Semester Fee",
+        appType: "NA",
+        challanNo: "636960"
+      }
+    ],
+    totalRefundAmount: "0.00",
+    semesterFeeRows: [
+      { sr: 1, session: "Spring 2024", feeType: "SP24-BCS-Prog-Sem-1st", prevDues: "0.00", semDues: "143,150.000", assistance: "0.00", assistancePaid: "0.00", duesPaid: "143150.00", refund: "0.00", balance: "0.00" },
+      { sr: 2, session: "Fall 2024", feeType: "FA24-BCS-Prog-Sem-2nd", prevDues: "0.00", semDues: "133,000.000", assistance: "0.00", assistancePaid: "0.00", duesPaid: "133000.00", refund: "0.00", balance: "0.00" },
+      { sr: 3, session: "Spring 2025", feeType: "SP25-BCS-Prog-Sem-3rd", prevDues: "0.00", semDues: "133,000.000", assistance: "0.00", assistancePaid: "0.00", duesPaid: "133000.00", refund: "0.00", balance: "0.00" },
+      { sr: 4, session: "Fall 2025", feeType: "FA25-BCS-Prog-Sem-4th", prevDues: "0.00", semDues: "146,000.000", assistance: "0.00", assistancePaid: "0.00", duesPaid: "146000.00", refund: "0.00", balance: "0.00" },
+      { sr: 5, session: "Spring 2026", feeType: "SP26-BCS-Prog-Sem-5th", prevDues: "0.00", semDues: "146,000.000", assistance: "0.00", assistancePaid: "0.00", duesPaid: "146000.00", refund: "0.00", balance: "0.00" },
+      { sr: 6, session: "Fall 2026", feeType: "FA26-BCS-Prog-Sem-6th", prevDues: "0.00", semDues: "160,500.000", assistance: "0.00", assistancePaid: "0.00", duesPaid: "160500.00", refund: "0.00", balance: "0.00" }
+    ],
+    boardingFeeMessage: "No Fee Information Found",
+    otherMiscFeeMessage: "No Fee Information Found"
+  }
   
 };

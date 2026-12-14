@@ -18,7 +18,7 @@ function renderPortalShell(pageTitle, activeKey) {
         { key: "coupon", label: "Exam Entry Coupon", href: "entry-coupon.html", icon: "bi-ticket" },
     ]},
     { group: "Finance", items: [
-      { key: "fee", label: "Fee Challans & History", href: "finance.html#fee", icon: "bi-receipt" },
+      { key: "fee", label: "Fee Challans & History", href: "fee.html", icon: "bi-receipt" },
       { key: "scholarship", label: "Scholarships & Sibling", href: "finance.html#scholarship", icon: "bi-mortarboard" }
     ]},
     { group: "Services", items: [
