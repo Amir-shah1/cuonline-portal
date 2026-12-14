@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Application Processing System — COMSATS CuOnline (Abbottabad)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/portal.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+
+    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+      <div class="offcanvas-header border-bottom border-light border-opacity-15">
+        <div class="d-flex align-items-center gap-2">
+          <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
+          <div>
+            <div class="brand-title">COMSATS CuOnline</div>
+            <div class="brand-sub">Abbottabad Campus • SIS</div>
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body p-0" id="mobileDrawerBody"></div>
+    </div>
+
+    <div class="app-main">
+      <div id="topbarMount"></div>
+
+      <main class="app-content">
+        <ul class="nav nav-tabs mb-3" id="apsTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-apply-btn" data-bs-toggle="tab" data-bs-target="#pane-apply" type="button" role="tab">Apply</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-app-status-btn" data-bs-toggle="tab" data-bs-target="#pane-app-status" type="button" role="tab">Application Status</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-course-app-btn" data-bs-toggle="tab" data-bs-target="#pane-course-app" type="button" role="tab">Course Application Status</button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- 1. Apply -->
+          <div class="tab-pane fade show active" id="pane-apply" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Application Processing System</h2>
+              </div>
+              <div class="panel-body small num-tabular">
+                <div class="border rounded p-2 px-3 mb-3 bg-light" id="apsNotesBox"></div>
+
+                <form id="apsRequestForm">
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <label for="apsCategory" class="form-label fw-semibold mb-1">Category</label>
+                      <select id="apsCategory" class="form-select form-select-sm" required>
+                        <option value="">---- Select Category ----</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="apsAppType" class="form-label fw-semibold mb-1">Application Type</label>
+                      <select id="apsAppType" class="form-select form-select-sm" required>
+                        <option value="">-- Select --</option>
+                      </select>
+                      <div class="text-secondary mt-1" style="font-size: 0.74rem;">
+                        * For Result Card, Fee will be multiplied with selected Semesters.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold mb-1">Session From</label>
+                    <div class="border rounded p-2 px-3 d-flex flex-wrap gap-4" id="apsSessionsGroup"></div>
+                  </div>
+
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <label for="apsProcessingType" class="form-label fw-semibold mb-1">Processing Type</label>
+                      <div class="d-flex align-items-center gap-3">
+                        <select id="apsProcessingType" class="form-select form-select-sm w-auto" required>
+                          <option value="">----</option>
+                        </select>
+                        <span class="text-secondary">Working Days: <strong id="apsWorkingDays">-</strong></span>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="apsFeeAmount" class="form-label fw-semibold mb-1">Fee Amount</label>
+                      <input type="text" id="apsFeeAmount" class="form-control form-control-sm" value="0" readonly />
+                      <div class="text-secondary mt-1" style="font-size: 0.74rem;">
+                        * Upload Challan Later from View Application Status menu.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <label for="apsToWhom" class="form-label fw-semibold mb-1">Internship Specific * — Title (To Whom)</label>
+                      <input type="text" id="apsToWhom" class="form-control form-control-sm" placeholder="e.g. HR Manager / Director" />
+                    </div>
+                    <div class="col-md-6">
+                      <label for="apsOrgName" class="form-label fw-semibold mb-1">Organization Name</label>
+                      <input type="text" id="apsOrgName" class="form-control form-control-sm" placeholder="e.g. National Information Technology Board" />
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="apsReason" class="form-label fw-semibold mb-1">Why is this document required by you? (mandatory)</label>
+                    <textarea id="apsReason" class="form-control form-control-sm" rows="3" required></textarea>
+                  </div>
+
+                  <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="apsAgree" required />
+                    <label class="form-check-label fw-semibold" for="apsAgree">I Agree?</label>
+                  </div>
+
+                  <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-sm btn-primary" style="background-color: var(--brand-blue); border-color: var(--brand-blue);">Submit Request</button>
+                    <button type="reset" id="apsResetBtn" class="btn btn-sm btn-outline-secondary">Clear</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Application Status -->
+          <div class="tab-pane fade" id="pane-app-status" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Application Status</h2>
+              </div>
+              <div class="panel-body num-tabular" id="appStatusContainer"></div>
+            </div>
+          </div>
+
+          <!-- 3. Course Application Status -->
+          <div class="tab-pane fade" id="pane-course-app" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Course Application Status</h2>
+              </div>
+              <div class="panel-body num-tabular" id="courseAppStatusContainer"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/shell.js"></script>
+  <script>
+    renderPortalShell("Application Processing System", "aps");
+
+    const aps = PORTAL_DATA.applicationsModule;
+    const submittedApps = [...aps.initialApplications];
+
+    document.getElementById("apsNotesBox").innerHTML = aps.notes
+      .map(n => `<div class="mb-1" style="color: var(--brand-blue);">${n}</div>`)
+      .join("");
+
+    const catSelect = document.getElementById("apsCategory");
+    Object.keys(aps.categories).forEach(cat => {
+      catSelect.insertAdjacentHTML("beforeend", `<option value="${cat}">${cat}</option>`);
+    });
+
+    const typeSelect = document.getElementById("apsAppType");
+    const procSelect = document.getElementById("apsProcessingType");
+    aps.processingTypes.forEach(pt => {
+      procSelect.insertAdjacentHTML("beforeend", `<option value="${pt.label}">${pt.label}</option>`);
+    });
+
+    document.getElementById("apsSessionsGroup").innerHTML = aps.sessions.map(sec => `
+      <div class="form-check mb-0">
+        <input class="form-check-input aps-session-cb" type="checkbox" value="${sec}" id="sess_${sec}" />
+        <label class="form-check-label" for="sess_${sec}">${sec}</label>
+      </div>
+    `).join("");
+
+    function getSelectedAppConfig() {
+      const cat = catSelect.value;
+      const typeName = typeSelect.value;
+      if (!cat || !typeName) return null;
+      return (aps.categories[cat] || []).find(item => item.name === typeName) || null;
+    }
+
+    function recalculateFeeAndDays() {
+      const cfg = getSelectedAppConfig();
+      const proc = aps.processingTypes.find(p => p.label === procSelect.value);
+      const checkedSessions = document.querySelectorAll(".aps-session-cb:checked").length;
+
+      if (!cfg) {
+        document.getElementById("apsWorkingDays").textContent = "-";
+        document.getElementById("apsFeeAmount").value = "0";
+        return;
+      }
+
+      const days = Math.max(1, cfg.workingDays + (proc ? proc.extraDays : 0));
+      document.getElementById("apsWorkingDays").textContent = proc ? days : cfg.workingDays;
+
+      const semCount = cfg.isResultCard ? Math.max(1, checkedSessions) : 1;
+      const mult = proc ? proc.multiplier : 1;
+      document.getElementById("apsFeeAmount").value = cfg.perSemesterFee * semCount * mult;
+    }
+
+    catSelect.addEventListener("change", () => {
+      typeSelect.innerHTML = `<option value="">-- Select --</option>`;
+      (aps.categories[catSelect.value] || []).forEach(item => {
+        typeSelect.insertAdjacentHTML("beforeend", `<option value="${item.name}">${item.name}</option>`);
+      });
+      recalculateFeeAndDays();
+    });
+
+    typeSelect.addEventListener("change", recalculateFeeAndDays);
+    procSelect.addEventListener("change", recalculateFeeAndDays);
+    document.querySelectorAll(".aps-session-cb").forEach(cb => cb.addEventListener("change", recalculateFeeAndDays));
+
+    function renderApplicationTables() {
+      const appBox = document.getElementById("appStatusContainer");
+      if (submittedApps.length === 0) {
+        appBox.innerHTML = `<div class="border rounded p-3 small text-secondary">No Application Record Found</div>`;
+      } else {
+        appBox.innerHTML = `
+          <div class="table-responsive">
+            <table class="table table-bordered timetable-grid mb-0">
+              <thead>
+                <tr>
+                  <th>Sr#</th>
+                  <th>Category</th>
+                  <th>Application Type</th>
+                  <th>Sessions</th>
+                  <th>Processing</th>
+                  <th>Fee (PKR)</th>
+                  <th>Status</th>
+                  <th>Challan</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${submittedApps.map((a, i) => `
+                  <tr>
+                    <td>${i + 1}</td>
+                    <td>${a.category}</td>
+                    <td>${a.appType}</td>
+                    <td>${a.sessions}</td>
+                    <td>${a.processing}</td>
+                    <td>${a.fee}</td>
+                    <td class="status-warn">${a.status}</td>
+                    <td><a href="#upload-challan" class="text-decoration-none" onclick="alert('Challan upload opened for ${a.appType}'); return false;">Upload Challan</a></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      const courseBox = document.getElementById("courseAppStatusContainer");
+      if (aps.initialCourseApplications.length === 0) {
+        courseBox.innerHTML = `<div class="border rounded p-3 small text-secondary">No Course Application Record Found</div>`;
+      }
+    }
+
+    document.getElementById("apsRequestForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const sessionsSelected = Array.from(document.querySelectorAll(".aps-session-cb:checked")).map(cb => cb.value);
+      submittedApps.push({
+        category: catSelect.value,
+        appType: typeSelect.value,
+        sessions: sessionsSelected.length ? sessionsSelected.join(", ") : "Current",
+        processing: procSelect.value,
+        fee: document.getElementById("apsFeeAmount").value,
+        status: "Pending Verification"
+      });
+      renderApplicationTables();
+      e.target.reset();
+      typeSelect.innerHTML = `<option value="">-- Select --</option>`;
+      recalculateFeeAndDays();
+      new bootstrap.Tab(document.getElementById("tab-app-status-btn")).show();
+    });
+
+    document.getElementById("apsResetBtn").addEventListener("click", () => {
+      setTimeout(() => {
+        typeSelect.innerHTML = `<option value="">-- Select --</option>`;
+        recalculateFeeAndDays();
+      }, 0);
+    });
+
+    renderApplicationTables();
+  </script>
+</body>
+</html>

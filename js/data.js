@@ -712,6 +712,37 @@ const PORTAL_DATA = {
     siblingSessions: ["FA21", "SP22", "FA22", "SP23", "FA23", "SP24", "FA24", "SP25", "FA25", "SP26", "FA26"],
     siblingPrograms: ["BCS", "BSE", "BBA", "BEE", "BPH", "BSB", "CVE"],
     siblingsList: []
+  },
+
+  applicationsModule: {
+    notes: [
+      "Note: It is Mandatory to Submit Required Documents (if any) to Student Affairs for the Processing of Application.",
+      "Note: In Case of Course Drop / Withdrawal and Semester Repeat / Withdrawal / Freeze Visit DOO Office Personally for Verification.",
+      "Please see the User Manual before applying for any application."
+    ],
+    categories: {
+      "Academic Certificates & Transcripts": [
+        { name: "Semester Result Card", perSemesterFee: 200, workingDays: 3, isResultCard: true },
+        { name: "Bonafide / Regular Student Certificate", perSemesterFee: 0, workingDays: 2, isResultCard: false },
+        { name: "English Proficiency Certificate", perSemesterFee: 300, workingDays: 3, isResultCard: false },
+        { name: "Hope Certificate", perSemesterFee: 200, workingDays: 3, isResultCard: false }
+      ],
+      "Internship & Career": [
+        { name: "Internship Recommendation Letter", perSemesterFee: 0, workingDays: 2, isResultCard: false, isInternship: true },
+        { name: "NOC for Industrial Visit / Training", perSemesterFee: 0, workingDays: 2, isResultCard: false, isInternship: true }
+      ],
+      "Course & Semester Requests": [
+        { name: "Course Drop / Withdrawal", perSemesterFee: 0, workingDays: 4, isResultCard: false },
+        { name: "Semester Freeze / Unfreeze", perSemesterFee: 0, workingDays: 5, isResultCard: false }
+      ]
+    },
+    sessions: ["SP24", "FA24", "SP25", "FA25", "SP26"],
+    processingTypes: [
+      { label: "Normal", multiplier: 1, extraDays: 0 },
+      { label: "Urgent", multiplier: 2, extraDays: -1 }
+    ],
+    initialApplications: [],
+    initialCourseApplications: []
   }
   
 };
