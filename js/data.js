@@ -743,6 +743,30 @@ const PORTAL_DATA = {
     ],
     initialApplications: [],
     initialCourseApplications: []
+  },
+
+  boardingLibraryModule: {
+    boardingNote: "Hostel / boarding allotment and accommodation requests are managed through Campus Student Affairs & Boarding Office.",
+    libraryMembershipAlert: "You do not have a library membership. Please contact Library to get a membership",
+    filterCategories: [
+      "All Categories",
+      "Computer Science & IT",
+      "Artificial Intelligence & Machine Learning",
+      "Software Engineering & HCI",
+      "Networks & Security",
+      "Mathematics & Statistics",
+      "General & Reference"
+    ],
+    filterStatuses: [
+      "All Statuses",
+      "Available",
+      "Reserved",
+      "Borrowed"
+    ],
+    // Empty until connected to backend/database
+    booksCatalog: [],
+    initialReservations: [],
+    initialBorrowHistory: []
   }
   
 };

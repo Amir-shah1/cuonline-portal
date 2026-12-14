@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boarding & Library — COMSATS CuOnline (Abbottabad)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/portal.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+
+    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+      <div class="offcanvas-header border-bottom border-light border-opacity-15">
+        <div class="d-flex align-items-center gap-2">
+          <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
+          <div>
+            <div class="brand-title">COMSATS CuOnline</div>
+            <div class="brand-sub">Abbottabad Campus • SIS</div>
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body p-0" id="mobileDrawerBody"></div>
+    </div>
+
+    <div class="app-main">
+      <div id="topbarMount"></div>
+
+      <main class="app-content">
+        <ul class="nav nav-tabs mb-3" id="blTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-reserved-btn" data-bs-toggle="tab" data-bs-target="#pane-reserved" type="button" role="tab">Book Reservation</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-finder-btn" data-bs-toggle="tab" data-bs-target="#pane-finder" type="button" role="tab">Find & Reserve Book</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-borrow-btn" data-bs-toggle="tab" data-bs-target="#pane-borrow" type="button" role="tab">Book Borrow History</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-boarding-btn" data-bs-toggle="tab" data-bs-target="#pane-boarding" type="button" role="tab">Boarding</button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- 1. My Reserved Books -->
+          <div class="tab-pane fade show active" id="pane-reserved" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">My Reserved Books</h2>
+              </div>
+              <div class="panel-body small num-tabular">
+                <div class="alert alert-danger py-2 px-3 mb-3 d-flex justify-content-between align-items-center" role="alert">
+                  <span><i class="bi bi-x-circle-fill me-2"></i><span id="libAlertReserved"></span></span>
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div class="text-center mb-3">
+                  <button type="button" id="jumpToFinderBtn" class="btn btn-sm btn-primary" style="background-color: var(--brand-blue); border-color: var(--brand-blue);">
+                    Click Here To Reserve A Book Now
+                  </button>
+                </div>
+
+                <div id="reservedBooksContainer"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Book Finder & Reservation Filter System (DB-ready empty state) -->
+          <div class="tab-pane fade" id="pane-finder" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header flex-wrap">
+                <h2 class="panel-title">Library Book Finder & Reservation</h2>
+                <span class="small text-secondary num-tabular" id="finderResultCount">0 books loaded (DB pending)</span>
+              </div>
+              <div class="panel-body small num-tabular">
+                <form id="bookFilterForm" class="row g-2 mb-3">
+                  <div class="col-md-4">
+                    <label for="filterQuery" class="form-label fw-semibold mb-1">Search (Title, Author, ISBN, Call No)</label>
+                    <input type="text" id="filterQuery" class="form-control form-control-sm" placeholder="Type keyword to filter..." />
+                  </div>
+                  <div class="col-md-3">
+                    <label for="filterCategory" class="form-label fw-semibold mb-1">Category</label>
+                    <select id="filterCategory" class="form-select form-select-sm"></select>
+                  </div>
+                  <div class="col-md-2">
+                    <label for="filterStatus" class="form-label fw-semibold mb-1">Status</label>
+                    <select id="filterStatus" class="form-select form-select-sm"></select>
+                  </div>
+                  <div class="col-md-3">
+                    <label for="filterSort" class="form-label fw-semibold mb-1">Sort By</label>
+                    <select id="filterSort" class="form-select form-select-sm">
+                      <option value="title-asc">Title (A–Z)</option>
+                      <option value="title-desc">Title (Z–A)</option>
+                      <option value="author-asc">Author (A–Z)</option>
+                      <option value="year-desc">Publication Year (Newest)</option>
+                    </select>
+                  </div>
+                  <div class="col-12 d-flex gap-2 mt-2">
+                    <button type="submit" class="btn btn-sm btn-primary" style="background-color: var(--brand-blue); border-color: var(--brand-blue);">
+                      <i class="bi bi-search me-1"></i>Apply Filter
+                    </button>
+                    <button type="button" id="resetFilterBtn" class="btn btn-sm btn-outline-secondary">Reset Filters</button>
+                  </div>
+                </form>
+
+                <div class="table-responsive">
+                  <table class="table table-bordered timetable-grid mb-0">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>ISBN / Call No</th>
+                        <th>Book Title</th>
+                        <th>Author</th>
+                        <th>Category</th>
+                        <th>Year</th>
+                        <th>Status</th>
+                        <th>Reservation</th>
+                      </tr>
+                    </thead>
+                    <tbody id="bookCatalogBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Book Borrow History -->
+          <div class="tab-pane fade" id="pane-borrow" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Book Borrow History</h2>
+              </div>
+              <div class="panel-body small num-tabular">
+                <div class="alert alert-danger py-2 px-3 mb-3 d-flex justify-content-between align-items-center" role="alert">
+                  <span><i class="bi bi-x-circle-fill me-2"></i><span id="libAlertBorrow"></span></span>
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                <div id="borrowHistoryContainer"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Boarding -->
+          <div class="tab-pane fade" id="pane-boarding" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Boarding / Hostel Information</h2>
+              </div>
+              <div class="panel-body small text-secondary" id="boardingInfoText"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/shell.js"></script>
+  <script>
+    renderPortalShell("Boarding & Library", "boarding");
+
+    const bl = PORTAL_DATA.boardingLibraryModule;
+    const reservations = [...bl.initialReservations];
+
+    document.getElementById("libAlertReserved").textContent = bl.libraryMembershipAlert;
+    document.getElementById("libAlertBorrow").textContent = bl.libraryMembershipAlert;
+    document.getElementById("boardingInfoText").textContent = bl.boardingNote;
+
+    document.getElementById("filterCategory").innerHTML = bl.filterCategories
+      .map(c => `<option value="${c}">${c}</option>`).join("");
+    document.getElementById("filterStatus").innerHTML = bl.filterStatuses
+      .map(st => `<option value="${st}">${st}</option>`).join("");
+
+    // Hook for connecting your database records into PORTAL_DATA.boardingLibraryModule.booksCatalog
+    function getFilteredBooks() {
+      const q = document.getElementById("filterQuery").value.trim().toLowerCase();
+      const cat = document.getElementById("filterCategory").value;
+      const status = document.getElementById("filterStatus").value;
+      const sort = document.getElementById("filterSort").value;
+
+      const filtered = (bl.booksCatalog || []).filter(book => {
+        const matchesQuery = !q ||
+          String(book.title || "").toLowerCase().includes(q) ||
+          String(book.author || "").toLowerCase().includes(q) ||
+          String(book.isbn || "").toLowerCase().includes(q);
+        const matchesCat = cat === "All Categories" || book.category === cat;
+        const matchesStatus = status === "All Statuses" || book.status === status;
+        return matchesQuery && matchesCat && matchesStatus;
+      });
+
+      filtered.sort((a, b) => {
+        if (sort === "title-asc") return String(a.title).localeCompare(String(b.title));
+        if (sort === "title-desc") return String(b.title).localeCompare(String(a.title));
+        if (sort === "author-asc") return String(a.author).localeCompare(String(b.author));
+        if (sort === "year-desc") return Number(b.year || 0) - Number(a.year || 0);
+        return 0;
+      });
+
+      return filtered;
+    }
+
+    function renderBookCatalog() {
+      const tbody = document.getElementById("bookCatalogBody");
+      const countEl = document.getElementById("finderResultCount");
+
+      if (!bl.booksCatalog || bl.booksCatalog.length === 0) {
+        countEl.textContent = "0 books in catalog (DB not connected)";
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="text-center text-secondary py-4">
+              No book records loaded yet. Connect your database to <code>PORTAL_DATA.boardingLibraryModule.booksCatalog</code> to display and reserve books using the filters above.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const rows = getFilteredBooks();
+      countEl.textContent = `${rows.length} matching book(s)`;
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="text-center text-secondary py-3">No books match the selected filter criteria.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((book, idx) => {
+        const available = book.status === "Available";
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${book.isbn}</td>
+            <td class="fw-semibold">${book.title}</td>
+            <td>${book.author}</td>
+            <td>${book.category}</td>
+            <td>${book.year}</td>
+            <td class="${available ? "status-ok" : "status-warn"}">${book.status}</td>
+            <td>
+              <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2 reserve-book-btn" data-isbn="${book.isbn}" ${available ? "" : "disabled"}>
+                Request Reservation
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".reserve-book-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const book = bl.booksCatalog.find(b => b.isbn === btn.dataset.isbn);
+          if (!book) return;
+          book.status = "Reserved";
+          reservations.push({
+            title: book.title,
+            isbn: book.isbn,
+            requestedOn: new Date().toLocaleDateString("en-CA"),
+            status: "Pending Approval"
+          });
+          renderReservedBooks();
+          renderBookCatalog();
+          new bootstrap.Tab(document.getElementById("tab-reserved-btn")).show();
+        });
+      });
+    }
+
+    function renderReservedBooks() {
+      const box = document.getElementById("reservedBooksContainer");
+      if (reservations.length === 0) {
+        box.innerHTML = `<div class="border rounded p-2 px-3 bg-light text-secondary">No Reserved Book Requests</div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="table-responsive">
+          <table class="table table-bordered timetable-grid mb-0">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>ISBN / Call No</th>
+                <th>Book Title</th>
+                <th>Requested On</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${reservations.map((r, i) => `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td>${r.isbn}</td>
+                  <td>${r.title}</td>
+                  <td>${r.requestedOn}</td>
+                  <td class="status-warn">${r.status}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderBorrowHistory() {
+      const box = document.getElementById("borrowHistoryContainer");
+      if (!bl.initialBorrowHistory || bl.initialBorrowHistory.length === 0) {
+        box.innerHTML = `<div class="border rounded p-2 px-3 bg-light text-secondary">No Borrow History Found</div>`;
+      }
+    }
+
+    document.getElementById("bookFilterForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      renderBookCatalog();
+    });
+    document.getElementById("filterQuery").addEventListener("input", renderBookCatalog);
+    document.getElementById("filterCategory").addEventListener("change", renderBookCatalog);
+    document.getElementById("filterStatus").addEventListener("change", renderBookCatalog);
+    document.getElementById("filterSort").addEventListener("change", renderBookCatalog);
+
+    document.getElementById("resetFilterBtn").addEventListener("click", () => {
+      document.getElementById("filterQuery").value = "";
+      document.getElementById("filterCategory").value = "All Categories";
+      document.getElementById("filterStatus").value = "All Statuses";
+      document.getElementById("filterSort").value = "title-asc";
+      renderBookCatalog();
+    });
+
+    document.getElementById("jumpToFinderBtn").addEventListener("click", () => {
+      new bootstrap.Tab(document.getElementById("tab-finder-btn")).show();
+    });
+
+    renderReservedBooks();
+    renderBookCatalog();
+    renderBorrowHistory();
+  </script>
+</body>
+</html>
