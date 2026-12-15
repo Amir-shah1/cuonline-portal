@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — COMSATS CuOnline (Abbottabad)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/portal.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+
+    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+      <div class="offcanvas-header border-bottom border-light border-opacity-15">
+        <div class="d-flex align-items-center gap-2">
+          <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
+          <div>
+            <div class="brand-title">COMSATS CuOnline</div>
+            <div class="brand-sub">Abbottabad Campus • SIS</div>
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body p-0" id="mobileDrawerBody"></div>
+    </div>
+
+    <div class="app-main">
+      <div id="topbarMount"></div>
+
+      <main class="app-content">
+        <ul class="nav nav-tabs mb-3" id="settingsTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-profile-btn" data-bs-toggle="tab" data-bs-target="#pane-profile" type="button" role="tab">Profile</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-password-btn" data-bs-toggle="tab" data-bs-target="#pane-password" type="button" role="tab">Change Password</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-login-history-btn" data-bs-toggle="tab" data-bs-target="#pane-login-history" type="button" role="tab">Login History</button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- 1. Profile -->
+          <div class="tab-pane fade show active" id="pane-profile" role="tabpanel">
+            <div class="panel mb-3">
+              <div class="panel-header">
+                <h2 class="panel-title">Add Student's Cell, Email Information</h2>
+                <span class="small text-secondary">Account & Notification Settings</span>
+              </div>
+              <div class="panel-body small num-tabular">
+                <div class="border rounded p-2 px-3 mb-3 bg-light" style="color: var(--brand-blue);">
+                  <i class="bi bi-info-circle me-1"></i>
+                  <strong>Note:</strong> Please enter the following details to get full access to CUOnline Student Console. The cell number and email will be used for CUOnline notifications.
+                </div>
+
+                <div id="profileSavedAlert" class="d-none border rounded p-2 px-3 mb-3 bg-light status-ok"></div>
+
+                <form id="profileForm">
+                  <div class="row g-2 align-items-center mb-3">
+                    <label class="col-md-3 fw-semibold">Cell Number:</label>
+                    <div class="col-md-5 d-flex align-items-center gap-2">
+                      <input type="text" id="profCellPrefix" class="form-control form-control-sm" style="max-width: 90px;" maxlength="4" required />
+                      <span>-</span>
+                      <input type="text" id="profCellNumber" class="form-control form-control-sm" maxlength="7" required />
+                    </div>
+                    <div class="col-md-4 text-secondary">e.g. 03XX-XXXXXXX</div>
+                  </div>
+
+                  <div class="row g-2 align-items-center mb-3">
+                    <label for="profCellDetails" class="col-md-3 fw-semibold">Cell Details:</label>
+                    <div class="col-md-5">
+                      <select id="profCellDetails" class="form-select form-select-sm">
+                        <option value="Personal">Personal</option>
+                        <option value="Father / Guardian">Father / Guardian</option>
+                        <option value="Home">Home</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4 text-secondary">e.g. Personal, Parents cell no</div>
+                  </div>
+
+                  <div class="row g-2 align-items-center mb-3">
+                    <label for="profEmail" class="col-md-3 fw-semibold">Primary Email:</label>
+                    <div class="col-md-5">
+                      <input type="email" id="profEmail" class="form-control form-control-sm" required />
+                    </div>
+                    <div class="col-md-4 text-secondary">Used for exam & fee alerts</div>
+                  </div>
+
+                  <div class="row g-2 align-items-center mb-3">
+                    <label for="profAltEmail" class="col-md-3 fw-semibold">Recovery Email (Optional):</label>
+                    <div class="col-md-5">
+                      <input type="email" id="profAltEmail" class="form-control form-control-sm" placeholder="Secondary email for password reset" />
+                    </div>
+                  </div>
+
+                  <div class="row g-2 align-items-center mb-3">
+                    <label for="profEmergency" class="col-md-3 fw-semibold">Emergency Contact (Optional):</label>
+                    <div class="col-md-5">
+                      <input type="text" id="profEmergency" class="form-control form-control-sm" placeholder="e.g. 0300-XXXXXXX" />
+                    </div>
+                  </div>
+
+                  <div class="row g-2 align-items-center mb-3">
+                    <label for="profAddress" class="col-md-3 fw-semibold">Current Mailing Address:</label>
+                    <div class="col-md-5">
+                      <input type="text" id="profAddress" class="form-control form-control-sm" />
+                    </div>
+                  </div>
+
+                  <div class="row g-2 align-items-start mb-3">
+                    <div class="col-md-3 fw-semibold">Alert Preferences:</div>
+                    <div class="col-md-6">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="prefSms" />
+                        <label class="form-check-label" for="prefSms">Receive SMS alerts for attendance, date sheet & fee deadlines</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="prefEmail" />
+                        <label class="form-check-label" for="prefEmail">Receive Email notifications for assignment uploads & results</label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-sm btn-primary" style="background-color: var(--brand-blue); border-color: var(--brand-blue);">Save</button>
+                    <button type="button" id="profileCancelBtn" class="btn btn-sm btn-outline-secondary">Cancel</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Change Password -->
+          <div class="tab-pane fade" id="pane-password" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Change Password</h2>
+              </div>
+              <div class="panel-body small num-tabular">
+                <div class="border rounded p-3 mb-3" style="background-color: #f5f8fc;">
+                  <div class="fw-bold text-danger mb-2">
+                    <i class="bi bi-info-circle-fill me-1" style="color: var(--brand-blue);"></i>
+                    Note : NEW PASSWORD POLICY
+                  </div>
+                  <ol class="mb-0 ps-3" id="passwordPolicyList"></ol>
+                </div>
+
+                <div id="passwordFeedback" class="d-none border rounded p-2 px-3 mb-3 bg-light"></div>
+
+                <form id="changePasswordForm">
+                  <div class="row g-2 align-items-center mb-2">
+                    <label for="oldPwd" class="col-md-3 fw-semibold">Old Password:</label>
+                    <div class="col-md-4">
+                      <input type="password" id="oldPwd" class="form-control form-control-sm" required />
+                    </div>
+                  </div>
+
+                  <div class="row g-2 align-items-center mb-2">
+                    <label for="newPwd" class="col-md-3 fw-semibold">New Password:</label>
+                    <div class="col-md-4">
+                      <input type="password" id="newPwd" class="form-control form-control-sm" required />
+                    </div>
+                  </div>
+
+                  <div class="row g-2 align-items-center mb-3">
+                    <label for="confirmPwd" class="col-md-3 fw-semibold">Confirm New Password:</label>
+                    <div class="col-md-4">
+                      <input type="password" id="confirmPwd" class="form-control form-control-sm" required />
+                    </div>
+                  </div>
+
+                  <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-sm btn-primary" style="background-color: var(--brand-blue); border-color: var(--brand-blue);">Ok</button>
+                    <button type="reset" id="pwdClearBtn" class="btn btn-sm btn-outline-secondary">Clear</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Login History -->
+          <div class="tab-pane fade" id="pane-login-history" role="tabpanel">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Login History</h2>
+                <span class="small text-secondary">Recent CuOnline portal sign-in activity</span>
+              </div>
+              <div class="panel-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-bordered timetable-grid mb-0 num-tabular">
+                    <thead>
+                      <tr>
+                        <th>S.No</th>
+                        <th>Login Time</th>
+                        <th>Date</th>
+                        <th>IP</th>
+                      </tr>
+                    </thead>
+                    <tbody id="loginHistoryBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/shell.js"></script>
+  <script>
+    renderPortalShell("Settings", "settings");
+
+    const sm = PORTAL_DATA.settingsModule;
+
+    // 1. Load Profile Data
+    function loadProfileValues() {
+      const p = sm.profile;
+      document.getElementById("profCellPrefix").value = p.cellPrefix;
+      document.getElementById("profCellNumber").value = p.cellNumber;
+      document.getElementById("profCellDetails").value = p.cellType;
+      document.getElementById("profEmail").value = p.email;
+      document.getElementById("profAltEmail").value = p.alternateEmail;
+      document.getElementById("profEmergency").value = p.emergencyContact;
+      document.getElementById("profAddress").value = p.mailingAddress;
+      document.getElementById("prefSms").checked = p.notifySms;
+      document.getElementById("prefEmail").checked = p.notifyEmail;
+    }
+
+    loadProfileValues();
+
+    document.getElementById("profileForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      sm.profile.cellPrefix = document.getElementById("profCellPrefix").value.trim();
+      sm.profile.cellNumber = document.getElementById("profCellNumber").value.trim();
+      sm.profile.cellType = document.getElementById("profCellDetails").value;
+      sm.profile.email = document.getElementById("profEmail").value.trim();
+      sm.profile.alternateEmail = document.getElementById("profAltEmail").value.trim();
+      sm.profile.emergencyContact = document.getElementById("profEmergency").value.trim();
+      sm.profile.mailingAddress = document.getElementById("profAddress").value.trim();
+      sm.profile.notifySms = document.getElementById("prefSms").checked;
+      sm.profile.notifyEmail = document.getElementById("prefEmail").checked;
+
+      const alertBox = document.getElementById("profileSavedAlert");
+      alertBox.classList.remove("d-none");
+      alertBox.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i>Profile contact and notification preferences updated successfully.`;
+    });
+
+    document.getElementById("profileCancelBtn").addEventListener("click", () => {
+      loadProfileValues();
+      document.getElementById("profileSavedAlert").classList.add("d-none");
+    });
+
+    // 2. Password Policy & Live Validation
+    document.getElementById("passwordPolicyList").innerHTML = sm.passwordRules
+      .map((r, i) => `<li id="${r.id}" class="mb-1" style="color: var(--brand-blue);">${i + 1}. ${r.label}</li>`)
+      .join("");
+
+    function evaluatePasswordRules(pwd) {
+      const checks = {
+        "rule-len": pwd.length >= 8,
+        "rule-num": /\d/.test(pwd),
+        "rule-spec": /[^A-Za-z0-9]/.test(pwd),
+        "rule-upper": /[A-Z]/.test(pwd),
+        "rule-lower": /[a-z]/.test(pwd)
+      };
+      Object.entries(checks).forEach(([id, passed]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.style.color = pwd.length === 0 ? "var(--brand-blue)" : (passed ? "#15657a" : "#991b1b");
+        el.style.fontWeight = passed ? "600" : "400";
+      });
+      return Object.values(checks).every(Boolean);
+    }
+
+    document.getElementById("newPwd").addEventListener("input", (e) => {
+      evaluatePasswordRules(e.target.value);
+    });
+
+    document.getElementById("changePasswordForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const newPwd = document.getElementById("newPwd").value;
+      const confirmPwd = document.getElementById("confirmPwd").value;
+      const feedback = document.getElementById("passwordFeedback");
+      feedback.classList.remove("d-none");
+
+      if (!evaluatePasswordRules(newPwd)) {
+        feedback.className = "border rounded p-2 px-3 mb-3 bg-light status-warn";
+        feedback.textContent = "New password does not meet all 5 requirements in the password policy.";
+        return;
+      }
+      if (newPwd !== confirmPwd) {
+        feedback.className = "border rounded p-2 px-3 mb-3 bg-light status-warn";
+        feedback.textContent = "New Password and Confirm New Password do not match.";
+        return;
+      }
+
+      feedback.className = "border rounded p-2 px-3 mb-3 bg-light status-ok";
+      feedback.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i>Password updated successfully.`;
+      e.target.reset();
+      evaluatePasswordRules("");
+    });
+
+    document.getElementById("pwdClearBtn").addEventListener("click", () => {
+      setTimeout(() => {
+        evaluatePasswordRules("");
+        document.getElementById("passwordFeedback").classList.add("d-none");
+      }, 0);
+    });
+
+    // 3. Login History Table
+    document.getElementById("loginHistoryBody").innerHTML = sm.loginHistory.map(row => `
+      <tr>
+        <td>${row.sn}</td>
+        <td>${row.time}</td>
+        <td>${row.date}</td>
+        <td>${row.ip}</td>
+      </tr>
+    `).join("");
+
+    // Support direct hash links (#profile, #password, #login-history)
+    const tabHashMap = {
+      "#profile": "tab-profile-btn",
+      "#password": "tab-password-btn",
+      "#login-history": "tab-login-history-btn"
+    };
+    const targetTab = tabHashMap[window.location.hash];
+    if (targetTab) {
+      new bootstrap.Tab(document.getElementById(targetTab)).show();
+    }
+  </script>
+</body>
+</html>

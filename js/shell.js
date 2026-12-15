@@ -28,7 +28,7 @@ function renderPortalShell(pageTitle, activeKey) {
     ]},
     { group: "Account", items: [
       { key: "app", label: "Mobile App Activation", href: "mobile-app.html", icon: "bi-phone" },
-      { key: "settings", label: "Settings", href: "account.html#settings", icon: "bi-sliders" }
+      { key: "settings", label: "Settings", href: "settings.html", icon: "bi-sliders" },
     ]}
   ];
 
@@ -80,7 +80,7 @@ function renderPortalShell(pageTitle, activeKey) {
         </div>
         <div class="d-flex align-items-center gap-3 small">
           <span class="status-ok"><i class="bi bi-check-circle-fill me-1"></i>${s.standingNote}</span>
-          <a href="account.html#settings" class="text-decoration-none text-secondary">Password</a>
+          <a href="settings.html#password" class="text-decoration-none text-secondary">Password</a>
           <a href="#signout" class="text-decoration-none text-secondary">Sign Out</a>
         </div>
       </header>

@@ -790,6 +790,38 @@ const PORTAL_DATA = {
       "2 - Activate the App from this Page.",
       "3 - Use same Password for Portal and App Login."
     ]
+  },
+
+  settingsModule: {
+    profile: {
+      cellPrefix: "0319",
+      cellNumber: "0964392",
+      cellType: "Personal",
+      email: "amirshah191623@gmail.com",
+      alternateEmail: "",
+      emergencyContact: "",
+      mailingAddress: "Sarban Chowk, Abbottabad",
+      notifySms: true,
+      notifyEmail: true
+    },
+    passwordRules: [
+      { id: "rule-len", label: "At least 8 characters." },
+      { id: "rule-num", label: "At least One number (digit)." },
+      { id: "rule-spec", label: "At least One special character." },
+      { id: "rule-upper", label: "At least One Upper Case letter." },
+      { id: "rule-lower", label: "At least One Lower Case letter." }
+    ],
+    loginHistory: [
+      { sn: 1, time: "6:13 PM", date: "Monday, Dec 14, 2026", ip: "103.229.190.178" },
+      { sn: 2, time: "4:12 PM", date: "Monday, Dec 14, 2026", ip: "103.229.190.178" },
+      { sn: 3, time: "4:09 PM", date: "Monday, Dec 14, 2026", ip: "103.229.190.178" },
+      { sn: 4, time: "3:40 PM", date: "Monday, Dec 14, 2026", ip: "103.229.190.178" },
+      { sn: 5, time: "12:31 PM", date: "Sunday, Dec 13, 2026", ip: "103.229.190.178" },
+      { sn: 6, time: "10:22 PM", date: "Saturday, Dec 12, 2026", ip: "103.229.190.178" },
+      { sn: 7, time: "1:53 PM", date: "Friday, Dec 11, 2026", ip: "121.52.150.210" },
+      { sn: 8, time: "9:17 AM", date: "Friday, Dec 11, 2026", ip: "121.52.150.210" },
+      { sn: 9, time: "11:34 AM", date: "Thursday, Dec 10, 2026", ip: "103.229.190.186" }
+    ]
   }
   
 };
