@@ -822,6 +822,23 @@ const PORTAL_DATA = {
       { sn: 8, time: "9:17 AM", date: "Friday, Dec 11, 2026", ip: "121.52.150.210" },
       { sn: 9, time: "11:34 AM", date: "Thursday, Dec 10, 2026", ip: "103.229.190.186" }
     ]
+  },
+
+  loginModule: {
+    sessions: [
+      "FA01", "SP02", "FA02", "SP03", "FA03", "SP04", "FA04", "SP05", "FA05",
+      "SP06", "FA06", "SP07", "FA07", "SP08", "FA08", "SP09", "FA09", "SP10",
+      "FA10", "SP11", "FA11", "SP12", "FA12", "SP13", "FA13", "SP14", "FA14",
+      "SP15", "FA15", "SP16", "FA16", "SP17", "FA17", "SP18", "FA18", "SP19",
+      "FA19", "SP20", "FA20", "SP21", "FA21", "SP22", "FA22", "SP23", "FA23",
+      "SP24", "FA24", "SP25", "FA25", "SP26", "FA26"
+    ],
+    programs: [
+      "BBA", "BCS", "BSE", "BEE", "BPH", "BSB", "CVE", "EPE", "MTH", "PHY", "CHM", "HUM"
+    ],
+    defaultSession: "SP24",
+    defaultProgram: "BCS",
+    defaultDigits: "018"
   }
   
 };

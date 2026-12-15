@@ -81,7 +81,7 @@ function renderPortalShell(pageTitle, activeKey) {
         <div class="d-flex align-items-center gap-3 small">
           <span class="status-ok"><i class="bi bi-check-circle-fill me-1"></i>${s.standingNote}</span>
           <a href="settings.html#password" class="text-decoration-none text-secondary">Password</a>
-          <a href="#signout" class="text-decoration-none text-secondary">Sign Out</a>
+          <a href="login.html" class="text-decoration-none text-secondary">Sign Out</a>
         </div>
       </header>
     `;
