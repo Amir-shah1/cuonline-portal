@@ -162,6 +162,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/portal-loader.js"></script>
   <script src="js/shell.js"></script>
   <script>
     renderPortalShell("Fee Challans & History", "fee");
@@ -196,12 +197,13 @@
         <td>${r.assistancePaid}</td>
         <td>${r.duesPaid}</td>
         <td>${r.refund}</td>
-        <td>${r.balance}</td>
+        <td class="${r.balanceRaw > 0 ? "status-warn fw-semibold" : ""}">${r.balance}</td>
       </tr>
     `).join("");
 
     document.getElementById("boardingFeeText").textContent = fm.boardingFeeMessage;
     document.getElementById("miscFeeText").textContent = fm.otherMiscFeeMessage;
   </script>
+  <script type="module" src="js/live-sync.js"></script>
 </body>
 </html>

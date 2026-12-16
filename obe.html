@@ -211,6 +211,18 @@
 
                 <div class="panel mb-3">
                   <div class="panel-header">
+                    <h3 class="panel-title">My PLO Attainment (%)</h3>
+                  </div>
+                  <div class="panel-body">
+                    <div class="small text-secondary mb-2">Red bars are below the 50% threshold · PLOs not assessed yet are left empty.</div>
+                    <div class="chart-box">
+                      <canvas id="ploAttainmentChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel mb-3">
+                  <div class="panel-header">
                     <h3 class="panel-title">PLOs Below 50%</h3>
                   </div>
                   <div class="panel-body small text-secondary" id="ploBelow50Text"></div>
@@ -253,6 +265,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/portal-loader.js"></script>
   <script src="js/shell.js"></script>
   <script>
     renderPortalShell("OBE (CLO / PLO)", "obe");
@@ -386,6 +399,28 @@
     document.getElementById("obeStudentName").textContent = s.name;
     document.getElementById("ploBelow50Text").textContent = obe.ploAchievement.below50Note;
 
+    // Student's own PLO attainment (from Firestore obe.ploAttainment)
+    const ploValues = obe.ploAchievement.attainment || [];
+    new Chart(document.getElementById("ploAttainmentChart"), {
+      type: "bar",
+      data: {
+        labels: ploValues.map((_, i) => `PLO${i + 1}`),
+        datasets: [{
+          label: "Attainment %",
+          data: ploValues,
+          backgroundColor: ploValues.map(v => v !== null && v < 50 ? "#b91c1c" : "#19589c"),
+          borderRadius: 2,
+          maxBarThickness: 36
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { x: { grid: { display: false } }, y: { min: 0, max: 100 } }
+      }
+    });
+
     document.getElementById("cohortCloBody").innerHTML = obe.ploAchievement.cohortRows.map(row => `
       <tr>
         <td>${row.sn}</td>
@@ -401,5 +436,6 @@
       </tr>
     `).join("");
   </script>
+  <script type="module" src="js/live-sync.js"></script>
 </body>
 </html>

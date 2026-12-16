@@ -134,8 +134,14 @@ cuonline-portal/
 ├── css/
 │   └── portal.css              # Global Design Tokens (Colors, Typography, Tables, Print CSS)
 ├── js/
-│   ├── data.js                 # Centralized JSON-like State Store (PORTAL_DATA)
-│   └── shell.js                # Reusable Sidebar, Mobile Drawer, Topbar & Student Header
+│   ├── data.js                 # Default / fallback data store (PORTAL_DATA)
+│   ├── portal-loader.js        # Maps the signed-in student's Firestore record onto PORTAL_DATA
+│   ├── shell.js                # Reusable Sidebar, Mobile Drawer, Topbar & Student Header
+│   ├── firebase-config.js      # ← paste your firebaseConfig keys here
+│   ├── firebase-service.js     # All Firestore reads/writes (login, books, reservations)
+│   ├── seed-data.js            # 5 demo students, 15 books, campus config
+│   ├── seed-firestore.js       # Uploads seed-data.js in one batch write
+│   └── live-sync.js            # Refreshes the cached record in the background on each page
 └── assets/
     ├── comsats-logo.png        # Institutional Crest
     └── student-photo.jpg       # Student Profile Portrait
@@ -171,3 +177,42 @@ Although the frontend currently runs with structured mock/real data inside `js/d
 | **Library (`boarding-library.html`)** | Broken reservation link; no search | User Control & Freedom + Recognition | Multi-filter Book Finder (Search, Category, Status, Sort) ready for DB |
 | **Applications (`applications.html`)** | Manual fee errors; typos | Error Prevention | Auto-calculated fee & working days based on selected semesters |
 | **Settings (`settings.html`)** | Static password rules; no feedback | Informative Feedback | Real-time 5-rule password policy validator + Profile & Login History |
+
+---
+
+## 5. Firebase Cloud Firestore Integration
+
+### 5.1 Setup (one time)
+1. **Create the project:** [Firebase Console](https://console.firebase.google.com) → *Add project* (e.g. `comsats-cuonline-hci`).
+2. **Create Firestore:** *Build → Firestore Database → Create database* → Native mode, a nearby region (e.g. `asia-south1`), **Test mode**.
+3. **Register a web app:** *Project Overview → Web (`</>`)* → copy the `firebaseConfig` object.
+4. **Paste the keys** into `js/firebase-config.js` (replace every `PASTE_...` value).
+5. **Serve over http:** in VS Code, right-click `login.html` → **Open with Live Server**. (ES modules and Firebase do not load from `file://`.)
+6. On the login page click **Seed Firestore**, then sign in with any demo account.
+
+> Test-mode rules expire after 30 days. After that, update the rules in *Firestore → Rules* or the portal will show a "rules blocked the request" message.
+
+### 5.2 Demo accounts
+| Student | Roll No | Password | Profile |
+| :--- | :--- | :--- | :--- |
+| Amir Ali Shah | SP24-BCS-018 | `Amir@018` | CGPA 3.68, 86–100% attendance, library member, fees clear |
+| Haider Tahir | SP24-BCS-034 | `Haider@034` | CGPA 2.57, 65% / 78% / 88% attendance, one F, PKR 60,500 due, non-member |
+| Sadeeque Malik | SP24-BCS-089 | `Sadeeque@089` | CGPA 3.95, A/A+ grades, ~100% attendance, merit scholarship, member |
+| Ayesha Noor | SP24-BCS-042 | `Ayesha@042` | CGPA 3.45, one lab at 60%, need-based scholarship, PKR 5,000 refund, member |
+| Bilal Ahmed Khan | SP24-BCS-055 | `Bilal@055` | CGPA 1.94 (probation), **10%** in Linear Algebra and **100%** in HCI, PKR 136,500 due, membership expired |
+
+### 5.3 Data model
+| Collection | Document ID | Contents |
+| :--- | :--- | :--- |
+| `students` | `SP24-BCS-018` | `regNo`, `rollParts`, `password`, `profile`, `courses`, `attendance`, `results`, `obe`, `feeHistory`, `challans`, `scholarships`, `reservedBooks`, `borrowHistory`, `loginHistory` |
+| `library_books` | ISBN | `title`, `author`, `category`, `year`, `callNo`, `status` (Available / Reserved / Borrowed), `reservedBy`, `borrowedBy` |
+| `portal_config` | `campus_info` | Shared timetable, date sheet, fee office contact, scholarship programs, grading scale, attendance policy, library filters |
+
+### 5.4 How it works (viva talking points)
+* **Login (`login.html`):** the RollNo dropdowns build the document ID (`SP24-BCS-018`). The page reads `students/SP24-BCS-018`. If it is missing it says so (and offers seeding when the collection is empty), and if the password is wrong it says so. On success it records the login in `loginHistory` and caches the student and campus config in `sessionStorage`.
+* **Rendering every page:** `portal-loader.js` runs before each page script. It reads the cached record and maps it onto `PORTAL_DATA`, computing attendance %, eligibility (75% rule), grade distribution, SGPA trend, fee balance and PLOs below 50%. Page scripts stay synchronous and unchanged.
+* **Freshness:** `live-sync.js` re-reads the student document in the background. If you edit a value in the Firebase Console, the page reloads once with the new value.
+* **Library:** `boarding-library.html` reads `library_books` live. **Request Reservation** runs a Firestore **transaction**: it checks membership and availability, sets the book to *Reserved* and appends to the student's `reservedBooks`, all or nothing. Non-members see the button disabled.
+* **Seeding:** `seed-firestore.js` writes all 21 documents in a single **batch** (atomic).
+* **Fallbacks:** if Firebase is not configured or offline, login offers *Continue offline*, which verifies against the local copy in `seed-data.js`. With no session at all, pages show `data.js`. A badge in the top bar always shows the data source (*Live · Cloud Firestore*, *Offline copy*, or *Demo data*).
+* **Security note:** passwords are stored in plain text and checked client-side for this lab demo only. A production system would use Firebase Authentication and locked-down security rules.

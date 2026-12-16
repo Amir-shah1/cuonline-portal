@@ -134,6 +134,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/portal-loader.js"></script>
   <script src="js/shell.js"></script>
   <script>
     renderPortalShell("Dashboard", "dashboard");
@@ -188,7 +189,9 @@
         datasets: [{
           label: "Attendance %",
           data: PORTAL_DATA.overallAttendance.values,
-          backgroundColor: "#19589c",
+          // Blue = eligible (>= 75%), amber = short, red = critical (< 50%)
+          backgroundColor: PORTAL_DATA.overallAttendance.values.map(v =>
+            v >= PortalUtil.ATTENDANCE_MIN ? "#19589c" : v >= 50 ? "#d97706" : "#b91c1c"),
           borderRadius: 3,
           maxBarThickness: 44
         }]
@@ -200,7 +203,7 @@
           legend: { display: false },
           tooltip: {
             callbacks: {
-              label: (ctx) => `${PORTAL_DATA.overallAttendance.courses[ctx.dataIndex]}: ${ctx.parsed.y}%`
+              label: (ctx) => `${PORTAL_DATA.overallAttendance.courses[ctx.dataIndex]}: ${ctx.parsed.y}% — ${PortalUtil.attendanceStatus(ctx.parsed.y).label}`
             }
           }
         },
@@ -287,5 +290,6 @@
       }
     });
   </script>
+  <script type="module" src="js/live-sync.js"></script>
 </body>
 </html>

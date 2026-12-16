@@ -78,12 +78,35 @@ function renderPortalShell(pageTitle, activeKey) {
             </div>
           </div>
         </div>
-        <div class="d-flex align-items-center gap-3 small">
-          <span class="status-ok"><i class="bi bi-check-circle-fill me-1"></i>${s.standingNote}</span>
+        <div class="d-flex align-items-center gap-3 small flex-wrap justify-content-end">
+          ${s.standingOk === false
+            ? `<span class="status-warn"><i class="bi bi-exclamation-triangle-fill me-1"></i>${s.standingNote}</span>`
+            : `<span class="status-ok"><i class="bi bi-check-circle-fill me-1"></i>${s.standingNote}</span>`}
+          ${renderDataSourceBadge()}
           <a href="settings.html#password" class="text-decoration-none text-secondary">Password</a>
-          <a href="login.html" class="text-decoration-none text-secondary">Sign Out</a>
+          <a href="login.html" id="signOutLink" class="text-decoration-none text-secondary">Sign Out</a>
         </div>
       </header>
     `;
+
+    // Signing out removes the cached student session (see portal-loader.js).
+    document.getElementById("signOutLink").addEventListener("click", () => {
+      if (window.PortalSession) window.PortalSession.clear();
+    });
   }
+}
+
+// Small pill showing where the page's data came from (Firestore / offline / demo).
+function renderDataSourceBadge() {
+  const src = PORTAL_DATA.dataSource || { mode: "demo", label: "Demo data (js/data.js)" };
+  const styles = {
+    live: { icon: "bi-cloud-check-fill", color: "#15657a", bg: "#e6f4f1" },
+    offline: { icon: "bi-hdd-fill", color: "#8a5a00", bg: "#fff6e0" },
+    demo: { icon: "bi-file-earmark-code", color: "#435060", bg: "#eef1f5" }
+  }[src.mode];
+  return `
+    <span class="rounded-pill px-2 py-1" title="Data source" style="background:${styles.bg}; color:${styles.color}; font-weight:600;">
+      <i class="bi ${styles.icon} me-1"></i>${src.label}
+    </span>
+  `;
 }
