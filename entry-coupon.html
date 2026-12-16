@@ -12,7 +12,7 @@
   <div class="app-shell">
     <div id="sidebarMount"></div>
 
-    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+    <div class="offcanvas offcanvas-start text-white drawer-brand" tabindex="-1" id="mobileNavDrawer" aria-label="Portal navigation">
       <div class="offcanvas-header border-bottom border-light border-opacity-15">
         <div class="d-flex align-items-center gap-2">
           <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
@@ -31,8 +31,8 @@
 
       <main class="app-content">
         <div class="d-flex justify-content-end mb-3 ecard-actions">
-          <button type="button" class="btn btn-sm btn-primary" style="background-color: var(--brand-blue); border-color: var(--brand-blue);" onclick="window.print()">
-            <i class="bi bi-printer me-1"></i>Print Exam Entry Coupon
+          <button type="button" class="btn btn-sm btn-brand" onclick="window.print()">
+            <i class="bi bi-printer me-1"></i>Print Entry Coupon
           </button>
         </div>
 
@@ -47,8 +47,8 @@
           <div class="coupon-header">
             <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="coupon-logo" />
             <div class="text-center">
-              <div class="fs-5 fw-bold" style="color: var(--brand-indigo);">COMSATS University Islamabad</div>
-              <div class="fw-semibold" style="color: var(--brand-blue);">Abbottabad Campus</div>
+              <div class="fs-5 fw-bold text-indigo">COMSATS University Islamabad</div>
+              <div class="fw-semibold text-brand">Abbottabad Campus</div>
               <div class="small fw-semibold text-secondary mt-1" id="couponExamLabel"></div>
             </div>
             <img src="assets/student-photo.jpg" alt="Student Photo" class="coupon-photo" onerror="this.style.background='#e2e8f0'" />

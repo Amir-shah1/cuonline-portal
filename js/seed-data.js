@@ -560,7 +560,7 @@ export const SEED_BOOKS = [
 
 export const SEED_PORTAL_CONFIG = {
   campusName: "COMSATS University Islamabad, Abbottabad Campus",
-  attendancePolicy: { minimumPercent: 75, warningPercent: 80 },
+  attendancePolicy: { minimumPercent: 80, nearPercent: 75 },
   gradingScale: GRADE_SCALE,
   feeContact: {
     officeName: "Accounts & Fee Section — COMSATS University Islamabad, Abbottabad Campus",

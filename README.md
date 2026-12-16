@@ -1,218 +1,259 @@
-# COMSATS CuOnline (Abbottabad Campus) — Student Portal Redesign
-## Human-Computer Interaction (HCI) Final Lab Project Report
+# CUOnline Student Portal — Redesign
+**COMSATS University Islamabad, Abbottabad Campus**
+Human-Computer Interaction (HCI) & Computer Graphics — Final Lab Project
 
-**Department of Computer Science**  
-**COMSATS University Islamabad, Abbottabad Campus**  
-**Course:** Human-Computer Interaction (HCI) — Final Lab Evaluation  
-
-### Group Members
-| S.No | Student Name | Registration Number |
+| Member | Roll No | Role |
 | :--- | :--- | :--- |
-| **1** | **Amir Ali Shah** | **SP24-BCS-018** |
-| **2** | **Haider Tahir** | **SP24-BCS-034** |
-| **3** | **Sadeeque Malik** | **SP24-BCS-089** |
+| **Amir Ali Shah** | SP24-BCS-018 | Team Lead & Final Approver |
+| **Haider Tahir** | SP24-BCS-034 | Database & Data Layer |
+| **Sadeeque Malik** | SP24-BCS-089 | Comparison Testing & Evaluation Form |
 
 ---
 
-## 1. Executive Summary
-The legacy **COMSATS CuOnline Student Information System (`sis.cuiatd.edu.pk`)** provides critical academic, financial, and administrative services to students, yet its dated ASP.NET table-based interface suffers from severe usability bottlenecks, visual clutter, unclear domain terminology (such as OBE/CLO/PLO), non-responsive layouts, and broken/incomplete task flows (such as Library Book Reservation).
+## 1. Project Overview
 
-In this Final Lab project, we conducted a systematic **Heuristic & Cognitive Evaluation** of the original portal using **Jakob Nielsen’s 10 Usability Heuristics**, **Ben Shneiderman’s 8 Golden Rules of Interface Design**, **Fitts’s Law**, **Hick’s Law**, and **Norman’s Design Principles (Affordance, Feedback, & Conceptual Models)**. Based on these findings, we designed and implemented a modern, cohesive, responsive, and modular web portal (`cuonline-portal/`) that preserves institutional identity while solving every identified HCI violation.
+### What is this?
+CUOnline (`sis.cuiatd.edu.pk`) is the website COMSATS students use to see their courses, attendance, results, fees and more. We rebuilt its student side as a modern, responsive web portal with **17 screens**: the login page, the dashboard and 15 module pages.
 
----
+### Why did we redesign it?
+The original portal works, but it is hard to use:
 
-## 2. HCI Principles Violated in the Original Portal & How We Solved Them
+| Problem in the original portal | What we did |
+| :--- | :--- |
+| Flat menu with 17+ links and no grouping | 6 labelled menu groups: Overview, Academics, Schedule & Exams, Finance, Services, Account |
+| No feedback when you make a mistake (e.g. wrong roll number) | Clear error messages and live checks on forms |
+| Jargon such as CLO, PLO and "Only Thr" with no explanation | Plain-English explanations on the OBE page |
+| Fixed-width tables that break on phones | Responsive layout with a slide-out menu on mobile |
+| Library "Reserve a book" link leads nowhere | Working book search, filters and reservation |
+| Important numbers (attendance, dues) spread over many pages | One dashboard showing what needs attention |
+| Fees and working days for applications calculated by hand | Calculated automatically |
 
-### 2.1 Heuristic 1: Visibility of System Status *(Nielsen)* & Informative Feedback *(Shneiderman)*
-* **Violation in Original Portal:**
-  * On the **Login Page**, there is no feedback when a user enters invalid roll digits or leaves fields blank before postback, nor any indication of standard vs. hybrid course mode.
-  * In **Change Password**, password rules are static red text; the user receives zero real-time feedback while typing whether their password satisfies length, digit, special character, uppercase, or lowercase rules.
-  * In **Library (`BooksReserved.aspx`)**, a static error banner states *"You do not have a library membership"* with no interactive search status, filter count, or request feedback.
-  * On **Result Card**, numerical marks are hidden behind a full-page reload without clear state indication.
-* **How We Solved It in Our Redesign:**
-  * **Live Password Rule Validation (`settings.html`):** As the user types a new password, each of the 5 COMSATS policy requirements dynamically changes color and weight in real time (`#15657a` green-teal when satisfied vs. `#991b1b` alert red when unmet).
-  * **Instant State & Action Feedback:** Submitting forms in **Application Processing (`applications.html`)**, **University Clearance (`clearance.html`)**, **Sibling Info (`scholarships-siblings.html`)**, and **Mobile App Activation (`mobile-app.html`)** immediately updates status tables and displays contextual confirmation banners without page reloads.
-  * **Interactive Marks Toggle (`result-card.html`):** Clicking *"Click Here to View Marks"* dynamically injects the `Marks` column across all semester tables and updates the button label to *"Hide Marks Column"*.
-
----
-
-### 2.2 Heuristic 2: Match Between System and the Real World *(Nielsen)*
-* **Violation in Original Portal:**
-  * **OBE (CLO / PLO) Module:** Displays raw matrices (`PLO1`–`PLO12`, `TheoryCLO Attainment`, `Cohort level CLO Attainment`) filled with unexplained numbers (`38`, `11`, `2.24`, `3.92`) and acronyms (`CLO`, `PLO`, `Only Thr`). Students cannot tell what a CLO vs. a PLO means or what the numbers represent.
-  * **Fee History (`FeeHistorySFMS.aspx`):** Displays dense accounting codes (`SP24-BCS-Prog-Sem-1st`, `Assistance Paid`, `Total Refund Amount :: 0.00`) without any direct contact channel when a student has a challan or 1Bill discrepancy.
-* **How We Solved It in Our Redesign:**
-  * **Plain-Language Conceptual Guide (`obe.html`):** Added a clear, jargon-free explanation banner at the top of the OBE module explaining that **CLO** measures skill attainment inside a single course (quizzes, labs, exams) while **PLO** maps those course outcomes to degree-level graduate competencies.
-  * **Human-Centered Fee Support (`fee.html`):** Added a dedicated **Fee Department Contact & Queries** card displaying the Abbottabad Accounts & Fee office phone (`0992-383591-6`), email, and instructions to quote their Registration Number and Challan No, alongside a collapsible **How to Pay 1Bill Invoice** step-by-step guide.
+We used **Nielsen's 10 heuristics**, **Shneiderman's 8 golden rules**, **Fitts's law**, **Hick's law** and **Norman's principles** to find these problems and guide the fixes (see Section 4).
 
 ---
 
-### 2.3 Heuristic 3: User Control and Freedom *(Nielsen)* & Permit Easy Reversal of Actions *(Shneiderman)*
-* **Violation in Original Portal:**
-  * Multi-page sub-menus in the legacy left sidebar (`Program PLO Details`, `Current Semester CLO`, `Semester wise CLO`, `PLO Achievement`) force full-page reloads and lose scroll/context whenever switching views.
-  * In **Library**, clicking *"Click Here To Reserve A Book Now"* leads to a dead end with no catalog filter or reset capability.
-* **How We Solved It in Our Redesign:**
-  * **Unified Tabbed Workspaces:** Related sub-views (`OBE`, `Fee Challans & History`, `Scholarships & Sibling`, `Application Processing`, `Boarding & Library`, `University Clearance`, and `Settings`) are grouped into instant Bootstrap tabs (`nav-tabs`) with URL hash support (e.g., `settings.html#password`), eliminating full-page reload friction.
-  * **Filter Reset & Form Cancel Controls:** Every form (`Settings`, `Sibling Info`, `Application Processing`, `Library Book Finder`) includes explicit **Reset Filters / Clear / Cancel** buttons that restore clean default states immediately.
+## 2. System Design
 
----
-
-### 2.4 Heuristic 4: Consistency and Standards *(Nielsen)* & Strive for Consistency *(Shneiderman)*
-* **Violation in Original Portal:**
-  * Inconsistent typography, mixed button styles (glossy legacy blue gradients vs. plain hyperlinks), inconsistent table headers (`S.No` vs. `Sr#` vs. `#`), and varying chart libraries/dark backgrounds (`Course PLOs` dark navy canvas vs. `Result` white canvas) create visual fragmentation across pages.
-  * Sidebar labels contain spelling and spacing inconsistencies (`Exam EntryCoupon`, `Applicaiton Type`, `Result Crad Fee`, `Title (To Whome)`).
-* **How We Solved It in Our Redesign:**
-  * **Shared Design System (`css/portal.css` & `js/shell.js`):** Every single page renders through a single reusable shell (`renderPortalShell(pageTitle, activeKey)`), enforcing uniform `--brand-indigo` (`#0f294a`) sidebar navigation, `--brand-blue` (`#19589c`) primary actions, `tabular-nums` alignment for all grades/marks/fees/dates, and consistent Chart.js styling.
-  * **Corrected Microcopy & Navigation:** Grouped 12 fragmented links into logical sections (**Overview**, **Academics**, **Finance**, **Services**, **Account**) and fixed all legacy typos.
-
----
-
-### 2.5 Heuristic 5: Error Prevention *(Nielsen)*
-* **Violation in Original Portal:**
-  * In **Application Processing (`apsrequest.aspx`)**, users must manually guess fees and working days, and can submit incomplete internship letters without organization details.
-  * In **Login**, users frequently enter malformed roll numbers because there is no format constraint or demo/validation feedback.
-* **How We Solved It in Our Redesign:**
-  * **Automated Fee & Working-Day Calculation (`applications.html`):** Selecting a document category, application type (e.g., *Semester Result Card*), processing speed (*Normal* vs. *Urgent*), and semester checkboxes automatically calculates the exact `Fee Amount` (`perSemesterFee × selectedSemesters × multiplier`) and `Working Days` in a read-only field—preventing calculation mistakes.
-  * **Input Constraints & Validation:** Enforced `maxlength="3"` numeric validation on roll digits (`login.html`), structured phone prefix/number splitting (`03XX` - `XXXXXXX` in `settings.html`), and mandatory confirmation checkboxes before submission.
-
----
-
-### 2.6 Heuristic 6: Recognition Rather Than Recall *(Nielsen)* & Reduce Short-Term Memory Load *(Shneiderman)*
-* **Violation in Original Portal:**
-  * On **Courses (`Courses.aspx`)**, **Course Portal**, **Time Table**, and **DateSheet**, students must remember course codes (`CSC365`, `AIC354`, `MTH231`) across separate pages without seeing teacher names, credit hours, attendance percentages, or room numbers together.
-  * On **Login**, users must recall their exact session/program code from long ungrouped dropdowns.
-* **How We Solved It in Our Redesign:**
-  * **Persistent Student Identity Header (`js/shell.js`):** Every authenticated page displays the student's photo, Name, Roll No, Program, Section, Advisor, and Registered Courses count at the top so the user never has to recall their registration metadata when filling out forms.
-  * **Context-Rich Tables & Quick-Fill:** Courses, Timetable, and DateSheet display course codes alongside full titles, instructor names, credit hours, and color-coded status indicators (`status-ok` vs. `status-warn`). The login page also includes a one-click *"Use Demo Credentials"* helper for testing.
-
----
-
-### 2.7 Heuristic 7: Flexibility and Efficiency of Use *(Nielsen)* & Fitts’s Law / Hick’s Law
-* **Violation in Original Portal:**
-  * **Fitts’s Law Violation:** Action links like `Print Fee Challan`, `Print Clearance Form`, and tiny sidebar sub-items have small hit targets with tight spacing, making them difficult to click accurately, especially on touchscreens.
-  * **Hick’s Law Violation:** Flat, ungrouped left-hand navigation with 17+ buttons increases visual search time.
-  * **Zero Mobile Responsiveness:** Fixed-width `1265px` tables overflow horizontally on laptops and mobile devices.
-* **How We Solved It in Our Redesign:**
-  * **Hick’s Law Categorization:** Organized navigation into 5 clear groups (**Overview**, **Academics**, **Finance**, **Services**, **Account**) with active-state highlighting.
-  * **Fitts’s Law Target Sizing:** Enlarged primary buttons (such as the `46px`-tall pill `Sign In` button, full-height tabs, and padded table action buttons) and added a responsive Bootstrap Offcanvas drawer (`#mobileNavDrawer`) for mobile/tablet viewports.
-  * **Multi-Criteria Book Finder (`boarding-library.html`):** Built a database-ready search and filter engine (keyword search across Title/Author/ISBN/Call No, Category dropdown, Availability Status filter, and Sort selector) so students can locate books in seconds once connected to the backend database.
-
----
-
-### 2.8 Heuristic 8: Aesthetic and Minimalist Design *(Nielsen)*
-* **Violation in Original Portal:**
-  * Heavy beveled 3D borders, noisy dark-blue textured sidebar backgrounds, redundant header bars, and cluttered multi-level borders compete with actual academic data.
-* **How We Solved It in Our Redesign:**
-  * **Clean Visual Hierarchy:** Replaced heavy 3D gradients with flat, high-contrast cards (`1px solid #d6dde6`), generous whitespace, subtle section headers (`#f8fafc`), and semantic color coding restricted strictly to status indicators and institutional branding.
-
----
-
-## 3. System Architecture (Frontend & Backend Organization — Viva Guide)
-
-For the **Final Lab Viva**, here is how the project is structured so you can explain both the **Frontend** and how it connects to a **Backend / Database**:
-
-### 3.1 Frontend Architecture (`cuonline-portal/`)
-Our frontend follows a **modular, data-driven architecture** separating **Structure (HTML)**, **Presentation (CSS)**, **Shared Layout Components (JS Shell)**, and **Application Data (JS Data Store)**:
+### 2.1 The big picture
 
 ```text
-cuonline-portal/
-├── login.html                  # Main Entry / Authentication Page (Standard & Hybrid Mode)
-├── index.html                  # Student Dashboard (KPIs, Attendance & GPA Charts, Profile)
-├── student-ecard.html          # Digital Student ID Card with Print / Download view
-├── courses.html                # Registered Courses & Attendance Summary
-├── course-portal.html          # Course Materials, Assignments, Marks & Announcements
-├── entry-coupon.html           # Printable Exam Entry Coupon
-├── timetable.html              # Weekly Class & Lab Schedule Grid
-├── datesheet.html              # Midterm / Final Exam DateSheet
-├── result-card.html            # Semester-wise Result Card, SGPA & Grade Distribution Chart
-├── obe.html                    # Outcome-Based Education (CLO / PLO Charts & Matrices)
-├── fee.html                    # Fee Challans (1Bill Guide) & Complete Semester Fee Ledger
-├── scholarships-siblings.html  # CUI Abbottabad Scholarship Awards & Sibling Concession Form
-├── boarding-library.html       # Hostel Boarding & Database-Ready Library Book Filter System
-├── clearance.html              # University Clearance Application & Department Status
-├── mobile-app.html             # CUOnline Mobile App Password Activation
-├── settings.html               # Profile Contact Info, Live Password Policy & Login History
-├── css/
-│   └── portal.css              # Global Design Tokens (Colors, Typography, Tables, Print CSS)
-├── js/
-│   ├── data.js                 # Default / fallback data store (PORTAL_DATA)
-│   ├── portal-loader.js        # Maps the signed-in student's Firestore record onto PORTAL_DATA
-│   ├── shell.js                # Reusable Sidebar, Mobile Drawer, Topbar & Student Header
-│   ├── firebase-config.js      # ← paste your firebaseConfig keys here
-│   ├── firebase-service.js     # All Firestore reads/writes (login, books, reservations)
-│   ├── seed-data.js            # 5 demo students, 15 books, campus config
-│   ├── seed-firestore.js       # Uploads seed-data.js in one batch write
-│   └── live-sync.js            # Refreshes the cached record in the background on each page
-└── assets/
-    ├── comsats-logo.png        # Institutional Crest
-    └── student-photo.jpg       # Student Profile Portrait
+ ┌──────────────────────────────────────────────────────────────────────┐
+ │                        BROWSER (the student)                         │
+ │                                                                      │
+ │   login.html ──► index.html (Dashboard) ──► 15 module pages          │
+ │                                                                      │
+ │   ┌──────────────── Presentation layer ─────────────────┐            │
+ │   │ HTML pages · Bootstrap 5 · css/portal.css (design)  │            │
+ │   │ Chart.js (charts) · js/shell.js (menu + top bar)    │            │
+ │   └─────────────────────────▲───────────────────────────┘            │
+ │                             │ reads PORTAL_DATA                      │
+ │   ┌──────────────── Data layer ─────────────────────────┐            │
+ │   │ js/data.js           default data (fallback)        │            │
+ │   │ js/portal-loader.js  puts the signed-in student's   │            │
+ │   │                      record into PORTAL_DATA        │            │
+ │   │ js/live-sync.js      refreshes it in the background │            │
+ │   └─────────────────────────▲───────────────────────────┘            │
+ │                             │ Firebase Web SDK v11                   │
+ │   ┌──────────────── Service layer ──────────────────────┐            │
+ │   │ js/firebase-config.js   project keys                │            │
+ │   │ js/firebase-service.js  every database read/write   │            │
+ │   │ js/seed-firestore.js    uploads js/seed-data.js     │            │
+ │   └─────────────────────────┬───────────────────────────┘            │
+ └─────────────────────────────┼────────────────────────────────────────┘
+                               │ HTTPS
+                ┌──────────────▼──────────────────┐
+                │  Firebase Cloud Firestore        │
+                │  students/        (5 records)    │
+                │  library_books/   (15 books)     │
+                │  portal_config/campus_info       │
+                └─────────────────────────────────┘
 ```
 
-### 3.2 Backend & Database Organization (Conceptual & Integration Ready)
-Although the frontend currently runs with structured mock/real data inside `js/data.js` (`PORTAL_DATA`), every module is designed to map directly to a **REST API + Relational Database (e.g., MySQL / SQL Server / PostgreSQL)** backend:
+### 2.2 How a page loads (in simple steps)
+1. **Sign in:** `login.html` turns *SP24 / BCS / 018* into the record ID `SP24-BCS-018`, reads it from Firestore and checks the password.
+2. **Cache:** the student's record and the shared campus data are saved in the browser tab (`sessionStorage`).
+3. **Render:** on every page, `portal-loader.js` copies that record into `PORTAL_DATA` *before* the page draws. That's why pages open instantly.
+4. **Stay fresh:** `live-sync.js` re-reads the record in the background. If someone changed it in the Firebase Console, the page refreshes once.
+5. **Fallbacks:** no internet → *Continue offline* uses a local copy of the same records. Not signed in → the demo data in `data.js`. A badge in the top bar always shows which source is in use.
 
-1. **Authentication & Session Layer (`login.html` & `settings.html`):**
-   * *Tables:* `students`, `login_logs`, `password_history`
-   * *Flow:* `POST /api/auth/login` validates `roll_no` (`CIIT/SP24-BCS-018/ATD`) and hashed password (`bcrypt`), issues a session token/JWT, and inserts a record (`login_time`, `login_date`, `ip_address`) into `login_logs`.
-2. **Academic & OBE Layer (`courses.html`, `result-card.html`, `obe.html`):**
-   * *Tables:* `courses`, `enrollments`, `attendance`, `assessments`, `clos`, `plos`, `clo_plo_mapping`
-   * *Flow:* `GET /api/students/:rollNo/obe` aggregates assessment scores mapped to `CLOs` and computes weighted `PLO` attainment percentages.
-3. **Finance & Scholarship Layer (`fee.html`, `scholarships-siblings.html`):**
-   * *Tables:* `fee_challans`, `fee_ledger`, `scholarships`, `sibling_records`
-   * *Flow:* `GET /api/students/:rollNo/fee-history` retrieves semester dues, 1Bill challan numbers, and scholarship waivers.
-4. **Services & Library Layer (`boarding-library.html`, `applications.html`, `clearance.html`):**
-   * *Tables:* `library_books`, `book_reservations`, `borrow_history`, `aps_requests`, `clearance_status`
-   * *Database Hook in Library:* In `boarding-library.html`, `PORTAL_DATA.boardingLibraryModule.booksCatalog` is intentionally initialized as an empty array `[]` wired to `getFilteredBooks()` and `renderBookCatalog()`. Connecting `GET /api/library/books?q=&category=&status=` immediately populates the live filter table and enables `POST /api/library/reservations`.
+### 2.3 Folder structure
+```text
+cuonline-portal/
+├── login.html, index.html            Sign-in and Dashboard
+├── *.html                            15 module pages (one per menu item)
+├── css/portal.css                    Colours, spacing, buttons, tables, dashboard
+├── js/
+│   ├── shell.js                      Sidebar, mobile menu, top bar, toast messages
+│   ├── data.js                       Default data (used when signed out)
+│   ├── portal-loader.js              Signed-in student → PORTAL_DATA
+│   ├── live-sync.js                  Background refresh from Firestore
+│   ├── firebase-config.js            Firebase project keys
+│   ├── firebase-service.js           All Firestore reads and writes
+│   ├── seed-data.js                  Demo students, books, campus config
+│   └── seed-firestore.js             Uploads the demo data (one batch)
+└── assets/
+    ├── comsats-logo.png
+    └── images/student-profile-banner.jpg   Dashboard banner (optional)
+```
 
----
-
-## 4. Summary Table for Quick Viva Revision
-
-| Portal Module | Legacy HCI Issue | HCI Principle Applied | Redesign Solution |
-| :--- | :--- | :--- | :--- |
-| **Login (`login.html`)** | No validation feedback; unclear Hybrid login | Visibility of System Status & Error Prevention | Roll-digit validation, show/hide password, Hybrid Campus toggle |
-| **Navigation (`shell.js`)** | 17+ flat links; zero mobile responsiveness | Hick’s Law, Fitts’s Law & Consistency | 5 categorized groups, single shared shell, mobile Offcanvas drawer |
-| **Result Card (`result-card.html`)** | Cluttered tables; rigid view | Flexibility & Minimalist Design | Grade distribution bar chart + instant *View/Hide Marks* toggle |
-| **OBE (`obe.html`)** | Unexplained CLO/PLO jargon & fragmented pages | Match Between System & Real World | Plain-English CLO/PLO guide + 4 unified analytical tabs |
-| **Fee (`fee.html`)** | No fee office contact; confusing 1Bill steps | Help & Documentation + Error Prevention | Verified Abbottabad phone (`0992-383591-6`), email & 1Bill guide |
-| **Library (`boarding-library.html`)** | Broken reservation link; no search | User Control & Freedom + Recognition | Multi-filter Book Finder (Search, Category, Status, Sort) ready for DB |
-| **Applications (`applications.html`)** | Manual fee errors; typos | Error Prevention | Auto-calculated fee & working days based on selected semesters |
-| **Settings (`settings.html`)** | Static password rules; no feedback | Informative Feedback | Real-time 5-rule password policy validator + Profile & Login History |
-
----
-
-## 5. Firebase Cloud Firestore Integration
-
-### 5.1 Setup (one time)
-1. **Create the project:** [Firebase Console](https://console.firebase.google.com) → *Add project* (e.g. `comsats-cuonline-hci`).
-2. **Create Firestore:** *Build → Firestore Database → Create database* → Native mode, a nearby region (e.g. `asia-south1`), **Test mode**.
-3. **Register a web app:** *Project Overview → Web (`</>`)* → copy the `firebaseConfig` object.
-4. **Paste the keys** into `js/firebase-config.js` (replace every `PASTE_...` value).
-5. **Serve over http:** in VS Code, right-click `login.html` → **Open with Live Server**. (ES modules and Firebase do not load from `file://`.)
-6. On the login page click **Seed Firestore**, then sign in with any demo account.
-
-> Test-mode rules expire after 30 days. After that, update the rules in *Firestore → Rules* or the portal will show a "rules blocked the request" message.
-
-### 5.2 Demo accounts
-| Student | Roll No | Password | Profile |
-| :--- | :--- | :--- | :--- |
-| Amir Ali Shah | SP24-BCS-018 | `Amir@018` | CGPA 3.68, 86–100% attendance, library member, fees clear |
-| Haider Tahir | SP24-BCS-034 | `Haider@034` | CGPA 2.57, 65% / 78% / 88% attendance, one F, PKR 60,500 due, non-member |
-| Sadeeque Malik | SP24-BCS-089 | `Sadeeque@089` | CGPA 3.95, A/A+ grades, ~100% attendance, merit scholarship, member |
-| Ayesha Noor | SP24-BCS-042 | `Ayesha@042` | CGPA 3.45, one lab at 60%, need-based scholarship, PKR 5,000 refund, member |
-| Bilal Ahmed Khan | SP24-BCS-055 | `Bilal@055` | CGPA 1.94 (probation), **10%** in Linear Algebra and **100%** in HCI, PKR 136,500 due, membership expired |
-
-### 5.3 Data model
-| Collection | Document ID | Contents |
+### 2.4 Database (Cloud Firestore)
+| Collection | Record ID | What it stores |
 | :--- | :--- | :--- |
-| `students` | `SP24-BCS-018` | `regNo`, `rollParts`, `password`, `profile`, `courses`, `attendance`, `results`, `obe`, `feeHistory`, `challans`, `scholarships`, `reservedBooks`, `borrowHistory`, `loginHistory` |
-| `library_books` | ISBN | `title`, `author`, `category`, `year`, `callNo`, `status` (Available / Reserved / Borrowed), `reservedBy`, `borrowedBy` |
-| `portal_config` | `campus_info` | Shared timetable, date sheet, fee office contact, scholarship programs, grading scale, attendance policy, library filters |
+| `students` | `SP24-BCS-018` | Profile, password, courses, attendance, results, OBE, fees, scholarships, library reservations, login history |
+| `library_books` | ISBN | Title, author, category, year, status (Available / Reserved / Borrowed) |
+| `portal_config` | `campus_info` | Timetable, date sheet, fee office contact, scholarship programs, grading scale, attendance rule |
 
-### 5.4 How it works (viva talking points)
-* **Login (`login.html`):** the RollNo dropdowns build the document ID (`SP24-BCS-018`). The page reads `students/SP24-BCS-018`. If it is missing it says so (and offers seeding when the collection is empty), and if the password is wrong it says so. On success it records the login in `loginHistory` and caches the student and campus config in `sessionStorage`.
-* **Rendering every page:** `portal-loader.js` runs before each page script. It reads the cached record and maps it onto `PORTAL_DATA`, computing attendance %, eligibility (75% rule), grade distribution, SGPA trend, fee balance and PLOs below 50%. Page scripts stay synchronous and unchanged.
-* **Freshness:** `live-sync.js` re-reads the student document in the background. If you edit a value in the Firebase Console, the page reloads once with the new value.
-* **Library:** `boarding-library.html` reads `library_books` live. **Request Reservation** runs a Firestore **transaction**: it checks membership and availability, sets the book to *Reserved* and appends to the student's `reservedBooks`, all or nothing. Non-members see the button disabled.
-* **Seeding:** `seed-firestore.js` writes all 21 documents in a single **batch** (atomic).
-* **Fallbacks:** if Firebase is not configured or offline, login offers *Continue offline*, which verifies against the local copy in `seed-data.js`. With no session at all, pages show `data.js`. A badge in the top bar always shows the data source (*Live · Cloud Firestore*, *Offline copy*, or *Demo data*).
-* **Security note:** passwords are stored in plain text and checked client-side for this lab demo only. A production system would use Firebase Authentication and locked-down security rules.
+Reserving a book uses a Firestore **transaction**: the book's status and the student's list change together, or not at all.
+
+### 2.5 Future database integration
+Every module already reads from one data object, so a university backend (REST API + SQL database) could replace Firestore without changing the pages. Only `firebase-service.js` would change.
+
+---
+
+## 3. Team Roles & Contributions
+
+### Amir Ali Shah — Team Lead & Final Approver
+- Leads overall coordination and keeps the architecture and UI aligned across all screens.
+- **Final decision-maker:** reviews and accepts (or rejects) every change, UI update, evaluation finding and test result before it is merged or submitted.
+
+### Haider Tahir — Database & Data Layer
+- Designed the Firestore structure (`students`, `library_books`, `portal_config`) and the demo records.
+- Built the data layer: login against Firestore, `portal-loader.js`, background sync, library transactions and offline fallbacks.
+- Keeps the data realistic and consistent (grades, GPA and fee balances are calculated, not typed by hand).
+
+### Sadeeque Malik — Comparison Testing & Evaluation Form
+- Builds and runs the **Google Form** used to compare the original CUOnline portal with our redesign.
+- Recruits evaluators, runs the task sessions, and collects their feedback and timings.
+- Compares the results side by side and presents the **final verdict** on which version is better, and why.
+
+---
+
+## 4. UI Screens, Flaw Evaluation & Suggested Changes
+
+### 4.1 Who evaluates which screens
+The 17 screens are split into three balanced groups:
+
+| Amir Ali Shah (6) | Haider Tahir (6) | Sadeeque Malik (5) |
+| :--- | :--- | :--- |
+| Login | OBE (CLO / PLO) | Application Processing |
+| Dashboard | Time Table | Boarding & Library |
+| Student E-Card | Date Sheet | University Clearance |
+| Courses & Marks | Exam Entry Coupon | Mobile App Activation |
+| Course Portal | Fee Challans & History | Settings |
+| Result Card | Scholarships & Sibling | |
+
+### 4.2 How each group is evaluated
+Every member checks their screens against the **same checklist**, so the findings can be compared:
+
+1. **Heuristic check:** go through Nielsen's 10 heuristics one by one.
+2. **Task walkthrough:** do the main task on that screen (e.g. "find your seat number for Linear Algebra") and note every hesitation.
+3. **Visual check:** spacing, alignment, colours, font sizes, button style, table headers.
+4. **Copy check:** is every label clear? Do buttons say what they do ("Update Password", not "Ok")?
+5. **Accessibility check:** keyboard focus visible, contrast readable, images have alt text.
+
+### 4.3 From flaw to accepted change
+```text
+ Member finds a flaw ──► Logs it (screen, heuristic, severity 1–4,
+                         screenshot, suggested fix)
+                              │
+                              ▼
+                     Amir Ali Shah reviews
+                     ┌────────┴────────┐
+                 Accepted           Rejected / needs rework
+                     │                    │
+                     ▼                    └──► back to the member
+          Change made on a Git branch
+                     │
+                     ▼
+          Amir approves the pull request ──► merged into main
+```
+
+**Flaw log** (one row per finding). The first rows come from the initial UI audit and are waiting for Amir's decision:
+
+| # | Screen | Flaw | Heuristic broken | Severity (1–4) | Suggested change | Found by | Amir's decision |
+| :- | :--- | :--- | :--- | :- | :--- | :--- | :--- |
+| 1 | Course Portal | "Download" links showed fake pop-ups | Visibility of system status | 3 | Real buttons with honest, non-blocking messages | Initial audit | Pending |
+| 2 | Settings | Submit button labelled "Ok" | Match with the real world | 2 | Rename to "Update Password" | Initial audit | Pending |
+| 3 | Dashboard | Notes such as "Semester fee up to date" shown even when fees were owed | Visibility of system status | 4 | Notes calculated from the student's real data | Initial audit | Pending |
+| … | | | | | | | |
+
+### 4.4 Main improvements applied
+- **One button style:** `btn-brand` for main actions and an outline style for secondary actions, with visible keyboard focus on every control.
+- **Clear labels:** "Show Marks / Hide Marks", "Find a Book to Reserve", "Activate App", "Save Profile", "Update Password", "Print E-Card", "Save as PDF".
+- **No dead clicks:** the fake `alert()` pop-ups were replaced with honest, non-blocking messages, and print links became real buttons.
+- **Consistent tables:** one header style, typo-free headers ("Deadline", "Upload Date"), and no duplicate columns.
+- **Dashboard (Section 5):** reorganised into four zones by priority.
+
+---
+
+## 5. The Dashboard (HCI design)
+
+| Zone | Shows | HCI principle |
+| :--- | :--- | :--- |
+| **1. Profile strip** | Banner photo, greeting, roll no, section, semester, advisor, standing | Recognition rather than recall |
+| **2. At a glance** | CGPA /4.00, average attendance %, pending assignments, dues in PKR; each card opens its page | Visibility of system status; Fitts's law (large targets) |
+| **3. This semester** | Attendance chart with course names on the bars: green = eligible (80%+), amber = near eligible (75–79%), red = short (below 75%), plus a red 80% line and a "Needs Your Attention" list | Error prevention; match with the real world (the 75% exam rule) |
+| **4. Progress & shortcuts** | GPA trend, marks by semester, next 3 exams with seat number, 6 quick links | Flexibility & efficiency; Hick's law (few, grouped choices) |
+
+**Banner image:** put a photo at `assets/images/student-profile-banner.jpg`. It is cropped neatly (`object-fit: cover`). If the file is missing, the student's initials appear on a blue gradient instead.
+
+---
+
+## 6. Comparison Testing vs. the Original Portal
+
+### 6.1 Method
+- **Who:** 10 or more BCS students who already use CUOnline.
+- **How:** each person does the same 6 tasks on **both** portals. Half start with the original and half with the redesign, so learning the tasks once doesn't favour one version.
+- **Measured:** whether the task was completed, time taken, number of wrong clicks, and a short rating after each task.
+- **At the end:** the 10-question **System Usability Scale (SUS)** for each portal, plus "Which would you rather use, and why?"
+- **Form:** Sadeeque's Google Form has one section per task and one SUS section per portal.
+
+### 6.2 Test tasks
+| # | Task |
+| :- | :--- |
+| T1 | Sign in to the portal |
+| T2 | Find your attendance % in Linear Algebra and say whether you can sit the exam |
+| T3 | Find how much fee you still owe |
+| T4 | Find and reserve a library book on Machine Learning |
+| T5 | Find the date and seat number of your HCI final exam |
+| T6 | Change your password |
+
+### 6.3 Comparison criteria and results sheet
+| Criterion | How it's measured | Original | Redesign | Better |
+| :--- | :--- | :- | :- | :- |
+| Usability | SUS score (0–100) | _ | _ | _ |
+| Task success | % of tasks completed | _ | _ | _ |
+| Navigation speed | Average seconds per task | _ | _ | _ |
+| Errors | Wrong clicks per task | _ | _ | _ |
+| Layout clarity | Rating 1–5 | _ | _ | _ |
+| Visual hierarchy | Rating 1–5 ("I could find the important information quickly") | _ | _ | _ |
+| HCI compliance | Number of heuristic violations found (Section 4) | _ | _ | _ |
+| Preference | % of evaluators who prefer this version | _ | _ | _ |
+
+Sadeeque fills in the `_` cells from the Google Form responses.
+
+### 6.4 Final result
+**Heuristic review (done):** in our expert review, the redesign fixes the violations listed in Sections 1 and 4. Examples include grouped navigation, clear feedback, plain-language OBE, a working library search and a dashboard that flags problems.
+
+**User-test verdict (pending):** the final answer to "which version is better" comes from the user test above. Sadeeque presents it, and Amir approves it before submission.
+
+> **Verdict:** _to be completed after testing_. Template: "Redesign / Original performed better on _ of 8 criteria. Average SUS: original _ vs redesign _."
+
+---
+
+## 7. How to Run
+
+1. Open the folder in **VS Code**.
+2. Right-click `login.html` → **Open with Live Server**. (Pages must be served over `http://`; opening the file directly won't load Firebase.)
+3. If the status at the bottom of the login card says *Connected · empty*, click **Seed Firestore**.
+4. Click **Show demo student accounts** and pick a student:
+
+| Student | Roll No | Password | Good for testing |
+| :--- | :--- | :--- | :--- |
+| Amir Ali Shah | SP24-BCS-018 | `Amir@018` | Strong record, library member, no dues |
+| Haider Tahir | SP24-BCS-034 | `Haider@034` | 65% / 78% / 88% attendance, PKR 60,500 due |
+| Sadeeque Malik | SP24-BCS-089 | `Sadeeque@089` | A/A+ grades, merit scholarship |
+| Ayesha Noor | SP24-BCS-042 | `Ayesha@042` | Need-based scholarship, one lab below 80% |
+| Bilal Ahmed Khan | SP24-BCS-055 | `Bilal@055` | 10% attendance in one course, probation, dues |
+
+**Note:** this is a lab demo. Passwords are stored in plain text, and the database is in Firestore *test mode*, so don't put real student data in it. A real system would use Firebase Authentication and locked-down security rules.

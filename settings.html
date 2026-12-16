@@ -12,7 +12,7 @@
   <div class="app-shell">
     <div id="sidebarMount"></div>
 
-    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+    <div class="offcanvas offcanvas-start text-white drawer-brand" tabindex="-1" id="mobileNavDrawer" aria-label="Portal navigation">
       <div class="offcanvas-header border-bottom border-light border-opacity-15">
         <div class="d-flex align-items-center gap-2">
           <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
@@ -51,7 +51,7 @@
                 <span class="small text-secondary">Account & Notification Settings</span>
               </div>
               <div class="panel-body small num-tabular">
-                <div class="border rounded p-2 px-3 mb-3 bg-light" style="color: var(--brand-blue);">
+                <div class="info-note mb-3">
                   <i class="bi bi-info-circle me-1"></i>
                   <strong>Note:</strong> Please enter the following details to get full access to CUOnline Student Console. The cell number and email will be used for CUOnline notifications.
                 </div>
@@ -125,8 +125,8 @@
                   </div>
 
                   <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-sm btn-primary" style="background-color: var(--brand-blue); border-color: var(--brand-blue);">Save</button>
-                    <button type="button" id="profileCancelBtn" class="btn btn-sm btn-outline-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-sm btn-brand">Save Profile</button>
+                    <button type="button" id="profileCancelBtn" class="btn btn-sm btn-outline-secondary">Discard Changes</button>
                   </div>
                 </form>
               </div>
@@ -140,10 +140,9 @@
                 <h2 class="panel-title">Change Password</h2>
               </div>
               <div class="panel-body small num-tabular">
-                <div class="border rounded p-3 mb-3" style="background-color: #f5f8fc;">
-                  <div class="fw-bold text-danger mb-2">
-                    <i class="bi bi-info-circle-fill me-1" style="color: var(--brand-blue);"></i>
-                    Note : NEW PASSWORD POLICY
+                <div class="info-note mb-3">
+                  <div class="fw-semibold text-indigo mb-2">
+                    <i class="bi bi-shield-lock me-1"></i>Your new password must have:
                   </div>
                   <ol class="mb-0 ps-3" id="passwordPolicyList"></ol>
                 </div>
@@ -152,29 +151,29 @@
 
                 <form id="changePasswordForm">
                   <div class="row g-2 align-items-center mb-2">
-                    <label for="oldPwd" class="col-md-3 fw-semibold">Old Password:</label>
+                    <label for="oldPwd" class="col-md-3 fw-semibold">Current Password</label>
                     <div class="col-md-4">
                       <input type="password" id="oldPwd" class="form-control form-control-sm" required />
                     </div>
                   </div>
 
                   <div class="row g-2 align-items-center mb-2">
-                    <label for="newPwd" class="col-md-3 fw-semibold">New Password:</label>
+                    <label for="newPwd" class="col-md-3 fw-semibold">New Password</label>
                     <div class="col-md-4">
                       <input type="password" id="newPwd" class="form-control form-control-sm" required />
                     </div>
                   </div>
 
                   <div class="row g-2 align-items-center mb-3">
-                    <label for="confirmPwd" class="col-md-3 fw-semibold">Confirm New Password:</label>
+                    <label for="confirmPwd" class="col-md-3 fw-semibold">Confirm New Password</label>
                     <div class="col-md-4">
                       <input type="password" id="confirmPwd" class="form-control form-control-sm" required />
                     </div>
                   </div>
 
                   <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-sm btn-primary" style="background-color: var(--brand-blue); border-color: var(--brand-blue);">Ok</button>
-                    <button type="reset" id="pwdClearBtn" class="btn btn-sm btn-outline-secondary">Clear</button>
+                    <button type="submit" class="btn btn-sm btn-brand">Update Password</button>
+                    <button type="reset" id="pwdClearBtn" class="btn btn-sm btn-outline-secondary">Clear Fields</button>
                   </div>
                 </form>
               </div>

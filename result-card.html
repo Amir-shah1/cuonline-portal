@@ -12,7 +12,7 @@
   <div class="app-shell">
     <div id="sidebarMount"></div>
 
-    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+    <div class="offcanvas offcanvas-start text-white drawer-brand" tabindex="-1" id="mobileNavDrawer" aria-label="Portal navigation">
       <div class="offcanvas-header border-bottom border-light border-opacity-15">
         <div class="d-flex align-items-center gap-2">
           <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
@@ -47,8 +47,8 @@
             </div>
 
             <div class="text-center mb-3">
-              <button type="button" id="toggleMarksBtn" class="btn btn-sm btn-primary" style="background-color: var(--brand-blue); border-color: var(--brand-blue);">
-                Click Here to View Marks
+              <button type="button" id="toggleMarksBtn" class="btn btn-sm btn-brand">
+                <i class="bi bi-eye me-1"></i>Show Marks
               </button>
             </div>
 
@@ -124,7 +124,7 @@
       const container = document.getElementById("semesterCardsContainer");
       container.innerHTML = rc.semesters.map(sem => `
         <div class="panel mb-3 num-tabular">
-          <div class="panel-header" style="background-color: var(--bg-subtle);">
+          <div class="panel-header panel-header-subtle">
             <h3 class="panel-title">${sem.title}</h3>
           </div>
           <div class="panel-body p-0">
@@ -151,7 +151,7 @@
                       <td>${c.gp}</td>
                     </tr>
                   `).join("")}
-                  <tr style="background-color: #fafbfd; font-weight: 600;">
+                  <tr class="table-total-row">
                     <td colspan="2">SGPA: ${sem.sgpa}</td>
                     <td colspan="${showMarksColumn ? 4 : 3}">Academic Status: ${sem.status}</td>
                   </tr>
@@ -165,7 +165,10 @@
 
     document.getElementById("toggleMarksBtn").addEventListener("click", (e) => {
       showMarksColumn = !showMarksColumn;
-      e.currentTarget.textContent = showMarksColumn ? "Hide Marks Column" : "Click Here to View Marks";
+      e.currentTarget.innerHTML = showMarksColumn
+        ? `<i class="bi bi-eye-slash me-1"></i>Hide Marks`
+        : `<i class="bi bi-eye me-1"></i>Show Marks`;
+      e.currentTarget.setAttribute("aria-pressed", String(showMarksColumn));
       renderSemesters();
     });
 

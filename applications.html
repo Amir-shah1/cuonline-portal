@@ -12,7 +12,7 @@
   <div class="app-shell">
     <div id="sidebarMount"></div>
 
-    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+    <div class="offcanvas offcanvas-start text-white drawer-brand" tabindex="-1" id="mobileNavDrawer" aria-label="Portal navigation">
       <div class="offcanvas-header border-bottom border-light border-opacity-15">
         <div class="d-flex align-items-center gap-2">
           <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
@@ -97,7 +97,7 @@
 
                   <div class="row g-3 mb-3">
                     <div class="col-md-6">
-                      <label for="apsToWhom" class="form-label fw-semibold mb-1">Internship Specific * — Title (To Whom)</label>
+                      <label for="apsToWhom" class="form-label fw-semibold mb-1">Addressed To <span class="text-secondary fw-normal">(internship letters only)</span></label>
                       <input type="text" id="apsToWhom" class="form-control form-control-sm" placeholder="e.g. HR Manager / Director" />
                     </div>
                     <div class="col-md-6">
@@ -107,18 +107,18 @@
                   </div>
 
                   <div class="mb-3">
-                    <label for="apsReason" class="form-label fw-semibold mb-1">Why is this document required by you? (mandatory)</label>
+                    <label for="apsReason" class="form-label fw-semibold mb-1">Purpose of this document <span class="text-danger">*</span></label>
                     <textarea id="apsReason" class="form-control form-control-sm" rows="3" required></textarea>
                   </div>
 
                   <div class="form-check mb-3">
                     <input class="form-check-input" type="checkbox" id="apsAgree" required />
-                    <label class="form-check-label fw-semibold" for="apsAgree">I Agree?</label>
+                    <label class="form-check-label" for="apsAgree">I confirm the details above are correct and the fee will be paid through the generated challan.</label>
                   </div>
 
                   <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-sm btn-primary" style="background-color: var(--brand-blue); border-color: var(--brand-blue);">Submit Request</button>
-                    <button type="reset" id="apsResetBtn" class="btn btn-sm btn-outline-secondary">Clear</button>
+                    <button type="submit" class="btn btn-sm btn-brand">Submit Request</button>
+                    <button type="reset" id="apsResetBtn" class="btn btn-sm btn-outline-secondary">Clear Form</button>
                   </div>
                 </form>
               </div>
@@ -160,7 +160,7 @@
     const submittedApps = [...aps.initialApplications];
 
     document.getElementById("apsNotesBox").innerHTML = aps.notes
-      .map(n => `<div class="mb-1" style="color: var(--brand-blue);">${n}</div>`)
+      .map(n => `<div class="mb-1 text-brand">${n}</div>`)
       .join("");
 
     const catSelect = document.getElementById("apsCategory");
@@ -249,7 +249,7 @@
                     <td>${a.processing}</td>
                     <td>${a.fee}</td>
                     <td class="status-warn">${a.status}</td>
-                    <td><a href="#upload-challan" class="text-decoration-none" onclick="alert('Challan upload opened for ${a.appType}'); return false;">Upload Challan</a></td>
+                    <td><button type="button" class="btn btn-link btn-sm p-0" onclick="showPortalToast('Upload the paid challan for ${a.appType} at the Student Affairs counter or on the live CUOnline server.', 'info')">Upload Paid Challan</button></td>
                   </tr>
                 `).join("")}
               </tbody>

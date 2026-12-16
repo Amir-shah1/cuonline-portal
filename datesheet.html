@@ -12,7 +12,7 @@
   <div class="app-shell">
     <div id="sidebarMount"></div>
 
-    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+    <div class="offcanvas offcanvas-start text-white drawer-brand" tabindex="-1" id="mobileNavDrawer" aria-label="Portal navigation">
       <div class="offcanvas-header border-bottom border-light border-opacity-15">
         <div class="d-flex align-items-center gap-2">
           <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
@@ -77,7 +77,7 @@
 
     document.getElementById("datesheetBody").innerHTML = ds.rows.map(row => `
       <tr>
-        <td class="fw-semibold" style="color: var(--brand-indigo);">${row.code}</td>
+        <td class="fw-semibold text-indigo">${row.code}</td>
         <td class="fw-medium">${row.title}</td>
         <td>${row.date}</td>
         <td>${row.day}</td>

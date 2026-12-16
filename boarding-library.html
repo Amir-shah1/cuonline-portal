@@ -12,7 +12,7 @@
   <div class="app-shell">
     <div id="sidebarMount"></div>
 
-    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+    <div class="offcanvas offcanvas-start text-white drawer-brand" tabindex="-1" id="mobileNavDrawer" aria-label="Portal navigation">
       <div class="offcanvas-header border-bottom border-light border-opacity-15">
         <div class="d-flex align-items-center gap-2">
           <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
@@ -59,8 +59,8 @@
                 </div>
 
                 <div class="text-center mb-3">
-                  <button type="button" id="jumpToFinderBtn" class="btn btn-sm btn-primary" style="background-color: var(--brand-blue); border-color: var(--brand-blue);">
-                    Click Here To Reserve A Book Now
+                  <button type="button" id="jumpToFinderBtn" class="btn btn-sm btn-brand">
+                    <i class="bi bi-search me-1"></i>Find a Book to Reserve
                   </button>
                 </div>
 
@@ -101,8 +101,8 @@
                     </select>
                   </div>
                   <div class="col-12 d-flex gap-2 mt-2">
-                    <button type="submit" class="btn btn-sm btn-primary" style="background-color: var(--brand-blue); border-color: var(--brand-blue);">
-                      <i class="bi bi-search me-1"></i>Apply Filter
+                    <button type="submit" class="btn btn-sm btn-brand">
+                      <i class="bi bi-search me-1"></i>Search Catalog
                     </button>
                     <button type="button" id="resetFilterBtn" class="btn btn-sm btn-outline-secondary">Reset Filters</button>
                   </div>
@@ -281,7 +281,7 @@
         return `
           <tr>
             <td>${idx + 1}</td>
-            <td>${book.isbn}<div class="text-secondary" style="font-size: 0.72rem;">${book.callNo || ""}</div></td>
+            <td>${book.isbn}<div class="text-secondary text-xs">${book.callNo || ""}</div></td>
             <td class="fw-semibold">${book.title}</td>
             <td>${book.author}</td>
             <td>${book.category}</td>

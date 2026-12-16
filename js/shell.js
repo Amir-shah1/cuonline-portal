@@ -110,3 +110,26 @@ function renderDataSourceBadge() {
     </span>
   `;
 }
+// Non-blocking feedback message (bottom-right). Replaces alert() pop-ups so the
+// student keeps their place on the page (Nielsen: visibility of system status).
+// type: "info" | "success" | "warning"
+function showPortalToast(message, type = "info") {
+  let wrap = document.querySelector(".portal-toast-wrap");
+  if (!wrap) {
+    wrap = document.createElement("div");
+    wrap.className = "portal-toast-wrap";
+    wrap.setAttribute("aria-live", "polite");
+    document.body.appendChild(wrap);
+  }
+
+  const icons = { info: "bi-info-circle-fill", success: "bi-check-circle-fill", warning: "bi-exclamation-triangle-fill" };
+  const toast = document.createElement("div");
+  toast.className = `alert alert-${type === "info" ? "primary" : type} shadow-sm py-2 px-3 mb-2 d-flex align-items-start gap-2 small`;
+  toast.setAttribute("role", "status");
+  toast.style.maxWidth = "360px";
+  toast.innerHTML = `<i class="bi ${icons[type] || icons.info} mt-1"></i><span></span>`;
+  toast.querySelector("span").textContent = message;
+  wrap.appendChild(toast);
+
+  setTimeout(() => toast.remove(), 4000);
+}

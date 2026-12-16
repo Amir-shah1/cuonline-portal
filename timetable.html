@@ -12,7 +12,7 @@
   <div class="app-shell">
     <div id="sidebarMount"></div>
 
-    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+    <div class="offcanvas offcanvas-start text-white drawer-brand" tabindex="-1" id="mobileNavDrawer" aria-label="Portal navigation">
       <div class="offcanvas-header border-bottom border-light border-opacity-15">
         <div class="d-flex align-items-center gap-2">
           <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
@@ -33,7 +33,7 @@
         <div class="panel">
           <div class="panel-header">
             <h2 class="panel-title">Student Time Table</h2>
-            <span class="small text-secondary">Please check your time table regularly.</span>
+            <span class="small text-secondary" id="timetableSubtitle"></span>
           </div>
           <div class="panel-body p-0">
             <div class="table-responsive">
@@ -54,6 +54,8 @@
   <script src="js/shell.js"></script>
   <script>
     renderPortalShell("Time Table", "timetable");
+    document.getElementById("timetableSubtitle").textContent =
+      `Fall 2026 · Section ${PORTAL_DATA.student.section} · Weekly class & lab schedule`;
 
     const { slots, days } = PORTAL_DATA.timetable;
 
