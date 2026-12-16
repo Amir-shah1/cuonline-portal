@@ -165,13 +165,16 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/portal-loader.js"></script>
   <script src="js/shell.js"></script>
   <script>
     renderPortalShell("Scholarships & Sibling Info", "scholarship");
 
     const ssm = PORTAL_DATA.scholarshipSiblingModule;
 
-    document.getElementById("scholarshipAwardsBody").innerHTML = ssm.awards.map(row => `
+    document.getElementById("scholarshipAwardsBody").innerHTML = ssm.awards.length === 0
+      ? `<tr><td colspan="12" class="text-center text-secondary py-3">No scholarship has been awarded to you yet. See the available programs below.</td></tr>`
+      : ssm.awards.map(row => `
       <tr>
         <td>${row.sn}</td>
         <td class="fw-semibold">${row.scholarship}</td>
@@ -257,5 +260,6 @@
 
     renderSiblingsTable();
   </script>
+  <script type="module" src="js/live-sync.js"></script>
 </body>
 </html>

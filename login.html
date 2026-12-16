@@ -138,6 +138,30 @@
       background-color: var(--brand-blue);
       color: #ffffff;
     }
+
+    .db-panel {
+      border-top: 1px solid #e5eaf0;
+      background-color: #f8fafc;
+      padding: 1rem 2rem 1.25rem;
+      font-size: 0.8rem;
+    }
+
+    .db-status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 0.35rem;
+      background-color: #94a3b8;
+    }
+
+    .demo-account-row {
+      cursor: pointer;
+    }
+
+    .demo-account-row:hover {
+      background-color: #eef4fb;
+    }
   </style>
 </head>
 <body class="login-viewport">
@@ -155,7 +179,10 @@
     </header>
 
     <div class="login-card-body">
-      <div id="loginErrorBox" class="d-none border rounded p-2 px-3 mb-3 small bg-light status-warn"></div>
+      <div id="loginErrorBox" class="d-none border rounded p-2 px-3 mb-3 small bg-light">
+        <div id="loginErrorText" class="status-warn"></div>
+        <div id="loginErrorActions" class="mt-2 d-flex gap-2 flex-wrap"></div>
+      </div>
 
       <form id="portalLoginForm" novalidate>
         <!-- RollNo Row -->
@@ -195,7 +222,10 @@
 
         <!-- Sign In Button -->
         <div class="mb-3">
-          <button type="submit" class="btn btn-signin-pill">Sign In</button>
+          <button type="submit" id="signInBtn" class="btn btn-signin-pill">
+            <span id="signInSpinner" class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
+            <span id="signInLabel">Sign In</span>
+          </button>
         </div>
 
         <!-- Hybrid Courses Mode Button -->
@@ -206,35 +236,127 @@
         </div>
       </form>
     </div>
+
+    <!-- Database tools: connection status, seeding and demo logins (for lab testing) -->
+    <section class="db-panel" aria-label="Database and demo accounts">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="fw-bold text-dark"><i class="bi bi-database me-1"></i>Firestore Database</span>
+        <span id="dbStatusText" class="text-secondary"><span class="db-status-dot" id="dbStatusDot"></span>Checking…</span>
+      </div>
+      <div class="d-flex gap-2 mb-2">
+        <button type="button" id="testDbBtn" class="btn btn-sm btn-outline-secondary flex-fill">
+          <i class="bi bi-plug me-1"></i>Test Connection
+        </button>
+        <button type="button" id="seedDbBtn" class="btn btn-sm btn-outline-primary flex-fill">
+          <i class="bi bi-cloud-upload me-1"></i>Seed Firestore
+        </button>
+      </div>
+      <div id="dbMessage" class="text-secondary mb-2"></div>
+
+      <button class="btn btn-link btn-sm p-0 text-decoration-none" type="button" data-bs-toggle="collapse" data-bs-target="#demoAccounts" aria-expanded="false" style="font-size: 0.8rem; color: var(--brand-blue);">
+        <i class="bi bi-people me-1"></i>Show demo student accounts
+      </button>
+      <div class="collapse" id="demoAccounts">
+        <div class="text-secondary my-1">Click a row to fill the login form.</div>
+        <table class="table table-sm mb-0 bg-white border" style="font-size: 0.76rem;">
+          <thead><tr><th>Student</th><th>Roll No</th><th>Password</th></tr></thead>
+          <tbody id="demoAccountsBody"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/portal-loader.js"></script>
   <script>
+    // ES modules (and Firebase) do not load from file:// — explain how to open the page instead.
+    if (location.protocol === "file:") {
+      const box = document.getElementById("loginErrorBox");
+      document.getElementById("loginErrorText").innerHTML =
+        "This page was opened directly from disk (file://), so Firebase cannot load. " +
+        "In VS Code, right-click <b>login.html</b> → <b>Open with Live Server</b>.";
+      box.classList.remove("d-none");
+    }
+  </script>
+  <script type="module">
+    import {
+      buildStudentDocId, fetchStudent, fetchPortalConfig, countStudents,
+      recordLogin, describeFirebaseError
+    } from "./js/firebase-service.js";
+    import { isFirebaseConfigured } from "./js/firebase-config.js";
+    import { seedFirestore } from "./js/seed-firestore.js";
+    import { SEED_STUDENTS, SEED_PORTAL_CONFIG, DEMO_ACCOUNTS } from "./js/seed-data.js";
+
     const lm = PORTAL_DATA.loginModule;
     const sessionSelect = document.getElementById("loginSession");
     const programSelect = document.getElementById("loginProgram");
     const digitsInput = document.getElementById("loginDigits");
     const pwdInput = document.getElementById("loginPassword");
     const errorBox = document.getElementById("loginErrorBox");
+    const errorText = document.getElementById("loginErrorText");
+    const errorActions = document.getElementById("loginErrorActions");
 
-    sessionSelect.innerHTML = lm.sessions
-      .map(s => `<option value="${s}">${s}</option>`)
-      .join("");
-    programSelect.innerHTML = lm.programs
-      .map(p => `<option value="${p}">${p}</option>`)
-      .join("");
+    // Visiting the login page always ends the previous session.
+    PortalSession.clear();
 
-    // Default to FA01 / BBA like screenshot, with quick-fill for SP24 / BCS / 018
+    sessionSelect.innerHTML = lm.sessions.map(s => `<option value="${s}">${s}</option>`).join("");
+    programSelect.innerHTML = lm.programs.map(p => `<option value="${p}">${p}</option>`).join("");
+
+    // Default to FA01 / BBA like the original portal; demo buttons fill SP24 / BCS.
     sessionSelect.value = "FA01";
     programSelect.value = "BBA";
 
-    document.getElementById("fillDemoBtn").addEventListener("click", () => {
-      sessionSelect.value = lm.defaultSession;
-      programSelect.value = lm.defaultProgram;
-      digitsInput.value = lm.defaultDigits;
-      pwdInput.value = "Comsats@123";
+    // ---------- Feedback helpers ----------
+
+    function showError(message, actions = []) {
+      errorText.textContent = message;
+      errorActions.innerHTML = "";
+      actions.forEach(a => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-sm btn-outline-secondary py-0";
+        btn.innerHTML = a.label;
+        btn.addEventListener("click", a.onClick);
+        errorActions.appendChild(btn);
+      });
+      errorBox.classList.remove("d-none");
+    }
+
+    function hideError() {
       errorBox.classList.add("d-none");
+    }
+
+    function setBusy(busy, label = "Sign In") {
+      document.getElementById("signInBtn").disabled = busy;
+      document.getElementById("signInSpinner").classList.toggle("d-none", !busy);
+      document.getElementById("signInLabel").textContent = busy ? "Verifying with Firestore…" : label;
+    }
+
+    function fillCredentials(account) {
+      sessionSelect.value = account.rollParts.session;
+      programSelect.value = account.rollParts.program;
+      digitsInput.value = account.rollParts.digits;
+      pwdInput.value = account.password;
+      hideError();
+    }
+
+    // ---------- Demo accounts ----------
+
+    document.getElementById("fillDemoBtn").addEventListener("click", () => fillCredentials(DEMO_ACCOUNTS[0]));
+
+    document.getElementById("demoAccountsBody").innerHTML = DEMO_ACCOUNTS.map((a, i) => `
+      <tr class="demo-account-row" data-index="${i}">
+        <td>${a.name}</td>
+        <td class="num-tabular">${a.id}</td>
+        <td><code>${a.password}</code></td>
+      </tr>
+    `).join("");
+    document.querySelectorAll(".demo-account-row").forEach(row => {
+      row.addEventListener("click", () => fillCredentials(DEMO_ACCOUNTS[Number(row.dataset.index)]));
     });
+
+    // ---------- Show / hide password & hybrid mode (unchanged behaviour) ----------
 
     document.getElementById("toggleLoginPwd").addEventListener("click", () => {
       const icon = document.querySelector("#toggleLoginPwd i");
@@ -256,31 +378,148 @@
         : `<i class="bi bi-caret-right-fill me-1"></i>Only for Hybrid Courses`;
     });
 
-    document.getElementById("portalLoginForm").addEventListener("submit", (e) => {
+    // ---------- Sign in ----------
+
+    function finishLogin(source, student, config) {
+      PortalSession.save(source, student, config);
+      sessionStorage.setItem("cuonline_active_roll", student.regNo);
+      sessionStorage.setItem("cuonline_hybrid_mode", hybridMode ? "1" : "0");
+      window.location.href = "index.html";
+    }
+
+    // Fallback when Firestore is unreachable: check the same demo records locally.
+    function loginOffline(studentId, password) {
+      const record = SEED_STUDENTS.find(s => s.id === studentId);
+      if (!record || record.data.password !== password) {
+        showError("Offline sign-in failed: that roll number and password do not match any demo student.");
+        return;
+      }
+      finishLogin("offline", { id: record.id, ...record.data }, SEED_PORTAL_CONFIG);
+    }
+
+    document.getElementById("portalLoginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const digits = digitsInput.value.trim();
-      const pwd = pwdInput.value.trim();
+      const pwd = pwdInput.value; // passwords are case- and space-sensitive
 
+      // 1. Validate the form before contacting the database (error prevention).
       if (!digits || !/^\d{1,3}$/.test(digits)) {
-        errorBox.classList.remove("d-none");
-        errorBox.textContent = "Please enter your 3-digit Roll Number (e.g., 018).";
+        showError("Please enter your 3-digit Roll Number (e.g., 018).");
         digitsInput.focus();
         return;
       }
-
       if (!pwd) {
-        errorBox.classList.remove("d-none");
-        errorBox.textContent = "Please enter your CuOnline portal password.";
+        showError("Please enter your CuOnline portal password.");
         pwdInput.focus();
         return;
       }
 
-      const fullRoll = `CIIT/${sessionSelect.value}-${programSelect.value}-${digits.padStart(3, "0")}/ATD`;
-      sessionStorage.setItem("cuonline_active_roll", fullRoll);
-      sessionStorage.setItem("cuonline_hybrid_mode", hybridMode ? "1" : "0");
+      const studentId = buildStudentDocId(sessionSelect.value, programSelect.value, digits);
+      const fullRoll = `CIIT/${studentId}/ATD`;
+      hideError();
+      setBusy(true);
 
-      window.location.href = "index.html";
+      try {
+        // 2. Read students/{studentId} from Firestore.
+        const student = await fetchStudent(studentId);
+
+        if (!student) {
+          const total = await countStudents();
+          setBusy(false);
+          if (total === 0) {
+            showError("The Firestore database is empty, so no student can sign in yet. Seed the demo data first.", [
+              { label: '<i class="bi bi-cloud-upload me-1"></i>Seed Firestore now', onClick: runSeed }
+            ]);
+          } else {
+            showError(`No student is registered with roll number ${fullRoll}. Check the session, program and digits.`);
+          }
+          return;
+        }
+
+        // 3. Compare the password stored on the student document.
+        if (student.password !== pwd) {
+          setBusy(false);
+          showError("Incorrect password for this roll number. Passwords are case-sensitive.");
+          pwdInput.select();
+          return;
+        }
+
+        // 4. Load shared data, record this login, then cache everything for the session.
+        const config = await fetchPortalConfig();
+        try {
+          student.loginHistory = await recordLogin(studentId, student.loginHistory || []);
+        } catch (logErr) {
+          console.warn("Login history not updated:", logErr);
+        }
+        finishLogin("firestore", student, config);
+      } catch (err) {
+        setBusy(false);
+        showError(`${describeFirebaseError(err)} You can continue with the offline copy of the demo data instead.`, [
+          { label: '<i class="bi bi-hdd me-1"></i>Continue offline', onClick: () => loginOffline(studentId, pwd) },
+          { label: '<i class="bi bi-arrow-repeat me-1"></i>Retry', onClick: () => document.getElementById("portalLoginForm").requestSubmit() }
+        ]);
+      }
     });
+
+    // ---------- Database panel ----------
+
+    const dbMessage = document.getElementById("dbMessage");
+
+    function setDbStatus(state, text) {
+      const colors = { ok: "#15657a", warn: "#d97706", error: "#b91c1c", idle: "#94a3b8" };
+      document.getElementById("dbStatusText").innerHTML =
+        `<span class="db-status-dot" style="background-color:${colors[state]}"></span>${text}`;
+    }
+
+    async function testConnection() {
+      if (!isFirebaseConfigured()) {
+        setDbStatus("error", "Not configured");
+        dbMessage.textContent = "Paste your firebaseConfig keys into js/firebase-config.js, then reload this page.";
+        return;
+      }
+      setDbStatus("idle", "Connecting…");
+      try {
+        const total = await countStudents();
+        if (total === 0) {
+          setDbStatus("warn", "Connected · empty");
+          dbMessage.textContent = "Connected, but no students yet. Click Seed Firestore to upload the demo data.";
+        } else {
+          setDbStatus("ok", `Connected · ${total} students`);
+          dbMessage.textContent = "Firestore is ready. Sign in with any demo account below.";
+        }
+      } catch (err) {
+        setDbStatus("error", "Unavailable");
+        dbMessage.textContent = describeFirebaseError(err);
+      }
+    }
+
+    async function runSeed() {
+      const ok = confirm(
+        "Upload the demo data to Firestore?\n\n" +
+        "This writes 5 students, 15 library books and the campus config. " +
+        "Existing demo records (including reservations and login history) are reset."
+      );
+      if (!ok) return;
+
+      const btn = document.getElementById("seedDbBtn");
+      btn.disabled = true;
+      dbMessage.textContent = "Seeding Firestore…";
+      try {
+        const result = await seedFirestore();
+        dbMessage.textContent = `Seeded ${result.students} students, ${result.books} books and ${result.configDocs} config document.`;
+        hideError();
+        await testConnection();
+      } catch (err) {
+        setDbStatus("error", "Seeding failed");
+        dbMessage.textContent = describeFirebaseError(err);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById("testDbBtn").addEventListener("click", testConnection);
+    document.getElementById("seedDbBtn").addEventListener("click", runSeed);
+    testConnection();
   </script>
 </body>
 </html>

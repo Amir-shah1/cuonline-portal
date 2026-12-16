@@ -53,7 +53,7 @@
                 <h2 class="panel-title">My Reserved Books</h2>
               </div>
               <div class="panel-body small num-tabular">
-                <div class="alert alert-danger py-2 px-3 mb-3 d-flex justify-content-between align-items-center" role="alert">
+                <div id="libAlertReservedBox" class="alert alert-danger py-2 px-3 mb-3 d-flex justify-content-between align-items-center" role="alert">
                   <span><i class="bi bi-x-circle-fill me-2"></i><span id="libAlertReserved"></span></span>
                   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
@@ -74,9 +74,10 @@
             <div class="panel">
               <div class="panel-header flex-wrap">
                 <h2 class="panel-title">Library Book Finder & Reservation</h2>
-                <span class="small text-secondary num-tabular" id="finderResultCount">0 books loaded (DB pending)</span>
+                <span class="small text-secondary num-tabular" id="finderResultCount">Loading books…</span>
               </div>
               <div class="panel-body small num-tabular">
+                <div id="reserveFeedback" class="d-none alert py-2 px-3 mb-3" role="status"></div>
                 <form id="bookFilterForm" class="row g-2 mb-3">
                   <div class="col-md-4">
                     <label for="filterQuery" class="form-label fw-semibold mb-1">Search (Title, Author, ISBN, Call No)</label>
@@ -135,7 +136,7 @@
                 <h2 class="panel-title">Book Borrow History</h2>
               </div>
               <div class="panel-body small num-tabular">
-                <div class="alert alert-danger py-2 px-3 mb-3 d-flex justify-content-between align-items-center" role="alert">
+                <div id="libAlertBorrowBox" class="alert alert-danger py-2 px-3 mb-3 d-flex justify-content-between align-items-center" role="alert">
                   <span><i class="bi bi-x-circle-fill me-2"></i><span id="libAlertBorrow"></span></span>
                   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
@@ -160,15 +161,40 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/portal-loader.js"></script>
   <script src="js/shell.js"></script>
-  <script>
+  <script type="module">
+    import { fetchLibraryBooks, reserveBook, describeFirebaseError } from "./js/firebase-service.js";
+    import { SEED_BOOKS } from "./js/seed-data.js";
+
     renderPortalShell("Boarding & Library", "boarding");
 
     const bl = PORTAL_DATA.boardingLibraryModule;
-    const reservations = [...bl.initialReservations];
+    const session = PortalSession.get();
+    const isLive = session && session.source === "firestore";
+    let reservations = [...bl.initialReservations];
+    let booksSource = "";
 
-    document.getElementById("libAlertReserved").textContent = bl.libraryMembershipAlert;
-    document.getElementById("libAlertBorrow").textContent = bl.libraryMembershipAlert;
+    // ---------- Membership banners ----------
+
+    function renderMembership() {
+      const boxes = [
+        [document.getElementById("libAlertReservedBox"), document.getElementById("libAlertReserved")],
+        [document.getElementById("libAlertBorrowBox"), document.getElementById("libAlertBorrow")]
+      ];
+      boxes.forEach(([box, text]) => {
+        if (bl.libraryMember) {
+          box.className = "alert alert-success py-2 px-3 mb-3 d-flex justify-content-between align-items-center";
+          box.querySelector("i").className = "bi bi-check-circle-fill me-2";
+          text.textContent = `Active library member · Card No ${bl.libraryCardNo}. You can reserve available books.`;
+        } else {
+          const status = bl.libraryStatus && bl.libraryStatus !== "Not a member" ? ` (${bl.libraryStatus})` : "";
+          text.textContent = `${bl.libraryMembershipAlert}${status}`;
+        }
+      });
+    }
+
+    renderMembership();
     document.getElementById("boardingInfoText").textContent = bl.boardingNote;
 
     document.getElementById("filterCategory").innerHTML = bl.filterCategories
@@ -176,7 +202,16 @@
     document.getElementById("filterStatus").innerHTML = bl.filterStatuses
       .map(st => `<option value="${st}">${st}</option>`).join("");
 
-    // Hook for connecting your database records into PORTAL_DATA.boardingLibraryModule.booksCatalog
+    // ---------- Feedback ----------
+
+    function showFeedback(type, message) {
+      const box = document.getElementById("reserveFeedback");
+      box.className = `alert alert-${type} py-2 px-3 mb-3`;
+      box.textContent = message;
+    }
+
+    // ---------- Filtering (unchanged logic, now over Firestore data) ----------
+
     function getFilteredBooks() {
       const q = document.getElementById("filterQuery").value.trim().toLowerCase();
       const cat = document.getElementById("filterCategory").value;
@@ -187,7 +222,8 @@
         const matchesQuery = !q ||
           String(book.title || "").toLowerCase().includes(q) ||
           String(book.author || "").toLowerCase().includes(q) ||
-          String(book.isbn || "").toLowerCase().includes(q);
+          String(book.isbn || "").toLowerCase().includes(q) ||
+          String(book.callNo || "").toLowerCase().includes(q);
         const matchesCat = cat === "All Categories" || book.category === cat;
         const matchesStatus = status === "All Statuses" || book.status === status;
         return matchesQuery && matchesCat && matchesStatus;
@@ -204,16 +240,22 @@
       return filtered;
     }
 
+    function statusClass(status) {
+      if (status === "Available") return "status-ok";
+      if (status === "Reserved") return "status-warn";
+      return "text-danger";
+    }
+
     function renderBookCatalog() {
       const tbody = document.getElementById("bookCatalogBody");
       const countEl = document.getElementById("finderResultCount");
 
       if (!bl.booksCatalog || bl.booksCatalog.length === 0) {
-        countEl.textContent = "0 books in catalog (DB not connected)";
+        countEl.textContent = "0 books in catalog";
         tbody.innerHTML = `
           <tr>
             <td colspan="8" class="text-center text-secondary py-4">
-              No book records loaded yet. Connect your database to <code>PORTAL_DATA.boardingLibraryModule.booksCatalog</code> to display and reserve books using the filters above.
+              No book records found. Seed the <code>library_books</code> collection from the login page.
             </td>
           </tr>
         `;
@@ -221,7 +263,7 @@
       }
 
       const rows = getFilteredBooks();
-      countEl.textContent = `${rows.length} matching book(s)`;
+      countEl.textContent = `${rows.length} of ${bl.booksCatalog.length} book(s) · ${booksSource}`;
 
       if (rows.length === 0) {
         tbody.innerHTML = `
@@ -234,17 +276,20 @@
 
       tbody.innerHTML = rows.map((book, idx) => {
         const available = book.status === "Available";
+        const canReserve = available && bl.libraryMember;
+        const reason = !available ? `Already ${book.status.toLowerCase()}` : "Library membership required";
         return `
           <tr>
             <td>${idx + 1}</td>
-            <td>${book.isbn}</td>
+            <td>${book.isbn}<div class="text-secondary" style="font-size: 0.72rem;">${book.callNo || ""}</div></td>
             <td class="fw-semibold">${book.title}</td>
             <td>${book.author}</td>
             <td>${book.category}</td>
             <td>${book.year}</td>
-            <td class="${available ? "status-ok" : "status-warn"}">${book.status}</td>
+            <td class="${statusClass(book.status)}">${book.status}</td>
             <td>
-              <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2 reserve-book-btn" data-isbn="${book.isbn}" ${available ? "" : "disabled"}>
+              <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2 reserve-book-btn"
+                data-id="${book.id}" ${canReserve ? "" : `disabled title="${reason}"`}>
                 Request Reservation
               </button>
             </td>
@@ -253,21 +298,42 @@
       }).join("");
 
       document.querySelectorAll(".reserve-book-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const book = bl.booksCatalog.find(b => b.isbn === btn.dataset.isbn);
-          if (!book) return;
-          book.status = "Reserved";
-          reservations.push({
-            title: book.title,
-            isbn: book.isbn,
-            requestedOn: new Date().toLocaleDateString("en-CA"),
-            status: "Pending Approval"
-          });
-          renderReservedBooks();
-          renderBookCatalog();
-          new bootstrap.Tab(document.getElementById("tab-reserved-btn")).show();
-        });
+        btn.addEventListener("click", () => handleReserve(btn));
       });
+    }
+
+    // ---------- Reservation ----------
+
+    async function handleReserve(btn) {
+      const book = bl.booksCatalog.find(b => b.id === btn.dataset.id);
+      if (!book) return;
+      btn.disabled = true;
+      btn.textContent = "Reserving…";
+
+      if (isLive) {
+        try {
+          // Firestore transaction: book → Reserved, student.reservedBooks += book
+          reservations = await reserveBook(session.studentId, book.id);
+          book.status = "Reserved";
+          book.reservedBy = session.studentId;
+
+          // Keep the cached session in step so other pages see the new list.
+          PortalSession.save("firestore", { ...session.student, reservedBooks: reservations }, session.config);
+          showFeedback("success", `"${book.title}" reserved and saved to Firestore. Collect it from the Central Library within 3 days.`);
+        } catch (err) {
+          showFeedback("danger", `Reservation failed: ${err.code ? describeFirebaseError(err) : err.message}`);
+          await loadBooks(); // refresh, in case someone else reserved it first
+          return;
+        }
+      } else {
+        // Offline / demo mode: update this page only.
+        book.status = "Reserved";
+        reservations.push({ isbn: book.isbn, title: book.title, requestedOn: new Date().toLocaleDateString("en-CA"), status: "Pending Approval" });
+        showFeedback("warning", `"${book.title}" reserved on this page only — sign in with Firestore to save reservations.`);
+      }
+
+      renderReservedBooks();
+      renderBookCatalog();
     }
 
     function renderReservedBooks() {
@@ -306,9 +372,48 @@
 
     function renderBorrowHistory() {
       const box = document.getElementById("borrowHistoryContainer");
-      if (!bl.initialBorrowHistory || bl.initialBorrowHistory.length === 0) {
+      const history = bl.initialBorrowHistory || [];
+      if (history.length === 0) {
         box.innerHTML = `<div class="border rounded p-2 px-3 bg-light text-secondary">No Borrow History Found</div>`;
+        return;
       }
+      box.innerHTML = `
+        <div class="table-responsive">
+          <table class="table table-bordered timetable-grid mb-0">
+            <thead>
+              <tr><th>#</th><th>ISBN</th><th>Book Title</th><th>Issued On</th><th>Due On</th><th>Returned On</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              ${history.map((h, i) => `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td>${h.isbn}</td>
+                  <td>${h.title}</td>
+                  <td>${h.issuedOn}</td>
+                  <td>${h.dueOn}</td>
+                  <td>${h.returnedOn || "—"}</td>
+                  <td class="${h.status === "Returned" ? "status-ok" : "status-warn"}">${h.status}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // ---------- Load the shared catalog ----------
+
+    async function loadBooks() {
+      try {
+        bl.booksCatalog = await fetchLibraryBooks();
+        booksSource = "live from Firestore";
+      } catch (err) {
+        // Offline / not configured: show the local copy of the seed catalog.
+        bl.booksCatalog = SEED_BOOKS.map(b => ({ id: b.id, ...b.data }));
+        booksSource = "offline copy";
+        console.info("[library] Using offline catalog:", describeFirebaseError(err));
+      }
+      renderBookCatalog();
     }
 
     document.getElementById("bookFilterForm").addEventListener("submit", (e) => {
@@ -333,8 +438,9 @@
     });
 
     renderReservedBooks();
-    renderBookCatalog();
     renderBorrowHistory();
+    loadBooks();
   </script>
+  <script type="module" src="js/live-sync.js"></script>
 </body>
 </html>

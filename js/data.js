@@ -11,7 +11,8 @@ const PORTAL_DATA = {
     registeredCourses: 8,
     totalRegisteredCourses: 36,
     thesisTitle: "NA",
-    standingNote: "No Missing Documents / Disciplinary Case"
+    standingNote: "No Missing Documents / Disciplinary Case",
+    standingOk: true
   },
   kpis: {
     cgpa: "3.52",
@@ -618,6 +619,8 @@ const PORTAL_DATA = {
     },
     ploAchievement: {
       below50Note: "No PLO currently below 50% threshold.",
+      // Student PLO attainment % (PLO1–PLO12); null = not assessed yet
+      attainment: [84, 78, 71, null, null, null, null, 76, 88, 81, null, 79],
       cohortRows: [
         { sn: 1, course: "Applications of Information and Communication Technologies", cls: "BCS 1 A", teacher: "Sara Shafique", type: "Lab Course", plo1: "2.24", plo2: "3", plo3: "-", plo4: "-", plo5: "-" },
         { sn: 2, course: "Discrete Structures", cls: "BCS 1 A", teacher: "Muhammad Yasir", type: "Only Thr", plo1: "3.12", plo2: "3.92", plo3: "-", plo4: "-", plo5: "-" },
@@ -748,6 +751,9 @@ const PORTAL_DATA = {
   boardingLibraryModule: {
     boardingNote: "Hostel / boarding allotment and accommodation requests are managed through Campus Student Affairs & Boarding Office.",
     libraryMembershipAlert: "You do not have a library membership. Please contact Library to get a membership",
+    libraryMember: false,
+    libraryStatus: "Not a member",
+    libraryCardNo: "",
     filterCategories: [
       "All Categories",
       "Computer Science & IT",
@@ -763,7 +769,7 @@ const PORTAL_DATA = {
       "Reserved",
       "Borrowed"
     ],
-    // Empty until connected to backend/database
+    // Filled live from the Firestore "library_books" collection (see boarding-library.html)
     booksCatalog: [],
     initialReservations: [],
     initialBorrowHistory: []
