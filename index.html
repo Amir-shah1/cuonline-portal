@@ -12,7 +12,7 @@
   <div class="app-shell">
     <div id="sidebarMount"></div>
 
-    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+    <div class="offcanvas offcanvas-start text-white drawer-brand" tabindex="-1" id="mobileNavDrawer" aria-label="Portal navigation">
       <div class="offcanvas-header border-bottom border-light border-opacity-15">
         <div class="d-flex align-items-center gap-2">
           <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
@@ -29,104 +29,170 @@
     <div class="app-main">
       <div id="topbarMount"></div>
 
-      <main class="app-content">
-        <div class="row g-3 mb-3">
-          <div class="col-6 col-md-3">
-            <div class="kpi-cell">
-              <div class="kpi-label">Cumulative GPA</div>
-              <div class="kpi-value num-tabular" id="kpiCgpa">3.52</div>
-              <div class="kpi-note num-tabular">36 total courses recorded</div>
+      <main class="app-content num-tabular">
+
+        <!-- ZONE 1 · Who am I? Profile banner + welcome (recognition rather than recall) -->
+        <section class="dash-hero mb-4" aria-label="Student profile">
+          <div class="dash-hero-media">
+            <!-- Fallback sits underneath; the photo covers it when the file exists -->
+            <div class="dash-hero-fallback" aria-hidden="true">
+              <div class="dash-hero-initials" id="heroInitials"></div>
+              <div class="text-xs opacity-75">COMSATS Abbottabad</div>
+            </div>
+            <!-- src is set by the script below: the student's own photo, else the shared banner -->
+            <img id="heroBanner" alt="Student profile banner" onerror="this.remove()" />
+          </div>
+
+          <div class="dash-hero-body">
+            <h2 class="dash-greeting" id="heroGreeting">Welcome back</h2>
+            <div class="dash-facts">
+              <span>Roll No <strong id="heroRoll"></strong></span>
+              <span>Program <strong id="heroProgram"></strong></span>
+              <span>Section <strong id="heroSection"></strong></span>
+              <span>Semester <strong id="heroSemester"></strong></span>
+              <span>Advisor <strong id="heroAdvisor"></strong></span>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="timetable.html" class="btn btn-sm btn-brand"><i class="bi bi-calendar3 me-1"></i>Today's Classes</a>
+              <a href="course-portal.html#pending" class="btn btn-sm btn-outline-secondary"><i class="bi bi-upload me-1"></i>Submit Assignments</a>
+              <a href="result-card.html" class="btn btn-sm btn-outline-secondary"><i class="bi bi-card-checklist me-1"></i>View Result Card</a>
             </div>
           </div>
-          <div class="col-6 col-md-3">
-            <div class="kpi-cell">
-              <div class="kpi-label">Registered Courses</div>
-              <div class="kpi-value num-tabular" id="kpiRegCourses">8</div>
-              <div class="kpi-note">Active enrollment · BCS-6A</div>
+        </section>
+
+        <!-- ZONE 2 · At a glance: four key numbers, each opens its detail page -->
+        <h2 class="dash-zone-label">At a glance</h2>
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-xl-3">
+            <a class="kpi-card" href="result-card.html" aria-describedby="kpiCgpaNote">
+              <div class="kpi-head">
+                <span class="kpi-label mb-0">Cumulative GPA</span>
+                <span class="kpi-icon"><i class="bi bi-mortarboard"></i></span>
+              </div>
+              <div class="kpi-value"><span id="kpiCgpa"></span><span class="kpi-unit">/ 4.00</span></div>
+              <div class="kpi-note" id="kpiCgpaNote"></div>
+            </a>
+          </div>
+          <div class="col-6 col-xl-3">
+            <a class="kpi-card" href="courses.html" aria-describedby="kpiAttendanceNote">
+              <div class="kpi-head">
+                <span class="kpi-label mb-0">Average Attendance</span>
+                <span class="kpi-icon"><i class="bi bi-person-check"></i></span>
+              </div>
+              <div class="kpi-value"><span id="kpiAttendance"></span><span class="kpi-unit">%</span></div>
+              <div class="kpi-note" id="kpiAttendanceNote"></div>
+            </a>
+          </div>
+          <div class="col-6 col-xl-3">
+            <a class="kpi-card" href="course-portal.html#pending" aria-describedby="kpiPendingNote">
+              <div class="kpi-head">
+                <span class="kpi-label mb-0">Pending Assignments</span>
+                <span class="kpi-icon"><i class="bi bi-journal-text"></i></span>
+              </div>
+              <div class="kpi-value" id="kpiPending"></div>
+              <div class="kpi-note" id="kpiPendingNote"></div>
+            </a>
+          </div>
+          <div class="col-6 col-xl-3">
+            <a class="kpi-card" href="fee.html" aria-describedby="kpiDuesNote">
+              <div class="kpi-head">
+                <span class="kpi-label mb-0">Outstanding Dues</span>
+                <span class="kpi-icon"><i class="bi bi-receipt"></i></span>
+              </div>
+              <div class="kpi-value"><span class="kpi-unit ms-0 me-1">PKR</span><span id="kpiDues"></span></div>
+              <div class="kpi-note" id="kpiDuesNote"></div>
+            </a>
+          </div>
+        </div>
+
+        <!-- ZONE 3 · This semester: attendance + what needs action -->
+        <h2 class="dash-zone-label">This semester</h2>
+        <div class="row g-3 mb-4">
+          <div class="col-xl-8">
+            <div class="panel h-100">
+              <div class="panel-header flex-wrap">
+                <h3 class="panel-title">Attendance by Course</h3>
+                <div class="chart-legend" aria-hidden="true">
+                  <span><span class="swatch" style="background:#15803d"></span>Eligible (80% +)</span>
+                  <span><span class="swatch" style="background:#d97706"></span>Near eligible (75–79%)</span>
+                  <span><span class="swatch" style="background:#b91c1c"></span>Short (below 75%)</span>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="chart-box chart-box-tall">
+                  <canvas id="overallAttendanceChart" role="img" aria-label="Bar chart of attendance percentage for each registered course"></canvas>
+                </div>
+                <div class="text-xs text-secondary mt-2">Red dashed line = 80% minimum attendance. Hover a bar for details.</div>
+              </div>
             </div>
           </div>
-          <div class="col-6 col-md-3">
-            <div class="kpi-cell">
-              <div class="kpi-label">Pending Assignments</div>
-              <div class="kpi-value num-tabular status-warn" id="kpiPending">3</div>
-              <a href="course-portal.html#pending" class="text-decoration-none">Open pending list</a>
-              <div class="kpi-note"><a href="course-portal.html" class="text-decoration-none">Open pending list</a></div>
-            </div>
-          </div>
-          <div class="col-6 col-md-3">
-            <div class="kpi-cell">
-              <div class="kpi-label">Outstanding Dues</div>
-              <div class="kpi-value num-tabular status-ok" id="kpiDues">PKR 0.00</div>
-              <div class="kpi-note">Semester fee up to date</div>
+
+          <div class="col-xl-4">
+            <div class="panel h-100">
+              <div class="panel-header">
+                <h3 class="panel-title">Needs Your Attention</h3>
+                <span class="status-pill" id="attentionCount"></span>
+              </div>
+              <ul class="attention-list" id="attentionList"></ul>
             </div>
           </div>
         </div>
 
-        <div class="row g-3 mb-3">
-          <div class="col-lg-6">
+        <!-- ZONE 4 · Progress, exams and shortcuts -->
+        <h2 class="dash-zone-label">Progress &amp; shortcuts</h2>
+        <div class="row g-3 mb-4">
+          <div class="col-xl-8">
             <div class="panel h-100">
               <div class="panel-header">
-                <h2 class="panel-title">Course Attendance — Overall (%)</h2>
-                <span class="small text-secondary num-tabular">Min: 75%</span>
+                <h3 class="panel-title">Academic Progress</h3>
+                <a href="result-card.html" class="small text-decoration-none">Open result card <i class="bi bi-arrow-right"></i></a>
               </div>
               <div class="panel-body">
-                <div class="chart-box">
-                  <canvas id="overallAttendanceChart"></canvas>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="small fw-semibold mb-1">Semester GPA (out of 4.00)</div>
+                    <div class="chart-box">
+                      <canvas id="semesterGpaChart" role="img" aria-label="Line chart of semester GPA"></canvas>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="small fw-semibold mb-1">Marks per course, by semester</div>
+                    <div class="chart-box">
+                      <canvas id="sessionPerformanceChart" role="img" aria-label="Bar chart of course marks grouped by semester"></canvas>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="col-lg-6">
-            <div class="panel h-100">
+
+          <div class="col-xl-4 d-flex flex-column gap-3">
+            <div class="panel">
               <div class="panel-header">
-                <h2 class="panel-title">Session Performance</h2>
-                <span class="small text-secondary">Hover a bar to view subject</span>
+                <h3 class="panel-title">Upcoming Exams</h3>
+                <a href="datesheet.html" class="small text-decoration-none">Full date sheet</a>
+              </div>
+              <div id="upcomingExams"></div>
+            </div>
+
+            <div class="panel flex-grow-1">
+              <div class="panel-header">
+                <h3 class="panel-title">Quick Links</h3>
               </div>
               <div class="panel-body">
-                <div class="chart-box">
-                  <canvas id="sessionPerformanceChart"></canvas>
-                </div>
+                <nav class="quick-links" aria-label="Quick links">
+                  <a class="quick-link" href="timetable.html"><i class="bi bi-calendar3"></i>Time Table</a>
+                  <a class="quick-link" href="entry-coupon.html"><i class="bi bi-ticket"></i>Entry Coupon</a>
+                  <a class="quick-link" href="fee.html"><i class="bi bi-receipt"></i>Fee Challan</a>
+                  <a class="quick-link" href="boarding-library.html"><i class="bi bi-book"></i>Library</a>
+                  <a class="quick-link" href="student-ecard.html"><i class="bi bi-person-vcard"></i>Student E-Card</a>
+                  <a class="quick-link" href="applications.html"><i class="bi bi-send"></i>Apply for Documents</a>
+                </nav>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="row g-3">
-          <div class="col-lg-7">
-            <div class="panel h-100">
-              <div class="panel-header">
-                <h2 class="panel-title">Semester GPA Progression</h2>
-                <span class="small text-secondary num-tabular">4.00 Scale</span>
-              </div>
-              <div class="panel-body">
-                <div class="chart-box">
-                  <canvas id="semesterGpaChart"></canvas>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-5">
-            <div class="panel h-100">
-              <div class="panel-header">
-                <h2 class="panel-title">Student Record Summary</h2>
-              </div>
-              <div class="panel-body">
-                <dl class="row mb-0 small num-tabular">
-                  <dt class="col-5 text-secondary fw-normal">Father Name</dt>
-                  <dd class="col-7 mb-2" id="metaFather"></dd>
-                  <dt class="col-5 text-secondary fw-normal">Program</dt>
-                  <dd class="col-7 mb-2" id="metaProgram"></dd>
-                  <dt class="col-5 text-secondary fw-normal">Date of Birth</dt>
-                  <dd class="col-7 mb-2" id="metaDob"></dd>
-                  <dt class="col-5 text-secondary fw-normal">CNIC</dt>
-                  <dd class="col-7 mb-2" id="metaCnic"></dd>
-                  <dt class="col-5 text-secondary fw-normal">Thesis Title</dt>
-                  <dd class="col-7 mb-0" id="metaThesis"></dd>
-                </dl>
-              </div>
-            </div>
-          </div>
-        </div>
       </main>
     </div>
   </div>
@@ -140,60 +206,206 @@
     renderPortalShell("Dashboard", "dashboard");
 
     const s = PORTAL_DATA.student;
-    document.getElementById("kpiCgpa").textContent = PORTAL_DATA.kpis.cgpa;
-    document.getElementById("kpiRegCourses").textContent = s.registeredCourses;
-    document.getElementById("kpiPending").textContent = PORTAL_DATA.kpis.pendingAssignments;
-    document.getElementById("kpiDues").textContent = PORTAL_DATA.kpis.outstandingDues;
+    const kpis = PORTAL_DATA.kpis;
+    const att = PORTAL_DATA.overallAttendance;
+    // Attendance bands come from the shared rule in portal-loader.js (80% / 75%)
+    const MIN_ATTENDANCE = PortalUtil.ATTENDANCE_MIN;
+    const NEAR_ATTENDANCE = PortalUtil.ATTENDANCE_NEAR;
+    const COLORS = PortalUtil.ATTENDANCE_COLORS;
 
-    document.getElementById("metaFather").textContent = s.fatherName;
-    document.getElementById("metaProgram").textContent = s.program;
-    document.getElementById("metaDob").textContent = s.dob;
-    document.getElementById("metaCnic").textContent = s.cnic;
-    document.getElementById("metaThesis").textContent = s.thesisTitle;
+    const setText = (id, text) => { document.getElementById(id).textContent = text; };
+    const attendanceBand = v => v >= MIN_ATTENDANCE ? "Eligible" : v >= NEAR_ATTENDANCE ? "Near eligible" : "Short";
+    const attendanceColor = v => v >= MIN_ATTENDANCE ? COLORS.ok : v >= NEAR_ATTENDANCE ? COLORS.warn : COLORS.danger;
+    const ordinal = n => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
 
+    // ---------- Zone 1: profile ----------
+    const firstName = s.name.split(" ")[0];
+    const hour = new Date().getHours();
+    const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+    const completedSemesters = PORTAL_DATA.semesterGpa.values.filter(v => v > 0).length;
+
+    setText("heroGreeting", `${greeting}, ${firstName}`);
+    setText("heroInitials", s.name.split(" ").map(w => w[0]).slice(0, 2).join(""));
+    setText("heroRoll", s.rollNo);
+    setText("heroProgram", "BS Computer Science");
+    setText("heroSection", s.section);
+    setText("heroSemester", `${ordinal(completedSemesters + 1)} · Fall 2026`);
+    setText("heroAdvisor", s.advisor);
+    // Profile photo: a student with their own file gets it, everyone else gets the
+    // shared banner. If that file is missing too, the <img> removes itself and the
+    // initials underneath show instead. Add a student by adding one line here.
+    const PROFILE_PHOTOS = {
+      "034": "assets/images/haider.png"
+    };
+    const rollDigits = (s.rollNo.match(/-(\d{3})/) || [])[1];
+    const heroBanner = document.getElementById("heroBanner");
+    heroBanner.alt = `Profile photo of ${s.name}`;
+    heroBanner.src = PROFILE_PHOTOS[rollDigits] || "assets/images/student-profile-banner.jpg";
+
+    // ---------- Zone 2: at a glance ----------
+    const cgpa = parseFloat(kpis.cgpa);
+    setText("kpiCgpa", kpis.cgpa);
+    setText("kpiCgpaNote", cgpa >= 3.5 ? "Excellent standing" : cgpa >= 2.0 ? "Good standing" : "Below 2.00 · academic probation");
+    if (cgpa < 2.0) document.getElementById("kpiCgpa").classList.add("text-danger");
+
+    const avgAttendance = Math.round(att.values.reduce((a, b) => a + b, 0) / att.values.length);
+    const shortCourses = att.values.filter(v => v < MIN_ATTENDANCE).length;
+    setText("kpiAttendance", avgAttendance);
+    document.getElementById("kpiAttendance").style.color = attendanceColor(avgAttendance);
+    setText("kpiAttendanceNote", shortCourses
+      ? `${shortCourses} of ${att.values.length} courses below ${MIN_ATTENDANCE}%`
+      : `All ${att.values.length} courses at ${MIN_ATTENDANCE}% or above`);
+
+    const pending = Number(kpis.pendingAssignments) || 0;
+    setText("kpiPending", pending);
+    if (pending > 0) document.getElementById("kpiPending").classList.add("status-warn");
+    setText("kpiPendingNote", pending ? "Open the pending list →" : "Nothing due right now");
+
+    const dues = parseFloat(String(kpis.outstandingDues).replace(/[^0-9.]/g, "")) || 0;
+    setText("kpiDues", PortalUtil.money(dues));
+    document.getElementById("kpiDues").classList.add(dues > 0 ? "text-danger" : "status-ok");
+    setText("kpiDuesNote", dues > 0 ? "Unpaid balance · view challan →" : "All semester fees paid");
+
+    // ---------- Zone 3: needs your attention ----------
+    const attention = [];
+    att.values.forEach((v, i) => {
+      if (v >= MIN_ATTENDANCE) return;
+      attention.push({
+        level: v < NEAR_ATTENDANCE ? "danger" : "warn",
+        icon: v < NEAR_ATTENDANCE ? "bi-x-octagon-fill" : "bi-exclamation-triangle-fill",
+        title: `${att.courses[i]} — ${v}% attendance`,
+        detail: v < NEAR_ATTENDANCE
+          ? `Short: ${MIN_ATTENDANCE - v}% below the ${MIN_ATTENDANCE}% minimum. Meet your advisor.`
+          : `Near eligible: ${MIN_ATTENDANCE - v}% more needed to reach ${MIN_ATTENDANCE}%.`,
+        href: "courses.html"
+      });
+    });
+    if (pending > 0) {
+      attention.push({ level: "warn", icon: "bi-journal-text", title: `${pending} assignment${pending > 1 ? "s" : ""} pending`, detail: "Submit before the deadline on the Course Portal.", href: "course-portal.html#pending" });
+    }
+    if (dues > 0) {
+      attention.push({ level: "danger", icon: "bi-receipt", title: `PKR ${PortalUtil.money(dues)} fee outstanding`, detail: "Pay through 1Bill using your fee challan.", href: "fee.html" });
+    }
+    const plo = (PORTAL_DATA.obeModule.ploAchievement.attainment || []).filter(v => v !== null && v < 50).length;
+    if (plo > 0) {
+      attention.push({ level: "warn", icon: "bi-diagram-3", title: `${plo} PLO${plo > 1 ? "s" : ""} below 50%`, detail: "Review your outcome report with your advisor.", href: "obe.html" });
+    }
+    const reservations = PORTAL_DATA.boardingLibraryModule.initialReservations.length;
+    if (reservations > 0) {
+      attention.push({ level: "ok", icon: "bi-book", title: `${reservations} library reservation${reservations > 1 ? "s" : ""} awaiting approval`, detail: "Collect from the Central Library once approved.", href: "boarding-library.html" });
+    }
+
+    const levelColor = { danger: "text-danger", warn: "status-warn", ok: "text-brand" };
+    document.getElementById("attentionList").innerHTML = attention.length
+      ? attention.map(a => `
+          <li>
+            <a class="attention-item" href="${a.href}">
+              <i class="bi ${a.icon} ${levelColor[a.level]}" aria-hidden="true"></i>
+              <span>
+                <span class="attention-title d-block">${a.title}</span>
+                <span class="attention-detail">${a.detail}</span>
+              </span>
+            </a>
+          </li>`).join("")
+      : `<li><div class="attention-item"><i class="bi bi-check-circle-fill text-brand" aria-hidden="true"></i>
+           <span><span class="attention-title d-block">You're all caught up</span>
+           <span class="attention-detail">No attendance, fee or assignment issues right now.</span></span></div></li>`;
+
+    const urgent = attention.filter(a => a.level !== "ok").length;
+    const countPill = document.getElementById("attentionCount");
+    countPill.className = `status-pill ${urgent ? "warn" : "ok"}`;
+    countPill.textContent = urgent ? `${urgent} to review` : "All clear";
+
+    // ---------- Zone 4: upcoming exams ----------
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const exams = PORTAL_DATA.datesheet.rows
+      .map(r => ({ ...r, when: new Date(r.date) }))
+      .filter(r => r.when >= today)
+      .sort((a, b) => a.when - b.when)
+      .slice(0, 3);
+
+    document.getElementById("upcomingExams").innerHTML = exams.length
+      ? exams.map(e => {
+          const days = Math.round((e.when - today) / 86400000);
+          const barred = String(e.seat).startsWith("Barred");
+          return `
+            <div class="exam-row">
+              <div class="exam-date">
+                <div class="mon">${e.when.toLocaleDateString("en-US", { month: "short" })}</div>
+                <div class="day">${e.when.getDate()}</div>
+              </div>
+              <div class="flex-grow-1 small">
+                <div class="fw-semibold">${e.title}</div>
+                <div class="text-secondary text-xs">${e.day} · ${e.timing} · in ${days} day${days === 1 ? "" : "s"}</div>
+              </div>
+              ${barred ? `<span class="status-pill danger">Barred</span>` : `<span class="status-pill ok">Seat ${e.seat}</span>`}
+            </div>`;
+        }).join("")
+      : `<div class="p-3 small text-secondary">No upcoming exams scheduled.</div>`;
+
+    // ---------- Charts ----------
     const gridColor = "#d6dde6";
     const tickColor = "#435060";
 
+    // Red dashed line at the 80% minimum (shows the rule, not just the number)
+    const thresholdLinePlugin = {
+      id: "thresholdLine",
+      afterDatasetsDraw(chart) {
+        const { ctx, chartArea, scales } = chart;
+        const y = scales.y.getPixelForValue(MIN_ATTENDANCE);
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = "#dc2626";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(chartArea.left, y);
+        ctx.lineTo(chartArea.right, y);
+        ctx.stroke();
+        ctx.restore();
+      }
+    };
+
+    // Course name written vertically inside each bar (as in the original dashboard).
+    // A bar too short to hold the name gets it just above the bar instead.
     const verticalCourseLabelPlugin = {
-      id: "verticalCourseLabelPlugin",
+      id: "verticalCourseLabel",
       afterDatasetsDraw(chart) {
         const { ctx } = chart;
-        const meta = chart.getDatasetMeta(0);
-        const courses = PORTAL_DATA.overallAttendance.courses;
-
-        meta.data.forEach((bar, i) => {
-          const text = courses[i];
-          const topY = bar.y;
-          const bottomY = bar.base;
-          const barHeight = bottomY - topY;
-          if (barHeight < 24) return;
-
+        ctx.save();
+        ctx.font = "500 10.5px Inter, -apple-system, sans-serif";
+        ctx.textBaseline = "middle";
+        chart.getDatasetMeta(0).data.forEach((bar, i) => {
+          let text = att.courses[i];
+          const barHeight = bar.base - bar.y;
+          const inside = barHeight >= 60;
+          const room = inside ? barHeight - 14 : bar.y - chart.chartArea.top - 8;
+          while (text.length > 4 && ctx.measureText(text).width > room) {
+            text = text.slice(0, -2).trimEnd() + "…";   // shorten long names
+          }
           ctx.save();
-          ctx.translate(bar.x, bottomY - 10);
+          ctx.translate(bar.x, inside ? bar.base - 7 : bar.y - 5);
           ctx.rotate(-Math.PI / 2);
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "500 10.5px Inter, -apple-system, sans-serif";
+          ctx.fillStyle = inside ? "#ffffff" : "#435060";
           ctx.textAlign = "left";
-          ctx.textBaseline = "middle";
-          ctx.fillText(text, 0, 0, barHeight - 16);
+          ctx.fillText(text, 0, 0);
           ctx.restore();
         });
+        ctx.restore();
       }
     };
 
     new Chart(document.getElementById("overallAttendanceChart"), {
       type: "bar",
-      plugins: [verticalCourseLabelPlugin],
+      plugins: [thresholdLinePlugin, verticalCourseLabelPlugin],
       data: {
-        labels: PORTAL_DATA.overallAttendance.labels,
+        labels: att.labels,
         datasets: [{
           label: "Attendance %",
-          data: PORTAL_DATA.overallAttendance.values,
-          // Blue = eligible (>= 75%), amber = short, red = critical (< 50%)
-          backgroundColor: PORTAL_DATA.overallAttendance.values.map(v =>
-            v >= PortalUtil.ATTENDANCE_MIN ? "#19589c" : v >= 50 ? "#d97706" : "#b91c1c"),
-          borderRadius: 3,
-          maxBarThickness: 44
+          data: att.values,
+          backgroundColor: att.values.map(attendanceColor),
+          borderRadius: 4,
+          maxBarThickness: 56
         }]
       },
       options: {
@@ -203,62 +415,14 @@
           legend: { display: false },
           tooltip: {
             callbacks: {
-              label: (ctx) => `${PORTAL_DATA.overallAttendance.courses[ctx.dataIndex]}: ${ctx.parsed.y}% — ${PortalUtil.attendanceStatus(ctx.parsed.y).label}`
+              title: (items) => att.courses[items[0].dataIndex],
+              label: (ctx) => `${ctx.parsed.y}% — ${attendanceBand(ctx.parsed.y)}`
             }
           }
         },
         scales: {
           x: { grid: { display: false }, ticks: { color: tickColor } },
-          y: { min: 0, max: 100, grid: { color: gridColor }, ticks: { color: tickColor } }
-        }
-      }
-    });
-
-    const sessionBarColors = ["#19589c", "#2d1b69", "#15657a", "#3b6e8c", "#5a4b81", "#991b1b"];
-    const sessions = PORTAL_DATA.sessionPerformance.sessions;
-    const maxPerSession = Math.max(...sessions.map(sec =>
-      PORTAL_DATA.sessionPerformance.items.filter(item => item.session === sec).length
-    ));
-
-    const sessionDatasets = Array.from({ length: maxPerSession }, (_, slotIdx) => {
-      const slotItems = sessions.map(sec =>
-        PORTAL_DATA.sessionPerformance.items.filter(item => item.session === sec)[slotIdx] || null
-      );
-      return {
-        label: `Subject ${slotIdx + 1}`,
-        data: slotItems.map(item => item ? item.score : null),
-        metaItems: slotItems,
-        backgroundColor: sessionBarColors[slotIdx % sessionBarColors.length],
-        borderRadius: 2,
-        maxBarThickness: 14
-      };
-    });
-
-    new Chart(document.getElementById("sessionPerformanceChart"), {
-      type: "bar",
-      data: {
-        labels: sessions,
-        datasets: sessionDatasets
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            callbacks: {
-              title: (items) => `Session: ${items[0].label}`,
-              label: (ctx) => {
-                const info = ctx.dataset.metaItems[ctx.dataIndex];
-                if (!info) return null;
-                return `${info.subject}: ${info.score}%`;
-              }
-            }
-          }
-        },
-        scales: {
-          x: { grid: { display: false }, ticks: { color: tickColor } },
-          y: { min: 0, max: 100, grid: { color: gridColor }, ticks: { color: tickColor } }
+          y: { min: 0, max: 100, grid: { color: gridColor }, ticks: { color: tickColor, callback: v => `${v}%` } }
         }
       }
     });
@@ -269,14 +433,15 @@
         labels: PORTAL_DATA.semesterGpa.labels,
         datasets: [{
           label: "SGPA",
-          data: PORTAL_DATA.semesterGpa.values,
+          data: PORTAL_DATA.semesterGpa.values.map(v => v > 0 ? v : null),
           borderColor: "#19589c",
-          backgroundColor: "rgba(25, 88, 156, 0.1)",
+          backgroundColor: "rgba(25, 88, 156, 0.08)",
           borderWidth: 2,
           pointBackgroundColor: "#2d1b69",
           pointRadius: 3.5,
           fill: true,
-          tension: 0.15
+          tension: 0.2,
+          spanGaps: true
         }]
       },
       options: {
@@ -285,7 +450,47 @@
         plugins: { legend: { display: false } },
         scales: {
           x: { grid: { display: false }, ticks: { color: tickColor } },
-          y: { min: 0, max: 4, grid: { color: gridColor }, ticks: { color: tickColor } }
+          y: { min: 0, max: 4, grid: { color: gridColor }, ticks: { color: tickColor, stepSize: 1 } }
+        }
+      }
+    });
+
+    // One colour family for all course bars; tooltip names the course
+    const sp = PORTAL_DATA.sessionPerformance;
+    const maxPerSession = Math.max(...sp.sessions.map(sec => sp.items.filter(i => i.session === sec).length));
+    const sessionDatasets = Array.from({ length: maxPerSession }, (_, slot) => {
+      const slotItems = sp.sessions.map(sec => sp.items.filter(i => i.session === sec)[slot] || null);
+      return {
+        label: `Course ${slot + 1}`,
+        data: slotItems.map(item => item ? item.score : null),
+        metaItems: slotItems,
+        backgroundColor: slotItems.map(item => item && item.score < 50 ? COLORS.danger : ["#19589c", "#3b6e8c", "#5a87b5", "#2d1b69", "#5a4b81", "#7e92b0"][slot % 6]),
+        borderRadius: 2,
+        maxBarThickness: 12
+      };
+    });
+
+    new Chart(document.getElementById("sessionPerformanceChart"), {
+      type: "bar",
+      data: { labels: sp.sessions, datasets: sessionDatasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              title: (items) => `Semester ${items[0].label}`,
+              label: (ctx) => {
+                const info = ctx.dataset.metaItems[ctx.dataIndex];
+                return info ? `${info.code} ${info.subject}: ${info.score}%` : null;
+              }
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: tickColor } },
+          y: { min: 0, max: 100, grid: { color: gridColor }, ticks: { color: tickColor } }
         }
       }
     });

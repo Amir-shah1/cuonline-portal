@@ -47,21 +47,26 @@
 
   // ---------- Small shared utilities (also used by page scripts) ----------
 
-  const ATTENDANCE_MIN = 75;
+  // Attendance rule used on every page (one place to change it):
+  //   80% or more  -> Eligible        (green)
+  //   75% to 79%   -> Near eligible   (amber)
+  //   below 75%    -> Short           (red)
+  const ATTENDANCE_MIN = 80;
+  const ATTENDANCE_NEAR = 75;
+  const ATTENDANCE_COLORS = { ok: "#15803d", warn: "#d97706", danger: "#b91c1c" };
 
-  // Status for an attendance percentage: eligible / short / critical.
-  function attendanceStatus(pct, minimum = ATTENDANCE_MIN) {
-    if (pct === null || isNaN(pct)) return { label: "—", cls: "text-secondary", icon: "bi-dash-circle" };
-    if (pct >= minimum) return { label: "Eligible", cls: "status-ok", icon: "bi-check-circle-fill" };
-    if (pct >= 50) return { label: `Short (< ${minimum}%)`, cls: "status-warn", icon: "bi-exclamation-triangle-fill" };
-    return { label: "Critical — exam barred", cls: "text-danger fw-semibold", icon: "bi-x-octagon-fill" };
+  function attendanceStatus(pct) {
+    if (pct === null || isNaN(pct)) return { label: "—", cls: "text-secondary", icon: "bi-dash-circle", color: "#6c7a8c" };
+    if (pct >= ATTENDANCE_MIN) return { label: "Eligible", cls: "att-ok", icon: "bi-check-circle-fill", color: ATTENDANCE_COLORS.ok };
+    if (pct >= ATTENDANCE_NEAR) return { label: `Near eligible (< ${ATTENDANCE_MIN}%)`, cls: "att-warn", icon: "bi-exclamation-triangle-fill", color: ATTENDANCE_COLORS.warn };
+    return { label: `Short (< ${ATTENDANCE_NEAR}%)`, cls: "att-danger", icon: "bi-x-octagon-fill", color: ATTENDANCE_COLORS.danger };
   }
 
   function money(n) {
     return Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
-  window.PortalUtil = { attendanceStatus, money, ATTENDANCE_MIN };
+  window.PortalUtil = { attendanceStatus, money, ATTENDANCE_MIN, ATTENDANCE_NEAR, ATTENDANCE_COLORS };
 
   // Default label when no one is signed in.
   PORTAL_DATA.dataSource = { mode: "demo", label: "Demo data (js/data.js)" };
@@ -83,7 +88,8 @@
     const courses = st.courses || [];
     const attendance = st.attendance || [];
     const results = st.results || [];
-    const minAttendance = (config.attendancePolicy && config.attendancePolicy.minimumPercent) || ATTENDANCE_MIN;
+    // Below the 80% minimum = barred on the exam entry coupon
+    const minAttendance = ATTENDANCE_MIN;
 
     // Join current courses with their attendance numbers.
     const courseRows = courses.map(c => {

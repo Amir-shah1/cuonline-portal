@@ -12,7 +12,7 @@
   <div class="app-shell">
     <div id="sidebarMount"></div>
 
-    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+    <div class="offcanvas offcanvas-start text-white drawer-brand" tabindex="-1" id="mobileNavDrawer" aria-label="Portal navigation">
       <div class="offcanvas-header border-bottom border-light border-opacity-15">
         <div class="d-flex align-items-center gap-2">
           <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
@@ -31,15 +31,15 @@
 
       <main class="app-content">
         <div class="panel">
-          <div class="panel-header" style="background-color: var(--bg-subtle);">
+          <div class="panel-header panel-header-subtle">
             <h2 class="panel-title">Student App Activation</h2>
           </div>
           <div class="panel-body small num-tabular">
-            <div class="fw-semibold text-secondary mb-3">Student App Activation :</div>
+            <p class="text-secondary mb-3">Confirm your portal password to link the CUOnline mobile app to your account.</p>
 
             <form id="appActivationForm" class="mb-4">
               <div class="row g-2 align-items-center mb-3">
-                <label for="appCurrentPassword" class="col-sm-4 col-md-3 fw-semibold mb-0">Enter Your Current Password:</label>
+                <label for="appCurrentPassword" class="col-sm-4 col-md-3 fw-semibold mb-0">Current portal password</label>
                 <div class="col-sm-6 col-md-4">
                   <div class="input-group input-group-sm">
                     <input type="password" id="appCurrentPassword" class="form-control" required />
@@ -50,14 +50,14 @@
                 </div>
               </div>
 
-              <button type="submit" class="btn btn-sm btn-primary" style="background-color: var(--brand-blue); border-color: var(--brand-blue);">
-                Submit
+              <button type="submit" class="btn btn-sm btn-brand">
+                <i class="bi bi-phone me-1"></i>Activate App
               </button>
             </form>
 
             <div id="activationFeedback" class="d-none border rounded p-2 px-3 mb-3 bg-light"></div>
 
-            <div class="d-flex flex-column gap-3 fw-semibold" style="color: var(--brand-blue);" id="appStepsContainer"></div>
+            <div class="d-flex flex-column gap-3 fw-semibold text-brand" id="appStepsContainer"></div>
           </div>
         </div>
       </main>

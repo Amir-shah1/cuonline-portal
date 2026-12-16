@@ -12,7 +12,7 @@
   <div class="app-shell">
     <div id="sidebarMount"></div>
 
-    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+    <div class="offcanvas offcanvas-start text-white drawer-brand" tabindex="-1" id="mobileNavDrawer" aria-label="Portal navigation">
       <div class="offcanvas-header border-bottom border-light border-opacity-15">
         <div class="d-flex align-items-center gap-2">
           <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
@@ -48,9 +48,9 @@
               </div>
               <div class="panel-body num-tabular">
                 <div class="text-center mb-3 ecard-actions">
-                  <a href="#print-clearance" class="text-decoration-none small fw-semibold" onclick="window.print(); return false;">
-                    Print Clearance Form
-                  </a>
+                  <button type="button" class="btn btn-sm btn-outline-secondary" onclick="window.print()">
+                    <i class="bi bi-printer me-1"></i>Print Clearance Form
+                  </button>
                 </div>
 
                 <div id="clearanceRecordsContainer"></div>
@@ -78,7 +78,7 @@
                     </div>
                     <div class="col-md-6">
                       <label for="clrRemarks" class="form-label fw-semibold mb-1">Remarks (Optional)</label>
-                      <input type="text" id="clrRemarks" class="form-control form-control-sm" placeholder="Additional note for student affairs" />
+                      <input type="text" id="clrRemarks" class="form-control form-control-sm" placeholder="e.g. Required for HEC degree attestation" />
                     </div>
                   </div>
 
@@ -87,7 +87,7 @@
                     <label class="form-check-label" for="clrConfirm">I confirm that my student details and academic record are accurate.</label>
                   </div>
 
-                  <button type="submit" class="btn btn-sm btn-primary" style="background-color: var(--brand-blue); border-color: var(--brand-blue);">
+                  <button type="submit" class="btn btn-sm btn-brand">
                     Submit Clearance Request
                   </button>
                 </form>

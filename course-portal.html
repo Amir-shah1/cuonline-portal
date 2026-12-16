@@ -12,7 +12,7 @@
   <div class="app-shell">
     <div id="sidebarMount"></div>
 
-    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+    <div class="offcanvas offcanvas-start text-white drawer-brand" tabindex="-1" id="mobileNavDrawer" aria-label="Portal navigation">
       <div class="offcanvas-header border-bottom border-light border-opacity-15">
         <div class="d-flex align-items-center gap-2">
           <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
@@ -63,11 +63,11 @@
                         <th>#</th>
                         <th>Course Title</th>
                         <th>Title</th>
-                        <th>Start-Date</th>
-                        <th>DeadLine</th>
+                        <th>Start Date</th>
+                        <th>Deadline</th>
                         <th>Submission</th>
                         <th>Status</th>
-                        <th>Dowload</th>
+                        <th>Files</th>
                         <th>Submit</th>
                       </tr>
                     </thead>
@@ -92,9 +92,8 @@
                         <th>#</th>
                         <th>Course Title</th>
                         <th>Assignment Title</th>
-                        <th>DeadLine</th>
-                        <th>Dowload</th>
-                        <th>Submit Now</th>
+                        <th>Deadline</th>
+                        <th>Files</th>
                         <th>Submit</th>
                       </tr>
                     </thead>
@@ -123,8 +122,8 @@
                         <th>#</th>
                         <th>Title</th>
                         <th>Description</th>
-                        <th>UploadDate</th>
-                        <th>Download Files</th>
+                        <th>Upload Date</th>
+                        <th>File</th>
                       </tr>
                     </thead>
                     <tbody id="courseContentsBody"></tbody>
@@ -190,7 +189,7 @@
       const subClass = row.submission === "Submitted" ? "status-ok" : (row.submission === "Pending" ? "status-warn" : "text-danger fw-semibold");
       const statusClass = row.status === "Open" ? "status-ok" : "text-danger fw-semibold";
       const submitCell = row.canSubmit
-        ? `<a href="#submit" class="text-decoration-none" onclick="alert('Upload ready for: ${row.title}'); return false;">Upload File</a>`
+        ? `<button type="button" class="btn btn-sm btn-outline-primary py-0 px-2 portal-action" data-msg="Assignment upload for “${row.title}” opens on the live CUOnline server.">Upload File</button>`
         : `<span class="text-muted">Closed</span>`;
       return `
         <tr>
@@ -201,7 +200,7 @@
           <td>${row.deadline}</td>
           <td class="${subClass}">${row.submission}</td>
           <td class="${statusClass}">${row.status}</td>
-          <td><a href="#download" class="text-decoration-none" onclick="alert('Downloading materials for: ${row.title}'); return false;">Download</a></td>
+          <td><button type="button" class="btn btn-link btn-sm p-0 portal-action" data-msg="Assignment files for “${row.title}” are hosted on the live CUOnline server.">Download</button></td>
           <td>${submitCell}</td>
         </tr>
       `;
@@ -214,9 +213,8 @@
         <td>${row.course}</td>
         <td>${row.title}</td>
         <td>${row.deadline}</td>
-        <td><a href="#download" class="text-decoration-none" onclick="alert('Downloading files for: ${row.title}'); return false;">Download Files</a></td>
-        <td><a href="#upload-now" class="text-decoration-none" onclick="alert('Uploading file for: ${row.title}'); return false;">Upload File</a></td>
-        <td><a href="#submit-final" class="text-decoration-none" onclick="alert('Submitting assignment: ${row.title}'); return false;">Upload File</a></td>
+        <td><button type="button" class="btn btn-link btn-sm p-0 portal-action" data-msg="Assignment files for “${row.title}” are hosted on the live CUOnline server.">Download</button></td>
+        <td><button type="button" class="btn btn-sm btn-outline-primary py-0 px-2 portal-action" data-msg="Assignment upload for “${row.title}” opens on the live CUOnline server.">Upload File</button></td>
       </tr>
     `).join("");
 
@@ -233,7 +231,9 @@
           <td>${item.title}</td>
           <td>${item.desc}</td>
           <td>${item.date}</td>
-          <td><a href="#file" class="text-decoration-none" onclick="alert('Downloading: ${item.title}'); return false;">Download</a></td>
+          <td>${item.desc.startsWith("http")
+            ? `<a href="${item.desc}" target="_blank" rel="noopener" class="text-decoration-none">Open link <i class="bi bi-box-arrow-up-right"></i></a>`
+            : `<button type="button" class="btn btn-link btn-sm p-0 portal-action" data-msg="Lecture file “${item.title}” is hosted on the live CUOnline server.">Download</button>`}</td>
         </tr>
       `).join("");
     }
@@ -249,12 +249,18 @@
         <td>${t.courseTitle}</td>
         <td>${t.start}</td>
         <td>${t.end}</td>
-        <td><a href="#result" class="text-decoration-none" onclick="alert('Viewing result for ${t.testTitle}'); return false;">View Result</a></td>
+        <td><button type="button" class="btn btn-link btn-sm p-0 portal-action" data-msg="${t.testTitle} result is published on the live CUOnline server.">View Result</button></td>
       </tr>
     `).join("");
 
     // 5. Subjective Test
     document.getElementById("subjectiveEmptyMsg").textContent = cp.subjectiveTestsEmptyMessage;
+
+    // One handler for every file/test action: honest, non-blocking feedback instead of alert()
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".portal-action");
+      if (btn) showPortalToast(btn.dataset.msg, "info");
+    });
 
     // Activate hash tab if navigated via #pending or another tab hash
     const hashMap = {

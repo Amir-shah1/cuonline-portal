@@ -12,7 +12,7 @@
   <div class="app-shell">
     <div id="sidebarMount"></div>
 
-    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+    <div class="offcanvas offcanvas-start text-white drawer-brand" tabindex="-1" id="mobileNavDrawer" aria-label="Portal navigation">
       <div class="offcanvas-header border-bottom border-light border-opacity-15">
         <div class="d-flex align-items-center gap-2">
           <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
@@ -38,7 +38,7 @@
             <button class="nav-link" id="tab-proceedings-btn" data-bs-toggle="tab" data-bs-target="#pane-proceedings" type="button" role="tab">Class Proceedings</button>
           </li>
           <li class="nav-item" role="presentation">
-            <button class="nav-link" id="tab-marks-btn" data-bs-toggle="tab" data-bs-target="#pane-marks" type="button" role="tab">Q.A/Sess/Final Marks</button>
+            <button class="nav-link" id="tab-marks-btn" data-bs-toggle="tab" data-bs-target="#pane-marks" type="button" role="tab">Marks (Quiz, Assignment, Exam)</button>
           </li>
         </ul>
 
@@ -192,7 +192,7 @@
 
     // Populate Summary
     document.getElementById("summaryTableBody").innerHTML = cm.summary.map(row => {
-      // Theory attendance decides exam eligibility (75% rule)
+      // Theory attendance decides exam eligibility (80% rule, see PortalUtil)
       const st = PortalUtil.attendanceStatus(row.thyPct === "N/A" ? null : parseFloat(row.thyPct));
       return `
       <tr>

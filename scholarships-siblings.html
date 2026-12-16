@@ -12,7 +12,7 @@
   <div class="app-shell">
     <div id="sidebarMount"></div>
 
-    <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileNavDrawer" style="background-color: var(--brand-indigo) !important;">
+    <div class="offcanvas offcanvas-start text-white drawer-brand" tabindex="-1" id="mobileNavDrawer" aria-label="Portal navigation">
       <div class="offcanvas-header border-bottom border-light border-opacity-15">
         <div class="d-flex align-items-center gap-2">
           <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
@@ -100,7 +100,7 @@
                 <h2 class="panel-title">Add Sibling Information</h2>
               </div>
               <div class="panel-body num-tabular">
-                <div class="border rounded p-2 px-3 mb-3 small" style="background-color: #f5f8fc; color: var(--brand-blue);">
+                <div class="info-note mb-3 small">
                   <i class="bi bi-info-circle me-1"></i>
                   <strong>Note:</strong> Please enter correct details. This information will be used in Sibling Scholarship Processing.
                 </div>
@@ -151,8 +151,8 @@
                   <div id="siblingRecordsArea" class="mb-3"></div>
 
                   <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-sm btn-primary" style="background-color: var(--brand-blue); border-color: var(--brand-blue);">Save</button>
-                    <button type="reset" class="btn btn-sm btn-outline-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-sm btn-brand">Save Sibling Details</button>
+                    <button type="reset" class="btn btn-sm btn-outline-secondary">Clear Form</button>
                   </div>
                 </form>
               </div>
@@ -193,7 +193,7 @@
 
     document.getElementById("availableScholarshipsBody").innerHTML = ssm.availablePrograms.map(p => `
       <tr>
-        <td class="fw-semibold" style="color: var(--brand-indigo);">${p.name}</td>
+        <td class="fw-semibold text-indigo">${p.name}</td>
         <td>${p.coverage}</td>
         <td>${p.eligibility}</td>
       </tr>
