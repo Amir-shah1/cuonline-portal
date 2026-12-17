@@ -218,6 +218,9 @@
               <i class="bi bi-eye"></i>
             </button>
           </div>
+          <div id="capsLockWarning" class="small mt-1 d-none" style="color:#92400e" role="status">
+            <i class="bi bi-capslock-fill me-1"></i>Caps Lock is on. Passwords are case-sensitive.
+          </div>
         </div>
 
         <!-- Sign In Button -->
@@ -293,6 +296,13 @@
     const programSelect = document.getElementById("loginProgram");
     const digitsInput = document.getElementById("loginDigits");
     const pwdInput = document.getElementById("loginPassword");
+
+    // Error prevention: warn before a wrong-case password is submitted.
+    ["keydown", "keyup"].forEach(evt => pwdInput.addEventListener(evt, (e) => {
+      if (e.getModifierState) {
+        document.getElementById("capsLockWarning").classList.toggle("d-none", !e.getModifierState("CapsLock"));
+      }
+    }));
     const errorBox = document.getElementById("loginErrorBox");
     const errorText = document.getElementById("loginErrorText");
     const errorActions = document.getElementById("loginErrorActions");

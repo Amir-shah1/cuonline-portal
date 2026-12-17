@@ -33,8 +33,17 @@
         <div class="panel mb-3">
           <div class="panel-header">
             <h2 class="panel-title">Student Result Card</h2>
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="window.print()">
+              <i class="bi bi-printer me-1"></i>Print Result Card
+            </button>
           </div>
           <div class="panel-body">
+            <!-- Summary first: the numbers students look for before any table -->
+            <div class="row g-3 mb-3 num-tabular" id="resultSummary"></div>
+
+            <!-- Jump straight to a semester instead of scrolling a very long page -->
+            <nav class="d-flex flex-wrap gap-2 align-items-center mb-3" aria-label="Jump to semester" id="semesterJump"></nav>
+
             <div class="panel mb-3">
               <div class="panel-header justify-content-center">
                 <h3 class="panel-title">Grade Distribution</h3>
@@ -63,6 +72,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/portal-loader.js"></script>
+  <script src="js/academic-calendar.js"></script>
   <script src="js/shell.js"></script>
   <script>
     renderPortalShell("Student Result Card", "result");
@@ -120,12 +130,40 @@
       }
     });
 
+    const semId = sem => "sem-" + sem.title.replace("Result Semester: ", "").replace(/\s+/g, "-").toLowerCase();
+
+    // ---------- Summary strip ----------
+    const allCourses = rc.semesters.flatMap(sem => sem.courses);
+    const graded = allCourses.filter(c => !isNaN(parseFloat(c.gp)));
+    const creditsEarned = graded.filter(c => parseFloat(c.gp) > 0).reduce((sum, c) => sum + Number(c.credit), 0);
+    const failed = allCourses.filter(c => c.lg === "F").length;
+    const best = rc.semesters.reduce((a, b) => parseFloat(b.sgpa) > parseFloat(a.sgpa) ? b : a, rc.semesters[0]);
+    const summaryCards = [
+      { label: "CGPA", value: PORTAL_DATA.kpis.cgpa, unit: "/ 4.00" },
+      { label: "Credit Hours Earned", value: creditsEarned, unit: "credits" },
+      { label: "Semesters Completed", value: rc.semesters.length, unit: "" },
+      { label: "Best Semester", value: best ? best.sgpa : "—", unit: best ? best.title.replace("Result Semester: ", "") : "" },
+      { label: "Failed Courses", value: failed, unit: failed ? "to repeat" : "none", danger: failed > 0 }
+    ];
+    document.getElementById("resultSummary").innerHTML = summaryCards.map(k => `
+      <div class="col-6 col-lg">
+        <div class="kpi-card">
+          <div class="kpi-label">${k.label}</div>
+          <div class="kpi-value ${k.danger ? "text-danger" : ""}">${k.value}<span class="kpi-unit">${k.unit}</span></div>
+        </div>
+      </div>`).join("");
+
+    document.getElementById("semesterJump").innerHTML =
+      `<span class="small text-secondary me-1">Jump to:</span>` +
+      rc.semesters.map(sem => `<a class="btn btn-sm btn-outline-secondary" href="#${semId(sem)}">${sem.title.replace("Result Semester: ", "")} · ${sem.sgpa}</a>`).join("");
+
     function renderSemesters() {
       const container = document.getElementById("semesterCardsContainer");
       container.innerHTML = rc.semesters.map(sem => `
-        <div class="panel mb-3 num-tabular">
+        <div class="panel mb-3 num-tabular" id="${semId(sem)}" style="scroll-margin-top: 90px;">
           <div class="panel-header panel-header-subtle">
-            <h3 class="panel-title">${sem.title}</h3>
+            <h3 class="panel-title">${sem.title.replace("Result Semester: ", "")}</h3>
+            <span class="small">SGPA <strong>${sem.sgpa}</strong> · ${sem.status}</span>
           </div>
           <div class="panel-body p-0">
             <div class="table-responsive">
@@ -147,7 +185,7 @@
                       <td>${c.title}</td>
                       <td>${c.credit}</td>
                       ${showMarksColumn ? `<td>${c.marks}</td>` : ""}
-                      <td>${c.lg}</td>
+                      <td class="${c.lg === "F" ? "att-danger" : ""}">${c.lg}</td>
                       <td>${c.gp}</td>
                     </tr>
                   `).join("")}

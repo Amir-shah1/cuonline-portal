@@ -600,7 +600,7 @@ a:focus-visible {
 .portal-toast-wrap {
   position: fixed;
   right: 1rem;
-  bottom: 1rem;
+  bottom: 4.5rem; /* sits above the back-to-top button */
   z-index: 1080;
 }
 
@@ -900,4 +900,180 @@ a.attention-item:hover {
   background-color: var(--brand-blue);
   border-color: var(--brand-blue);
   color: #ffffff;
+}
+
+/* =====================================================================
+   Shell: sticky sidebar & top bar, skip link, Quick Find, notifications
+   ===================================================================== */
+
+/* Sidebar fills the screen height and stays in view on long pages */
+#sidebarMount {
+  flex-shrink: 0;
+}
+
+.app-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.min-w-0 {
+  min-width: 0;
+}
+
+/* Skip link: hidden until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  z-index: 2000;
+  padding: 0.5rem 0.9rem;
+  background: var(--brand-indigo);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+  color: #ffffff;
+}
+
+.app-content:focus {
+  outline: none;
+}
+
+.topbar-search kbd,
+.modal-footer kbd {
+  font-size: 0.68rem;
+  padding: 0.05rem 0.3rem;
+  background: #eef1f5;
+  color: var(--ink-secondary);
+  border: 1px solid var(--line-hairline);
+}
+
+.notif-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent-crimson);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.notif-menu {
+  width: 320px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.notif-head {
+  padding: 0.55rem 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--line-hairline);
+}
+
+.notif-item {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.8rem;
+  white-space: normal;
+  border-bottom: 1px solid var(--line-hairline);
+}
+
+.quick-find-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 1rem;
+  color: var(--ink-primary);
+  text-decoration: none;
+  font-size: 0.86rem;
+}
+
+.quick-find-item .bi {
+  color: var(--brand-blue);
+}
+
+.quick-find-item.active,
+.quick-find-item:hover {
+  background: #eef4fb;
+  color: var(--brand-indigo);
+}
+
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 1030;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media print {
+  .skip-link,
+  .back-to-top {
+    display: none !important;
+  }
+}
+
+/* Time table: course colour on each cell, today's row highlighted */
+.tt-cell {
+  border-left: 3px solid var(--course);
+  padding-left: 0.45rem;
+}
+
+.tt-today td {
+  background-color: #f2f7fd;
+}
+
+.tt-time {
+  width: 52px;
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+/* E-Card: initials when no photo is on file */
+.id-card-initials {
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--brand-indigo);
+  background: linear-gradient(135deg, #e8f1fb, #d9e4f3);
 }

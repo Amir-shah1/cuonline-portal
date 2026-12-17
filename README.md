@@ -200,6 +200,25 @@ Every member checks their screens against the **same checklist**, so the finding
 
 ---
 
+### 4.5 Screen-by-screen review: old CUOnline vs. redesign
+We captured all 32 screens of the original portal and compared each with our version.
+
+| Area | Original portal | Redesign | HCI principle |
+| :--- | :--- | :--- | :--- |
+| Every page | Big profile table (photo, father name, CNIC, DOB) repeated at the top of all 32 screens; content starts half-way down | One-line student strip in a sticky top bar; content starts at the top | Aesthetic & minimalist design |
+| Navigation | 25+ blue buttons in one long list; sub-pages hidden until clicked | 6 labelled groups, a sidebar that stays in view, plus **Quick Find (Ctrl+K)** that understands words like "gpa", "fee", "exams" | Recognition over recall; flexibility & efficiency |
+| Alerts | "Notifications" link with no count | **Notification bell** with a count: short attendance, pending work, dues, feedback, deadlines in the next 7 days | Visibility of system status |
+| Dashboard | Three dark charts, no explanation, nothing actionable | Four zones, KPIs with units, "Needs Your Attention" list with links | Visibility; match with the real world |
+| Time Table | Grid with empty evening columns and an empty Saturday; no idea what is on today | **Today panel** (Done / Now / Next in N min), today's row highlighted, colour per course, empty slots hidden, day list on phones | Visibility; minimalist design |
+| Date Sheet | "No Datesheet Available" or a plain list | Countdown per exam, "Next exam" highlighted, barred seats in red, dates match the academic calendar | Visibility of system status |
+| Course Portal | 26-row table; "Upload File" shown even on closed assignments | Filters with counts (Pending / Submitted / Not Submitted), course filter, search, upload only while open | Error prevention; efficiency |
+| Result Card | ~4,800 px page of tables; CGPA only at the bottom of each table | Summary strip (CGPA, credits, best semester, failed courses), jump links per semester, print button | Recognition over recall |
+| Student E-Card | Photo on the card | Same, and initials instead of an empty box when no photo is on file | Error prevention |
+| Library | Red "no membership" error and a "Click Here To Reserve" link that goes nowhere | Clear message, working catalog search and reservation | Help users recover from errors |
+| Feedback | Opens one week before finals and blocks the whole portal; every answer pre-set to "Good" | Open from midterms to finals, never blocks, nothing pre-selected | User control & freedom |
+| Login | No hint for wrong-case passwords | Caps Lock warning, show/hide password | Error prevention |
+| Accessibility | No keyboard focus, no skip link | Visible focus outlines, **Skip to main content** link, back-to-top button, labelled icons | Accessibility (WCAG 2.1) |
+
 ## 5. The Dashboard (HCI design)
 
 | Zone | Shows | HCI principle |

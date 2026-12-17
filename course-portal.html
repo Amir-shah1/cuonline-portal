@@ -54,6 +54,15 @@
             <div class="panel">
               <div class="panel-header">
                 <h2 class="panel-title">Course Portal Summary</h2>
+                <span class="small text-secondary" id="summaryCount"></span>
+              </div>
+              <div class="panel-body py-2 border-bottom d-flex flex-wrap gap-2 align-items-center">
+                <div class="btn-group btn-group-sm flex-wrap" role="group" aria-label="Filter assignments by submission" id="summaryFilters"></div>
+                <div class="input-group input-group-sm ms-auto" style="max-width: 260px;">
+                  <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                  <input type="search" class="form-control" id="summarySearch" placeholder="Search course or title" aria-label="Search assignments" />
+                </div>
+                <select class="form-select form-select-sm w-auto" id="summaryCourse" aria-label="Filter by course"></select>
               </div>
               <div class="panel-body p-0">
                 <div class="table-responsive">
@@ -178,33 +187,74 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/portal-loader.js"></script>
+  <script src="js/academic-calendar.js"></script>
   <script src="js/shell.js"></script>
   <script>
     renderPortalShell("Course Portal", "portal");
 
     const cp = PORTAL_DATA.coursePortal;
 
-    // 1. Assignments Summary
-    document.getElementById("assignmentsSummaryBody").innerHTML = cp.assignmentsSummary.map(row => {
-      const subClass = row.submission === "Submitted" ? "status-ok" : (row.submission === "Pending" ? "status-warn" : "text-danger fw-semibold");
-      const statusClass = row.status === "Open" ? "status-ok" : "text-danger fw-semibold";
-      const submitCell = row.canSubmit
-        ? `<button type="button" class="btn btn-sm btn-outline-primary py-0 px-2 portal-action" data-msg="Assignment upload for “${row.title}” opens on the live CUOnline server.">Upload File</button>`
-        : `<span class="text-muted">Closed</span>`;
-      return `
-        <tr>
-          <td>${row.sn}</td>
-          <td>${row.course}</td>
-          <td>${row.title}</td>
-          <td>${row.startDate}</td>
-          <td>${row.deadline}</td>
-          <td class="${subClass}">${row.submission}</td>
-          <td class="${statusClass}">${row.status}</td>
-          <td><button type="button" class="btn btn-link btn-sm p-0 portal-action" data-msg="Assignment files for “${row.title}” are hosted on the live CUOnline server.">Download</button></td>
-          <td>${submitCell}</td>
-        </tr>
-      `;
-    }).join("");
+    // 1. Assignments Summary — filter by submission, course and search text
+    //    (recognition over recall: no need to scan 26+ rows by eye)
+    const SUBMISSION = {
+      Pending:      { label: "Pending",       pill: "warn" },
+      Submitted:    { label: "Submitted",     pill: "ok" },
+      NotSubmitted: { label: "Not Submitted", pill: "danger" }
+    };
+    const summaryRows = cp.assignmentsSummary;
+    const summaryState = { submission: "all", course: "all", q: "" };
+
+    const countBy = key => summaryRows.filter(r => r.submission === key).length;
+    document.getElementById("summaryFilters").innerHTML = [
+      `<button type="button" class="btn btn-outline-secondary active" data-sub="all">All <span class="badge text-bg-light">${summaryRows.length}</span></button>`,
+      ...Object.entries(SUBMISSION).map(([key, v]) =>
+        `<button type="button" class="btn btn-outline-secondary" data-sub="${key}">${v.label} <span class="badge text-bg-light">${countBy(key)}</span></button>`)
+    ].join("");
+
+    const courseOptions = [...new Set(summaryRows.map(r => r.course))];
+    document.getElementById("summaryCourse").innerHTML =
+      `<option value="all">All courses</option>` + courseOptions.map(c => `<option>${c}</option>`).join("");
+
+    function renderSummary() {
+      const q = summaryState.q.toLowerCase();
+      const rows = summaryRows.filter(r =>
+        (summaryState.submission === "all" || r.submission === summaryState.submission) &&
+        (summaryState.course === "all" || r.course === summaryState.course) &&
+        (!q || `${r.course} ${r.title}`.toLowerCase().includes(q)));
+
+      document.getElementById("summaryCount").textContent = `Showing ${rows.length} of ${summaryRows.length}`;
+      document.getElementById("assignmentsSummaryBody").innerHTML = rows.length ? rows.map(row => {
+        const sub = SUBMISSION[row.submission] || { label: row.submission, pill: "" };
+        const open = row.status === "Open";
+        // Upload only while the assignment is open (error prevention: no dead Upload buttons on closed work)
+        const submitCell = row.canSubmit && open
+          ? `<button type="button" class="btn btn-sm btn-outline-primary py-0 px-2 portal-action" data-msg="Assignment upload for “${row.title}” opens on the live CUOnline server.">Upload File</button>`
+          : `<span class="text-muted small">—</span>`;
+        return `
+          <tr>
+            <td>${row.sn}</td>
+            <td>${row.course}</td>
+            <td>${row.title}</td>
+            <td>${row.startDate}</td>
+            <td>${row.deadline}</td>
+            <td><span class="status-pill ${sub.pill}">${sub.label}</span></td>
+            <td class="${open ? "att-ok" : "text-secondary"}">${open ? "Open" : "Closed"}</td>
+            <td><button type="button" class="btn btn-link btn-sm p-0 portal-action" data-msg="Assignment files for “${row.title}” are hosted on the live CUOnline server.">Download</button></td>
+            <td>${submitCell}</td>
+          </tr>`;
+      }).join("") : `<tr><td colspan="9" class="text-center text-secondary py-4">No assignments match these filters.</td></tr>`;
+    }
+
+    document.getElementById("summaryFilters").addEventListener("click", e => {
+      const btn = e.target.closest("[data-sub]");
+      if (!btn) return;
+      summaryState.submission = btn.dataset.sub;
+      document.querySelectorAll("#summaryFilters [data-sub]").forEach(b => b.classList.toggle("active", b === btn));
+      renderSummary();
+    });
+    document.getElementById("summarySearch").addEventListener("input", e => { summaryState.q = e.target.value.trim(); renderSummary(); });
+    document.getElementById("summaryCourse").addEventListener("change", e => { summaryState.course = e.target.value; renderSummary(); });
+    renderSummary();
 
     // 2. Pending Assignments
     document.getElementById("pendingAssignmentsBody").innerHTML = cp.pendingAssignments.map(row => `

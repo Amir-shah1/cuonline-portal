@@ -201,8 +201,8 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/portal-loader.js"></script>
-  <script src="js/shell.js"></script>
   <script src="js/academic-calendar.js"></script>
+  <script src="js/shell.js"></script>
   <script>
     renderPortalShell("Dashboard", "dashboard");
 
@@ -232,16 +232,12 @@
     setText("heroSection", s.section);
     setText("heroSemester", `${ordinal(completedSemesters + 1)} · Fall 2026`);
     setText("heroAdvisor", s.advisor);
-    // Profile photo: a student with their own file gets it, everyone else gets the
-    // shared banner. If that file is missing too, the <img> removes itself and the
-    // initials underneath show instead. Add a student by adding one line here.
-    const PROFILE_PHOTOS = {
-      "034": "assets/images/haider.png"
-    };
-    const rollDigits = (s.rollNo.match(/-(\d{3})/) || [])[1];
+    // Profile photo: the student's own file (PortalUtil.photoFor), else the
+    // shared banner. If that is missing too, the <img> removes itself and the
+    // initials underneath show instead.
     const heroBanner = document.getElementById("heroBanner");
     heroBanner.alt = `Profile photo of ${s.name}`;
-    heroBanner.src = PROFILE_PHOTOS[rollDigits] || "assets/images/student-profile-banner.jpg";
+    heroBanner.src = PortalUtil.photoFor(s.rollNo) || "assets/images/student-profile-banner.jpg";
 
     // ---------- Zone 2: at a glance ----------
     const cgpa = parseFloat(kpis.cgpa);

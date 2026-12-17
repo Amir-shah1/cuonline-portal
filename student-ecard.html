@@ -44,7 +44,7 @@
 
                 <div class="id-card-banner">Student Card</div>
 
-                <img src="assets/student-photo.jpg" alt="Student photograph" class="id-card-photo" onerror="this.style.visibility='hidden'" />
+                <img id="cardPhoto" alt="Student photograph" class="id-card-photo" />
 
                 <div class="id-card-name" id="cardStudentName"></div>
                 <div class="id-card-roll" id="cardStudentRoll"></div>
@@ -71,6 +71,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/portal-loader.js"></script>
+  <script src="js/academic-calendar.js"></script>
   <script src="js/shell.js"></script>
   <script>
     renderPortalShell("Student E-Card", "ecard");
@@ -84,6 +85,15 @@
     });
 
     document.getElementById("cardStudentName").textContent = s.name.toUpperCase();
+
+    // Photo: the student's own image, else the generic file, else initials
+    // (never an empty box on an identity card).
+    const cardPhoto = document.getElementById("cardPhoto");
+    cardPhoto.alt = `Photograph of ${s.name}`;
+    cardPhoto.onerror = () => {
+      cardPhoto.outerHTML = `<div class="id-card-photo id-card-initials" role="img" aria-label="No photo on file for ${s.name}">${PortalUtil.initials(s.name)}</div>`;
+    };
+    cardPhoto.src = PortalUtil.photoFor(s.rollNo) || "assets/student-photo.jpg";
     document.getElementById("cardStudentRoll").textContent = s.rollNo;
 
     // Draw deterministic verification matrix inside the card QR box
