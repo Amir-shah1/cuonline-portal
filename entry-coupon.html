@@ -51,10 +51,10 @@
               <div class="fw-semibold text-brand">Abbottabad Campus</div>
               <div class="small fw-semibold text-secondary mt-1" id="couponExamLabel"></div>
             </div>
-            <img src="assets/student-photo.jpg" alt="Student Photo" class="coupon-photo" onerror="this.style.background='#e2e8f0'" />
+            <img id="couponPhoto" alt="Student photograph" class="coupon-photo" />
           </div>
 
-          <canvas id="couponQrCanvas" width="88" height="88" class="coupon-qr"></canvas>
+          <canvas id="couponQrCanvas" width="168" height="168" class="coupon-qr" role="img" aria-label="Coupon verification code"></canvas>
 
           <div class="row small mb-3">
             <div class="col-4 text-secondary fw-semibold">RegNo:</div>
@@ -115,6 +115,14 @@
     document.getElementById("couponSessionHeading").textContent = ec.sessionHeading;
     document.getElementById("couponExamLabel").textContent = ec.examLabel;
     document.getElementById("couponRegNo").textContent = s.rollNo;
+
+    // Student photo (same lookup as the Dashboard and E-Card); initials if none on file
+    const couponPhoto = document.getElementById("couponPhoto");
+    couponPhoto.alt = `Photograph of ${s.name}`;
+    couponPhoto.onerror = () => {
+      couponPhoto.outerHTML = `<div class="coupon-photo id-card-initials" role="img" aria-label="No photo on file for ${s.name}">${PortalUtil.initials(s.name)}</div>`;
+    };
+    couponPhoto.src = PortalUtil.photoFor(s.rollNo) || "assets/student-photo.jpg";
     document.getElementById("couponStudentName").textContent = `${s.name} S/O ${s.fatherName}`;
 
     document.getElementById("couponSubjectBody").innerHTML = ec.subjects.map(item => `
@@ -141,6 +149,9 @@
     const cell = Math.floor(size / cells);
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, size, size);
+    // Centre the 21×21 matrix: any leftover pixels are split evenly on all sides
+    const offset = Math.floor((size - cells * cell) / 2);
+    ctx.translate(offset, offset);
 
     function drawFinder(ox, oy) {
       ctx.fillStyle = "#121a24";

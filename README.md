@@ -96,6 +96,7 @@ cuonline-portal/
 └── assets/
     ├── comsats-logo.png
     └── images/student-profile-banner.jpg   Dashboard banner (optional)
+    └── images/amir.jpg, haider.jpg, …  Student photos (3:4), mapped by roll no in js/portal-loader.js
 ```
 
 ### 2.4 Database (Cloud Firestore)
