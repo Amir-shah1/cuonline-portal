@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Calendar — COMSATS CuOnline (Abbottabad)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/portal.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+
+    <div class="offcanvas offcanvas-start text-white drawer-brand" tabindex="-1" id="mobileNavDrawer" aria-label="Portal navigation">
+      <div class="offcanvas-header border-bottom border-light border-opacity-15">
+        <div class="d-flex align-items-center gap-2">
+          <img src="assets/comsats-logo.png" alt="COMSATS University Islamabad logo" class="brand-logo" />
+          <div>
+            <div class="brand-title">COMSATS CuOnline</div>
+            <div class="brand-sub">Abbottabad Campus • SIS</div>
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body p-0" id="mobileDrawerBody"></div>
+    </div>
+
+    <div class="app-main">
+      <div id="topbarMount"></div>
+
+      <main class="app-content num-tabular">
+
+        <!-- Where are we in the semester? (visibility of system status) -->
+        <section class="panel mb-3" aria-label="Semester progress">
+          <div class="panel-body">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2">
+              <div>
+                <div class="kpi-label mb-1">Fall 2026 · Undergraduate programs</div>
+                <div class="fs-5 fw-semibold text-indigo" id="weekHeadline"></div>
+              </div>
+              <div class="small text-secondary" id="weekRange"></div>
+            </div>
+            <div class="progress" style="height: 8px;" role="progressbar" aria-label="Teaching weeks completed" id="weekProgressWrap">
+              <div class="progress-bar" id="weekProgress" style="background-color: var(--brand-blue);"></div>
+            </div>
+            <div class="d-flex justify-content-between text-xs text-secondary mt-1">
+              <span>Week 1 · classes start</span><span>Midterms · week 9</span><span>Week 16 · classes end</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="row g-3">
+          <!-- Up next -->
+          <div class="col-xl-4 order-xl-2">
+            <div class="panel mb-3">
+              <div class="panel-header">
+                <h2 class="panel-title">Coming Up</h2>
+              </div>
+              <div id="upNextList"></div>
+            </div>
+            <div class="info-note small">
+              <i class="bi bi-info-circle me-1"></i><span id="calendarFootnote"></span>
+            </div>
+          </div>
+
+          <!-- Full calendar -->
+          <div class="col-xl-8 order-xl-1">
+            <div class="panel">
+              <div class="panel-header flex-wrap gap-2">
+                <h2 class="panel-title">Semester Calendar</h2>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Filter events">
+                  <button type="button" class="btn btn-outline-secondary active" data-filter="all">All</button>
+                  <button type="button" class="btn btn-outline-secondary" data-filter="deadline">My Deadlines</button>
+                  <button type="button" class="btn btn-outline-secondary" data-filter="exam">Exams</button>
+                  <button type="button" class="btn btn-outline-secondary" data-filter="result">Results</button>
+                </div>
+              </div>
+              <div class="panel-body p-0">
+                <div class="table-responsive">
+                  <table class="table timetable-grid mb-0">
+                    <thead>
+                      <tr>
+                        <th>Event</th>
+                        <th>Date</th>
+                        <th class="text-center">Week</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="calendarBody"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="panel-body border-top small text-secondary d-flex flex-wrap justify-content-between gap-2">
+                <span id="noticeRef"></span>
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="window.print()">
+                  <i class="bi bi-printer me-1"></i>Print Calendar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/portal-loader.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/academic-calendar.js"></script>
+  <script>
+    renderPortalShell("Academic Calendar", "calendar");
+
+    const cal = ACADEMIC_CALENDAR;
+    const C = PortalCalendar;
+    const now = C.today();
+
+    const CATEGORY = {
+      deadline: { label: "Deadline", cls: "warn" },
+      academic: { label: "Academic", cls: "ok" },
+      exam:     { label: "Exam",     cls: "danger" },
+      result:   { label: "Result",   cls: "ok" },
+      faculty:  { label: "Faculty",  cls: "" }
+    };
+
+    function dateText(ev) {
+      const start = C.parse(ev.start);
+      if (!ev.end) return C.format(start);
+      return `${C.format(start, { weekday: "short", day: "2-digit", month: "short" })} – ${C.format(C.parse(ev.end))}`;
+    }
+
+    function statusPill(ev) {
+      const st = C.status(ev, now);
+      if (st === "past") return `<span class="text-secondary small"><i class="bi bi-check2 me-1"></i>Done</span>`;
+      if (st === "current") return `<span class="status-pill warn"><i class="bi bi-circle-fill" style="font-size:.45rem"></i>Today / now</span>`;
+      const days = C.daysBetween(now, C.parse(ev.start));
+      return `<span class="status-pill ${days <= 7 ? "danger" : "ok"}">in ${days} day${days === 1 ? "" : "s"}</span>`;
+    }
+
+    // ---------- Semester progress ----------
+    const week = C.teachingWeek(now);
+    const classesEnd = C.parse(C.event("attendanceLock").start);
+    const term = C.parse(C.event("terminal").start);
+    let headline;
+    if (now < C.parse(C.event("classes").start)) headline = "Classes have not started yet";
+    else if (now <= classesEnd) headline = `Week ${week} of 16`;
+    else if (now < term) headline = "Classes over · preparing for terminal exams";
+    else headline = "Terminal exams & results";
+    document.getElementById("weekHeadline").textContent = headline;
+    document.getElementById("weekRange").textContent = `Today: ${C.format(now)}`;
+    const pct = Math.round((Math.min(week, 16) / 16) * 100);
+    document.getElementById("weekProgress").style.width = `${pct}%`;
+    document.getElementById("weekProgressWrap").setAttribute("aria-valuenow", pct);
+
+    // ---------- Coming up (next 4 events) ----------
+    const upcoming = cal.events
+      .filter(ev => C.status(ev, now) !== "past")
+      .sort((a, b) => C.parse(a.start) - C.parse(b.start))
+      .slice(0, 4);
+
+    document.getElementById("upNextList").innerHTML = upcoming.length
+      ? upcoming.map(ev => {
+          const d = C.parse(ev.start);
+          return `
+            <div class="exam-row">
+              <div class="exam-date">
+                <div class="mon">${d.toLocaleDateString("en-US", { month: "short" })}</div>
+                <div class="day">${d.getDate()}</div>
+              </div>
+              <div class="flex-grow-1 small">
+                <div class="fw-semibold">${ev.title}</div>
+                <div class="text-xs text-secondary">${dateText(ev)}</div>
+              </div>
+              ${statusPill(ev)}
+            </div>`;
+        }).join("")
+      : `<div class="p-3 small text-secondary">The Fall 2026 calendar is complete.</div>`;
+
+    document.getElementById("calendarFootnote").textContent = cal.footnote;
+    document.getElementById("noticeRef").textContent =
+      `Notice ${cal.notice} · issued ${C.format(C.parse(cal.issuedOn))} · ${cal.issuedBy}`;
+
+    // ---------- Full table with filter ----------
+    function renderTable(filter) {
+      const nextKey = upcoming.length ? upcoming[0].key : null;
+      document.getElementById("calendarBody").innerHTML = cal.events
+        .filter(ev => filter === "all" || ev.category === filter)
+        .map(ev => {
+          const past = C.status(ev, now) === "past";
+          const cat = CATEGORY[ev.category];
+          return `
+            <tr class="${past ? "text-secondary" : ""} ${ev.key === nextKey ? "table-active" : ""}">
+              <td>
+                <div class="${past ? "" : "fw-semibold"}">${ev.title}</div>
+                <span class="status-pill ${cat.cls} mt-1" style="${cat.cls ? "" : "background:#f1f3f6;color:#435060"}">${cat.label}</span>
+              </td>
+              <td class="text-nowrap">${dateText(ev)}</td>
+              <td class="text-center">${ev.week ? ev.week : "—"}</td>
+              <td class="text-nowrap">${statusPill(ev)}</td>
+            </tr>`;
+        }).join("");
+    }
+
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b === btn));
+        renderTable(btn.dataset.filter);
+      });
+    });
+
+    renderTable("all");
+  </script>
+  <script type="module" src="js/live-sync.js"></script>
+</body>
+</html>

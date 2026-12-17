@@ -13,6 +13,7 @@ function renderPortalShell(pageTitle, activeKey) {
         { key: "obe", label: "OBE (CLO / PLO)", href: "obe.html", icon: "bi-diagram-3" },
     ]},
     { group: "Schedule & Exams", items: [
+        { key: "calendar", label: "Academic Calendar", href: "academic-calendar.html", icon: "bi-calendar-range" },
         { key: "timetable", label: "Time Table", href: "timetable.html", icon: "bi-calendar3" },
         { key: "datesheet", label: "Date Sheet", href: "datesheet.html", icon: "bi-calendar-event" },
         { key: "coupon", label: "Exam Entry Coupon", href: "entry-coupon.html", icon: "bi-ticket" },

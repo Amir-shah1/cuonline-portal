@@ -40,6 +40,11 @@
           <li class="nav-item" role="presentation">
             <button class="nav-link" id="tab-marks-btn" data-bs-toggle="tab" data-bs-target="#pane-marks" type="button" role="tab">Marks (Quiz, Assignment, Exam)</button>
           </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-feedback-btn" data-bs-toggle="tab" data-bs-target="#pane-feedback" type="button" role="tab">
+              Faculty Feedback <span class="badge rounded-pill text-bg-warning ms-1 d-none" id="feedbackTabBadge"></span>
+            </button>
+          </li>
         </ul>
 
         <div class="tab-content">
@@ -174,6 +179,63 @@
               </div>
             </div>
           </div>
+
+          <!-- 4. Faculty Feedback (open from the end of midterms to the start of finals) -->
+          <div class="tab-pane fade" id="pane-feedback" role="tabpanel">
+            <div id="feedbackWindowNote" class="mb-3"></div>
+
+            <div class="row g-3" id="feedbackWorkspace">
+              <div class="col-lg-5">
+                <div class="panel">
+                  <div class="panel-header">
+                    <h2 class="panel-title">Your Teachers</h2>
+                    <span class="small text-secondary" id="feedbackProgressText"></span>
+                  </div>
+                  <div class="panel-body pb-2">
+                    <div class="progress mb-1" style="height: 6px;" role="progressbar" aria-label="Feedback forms submitted" id="feedbackProgressWrap">
+                      <div class="progress-bar" id="feedbackProgressBar" style="background-color: var(--accent-green);"></div>
+                    </div>
+                  </div>
+                  <ul class="attention-list" id="feedbackCourseList"></ul>
+                  <div class="panel-body border-top text-xs text-secondary">
+                    <i class="bi bi-shield-lock me-1"></i>Your ratings are saved without your name or roll number.
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-7">
+                <div class="panel" id="feedbackFormPanel">
+                  <div class="panel-body text-center text-secondary py-5" id="feedbackEmptyState">
+                    <i class="bi bi-chat-square-text fs-3 d-block mb-2"></i>
+                    Pick a teacher on the left to start their feedback form.
+                  </div>
+                  <form id="feedbackForm" class="d-none" novalidate>
+                    <div class="panel-header panel-header-subtle">
+                      <div>
+                        <h3 class="panel-title mb-0" id="feedbackFormTitle"></h3>
+                        <div class="small text-secondary" id="feedbackFormCourse"></div>
+                      </div>
+                      <span class="status-pill warn" id="feedbackAnsweredPill"></span>
+                    </div>
+                    <div class="panel-body">
+                      <p class="small text-secondary mb-3">Rate each statement from <strong>5 (Excellent)</strong> to <strong>1 (Unsatisfactory)</strong>. Nothing is pre-selected, so every rating is your own choice.</p>
+                      <ol class="list-unstyled mb-0" id="feedbackQuestions"></ol>
+                      <label for="feedbackComment" class="form-label small fw-semibold mt-3 mb-1">Comments <span class="text-secondary fw-normal">(optional)</span></label>
+                      <textarea id="feedbackComment" class="form-control form-control-sm" rows="3" maxlength="500" placeholder="What should this teacher keep doing, or change?"></textarea>
+                      <div class="text-xs text-secondary text-end mt-1"><span id="feedbackCommentCount">0</span>/500</div>
+                    </div>
+                    <div class="panel-body border-top d-flex flex-wrap gap-2 align-items-center">
+                      <button type="submit" class="btn btn-sm btn-brand" id="feedbackSubmitBtn" disabled>
+                        <i class="bi bi-send me-1"></i>Submit Feedback
+                      </button>
+                      <button type="button" class="btn btn-sm btn-outline-secondary" id="feedbackCancelBtn">Cancel</button>
+                      <span class="small text-secondary ms-auto" id="feedbackSubmitHint">Answer all 10 statements to submit.</span>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </main>
     </div>
@@ -184,6 +246,7 @@
   <script src="js/data.js"></script>
   <script src="js/portal-loader.js"></script>
   <script src="js/shell.js"></script>
+  <script src="js/academic-calendar.js"></script>
   <script>
     renderPortalShell("Courses & Marks", "courses");
 
@@ -345,6 +408,7 @@
       });
     });
   </script>
+  <script type="module" src="js/faculty-feedback.js"></script>
   <script type="module" src="js/live-sync.js"></script>
 </body>
 </html>

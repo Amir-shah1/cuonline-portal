@@ -71,6 +71,9 @@
   // Default label when no one is signed in.
   PORTAL_DATA.dataSource = { mode: "demo", label: "Demo data (js/data.js)" };
 
+  // Courses whose faculty feedback is already submitted (demo mode keeps it in this tab only)
+  PORTAL_DATA.feedbackSubmitted = JSON.parse(sessionStorage.getItem("cuonline_demo_feedback") || "[]");
+
   const session = PortalSession.get();
   if (!session || !session.student) return; // fallback: keep data.js as-is
 
@@ -90,6 +93,7 @@
     const results = st.results || [];
     // Below the 80% minimum = barred on the exam entry coupon
     const minAttendance = ATTENDANCE_MIN;
+    PORTAL_DATA.feedbackSubmitted = st.feedbackSubmitted || [];
 
     // Join current courses with their attendance numbers.
     const courseRows = courses.map(c => {

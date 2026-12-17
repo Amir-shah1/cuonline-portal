@@ -25,7 +25,8 @@ export const FIREBASE_SDK_VERSION = "11.0.2";
 export const COLLECTIONS = {
   students: "students",
   books: "library_books",
-  config: "portal_config"
+  config: "portal_config",
+  feedback: "faculty_feedback"
 };
 
 // The shared campus document inside portal_config.
