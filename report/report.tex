@@ -1,0 +1,495 @@
+% =====================================================================
+%  HCI Evaluation and Redesign of the COMSATS CuOnline Student Portal
+%  HCI & Computer Graphics — Final Lab Project
+%  Compiles on Overleaf with pdfLaTeX (no custom packages).
+%
+%  Screenshots: create a folder named "figures" in Overleaf and upload
+%  images with the file names used in the \screenshot{...} commands
+%  below. Until a file is uploaded, a framed placeholder box is shown.
+%  Privacy: blur CNIC, date of birth and father's name in legacy
+%  screenshots before sharing this report outside the course.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[colorlinks=true,linkcolor=cuiblue,urlcolor=cuiblue,citecolor=cuiblue]{hyperref}
+
+% ---------- Colours and headings ----------
+\definecolor{cuiblue}{HTML}{19589C}
+\definecolor{cuiindigo}{HTML}{2D1B69}
+\definecolor{softgrey}{HTML}{6C7A8C}
+
+\titleformat{\section}{\Large\bfseries\color{cuiindigo}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{cuiblue}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.4em}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.25}
+
+% ---------- Helpers ----------
+% File names and code: underscores and slashes print as typed.
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+% Table column types (ragged right so narrow columns stay readable)
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% \screenshot{file name in figures/}{caption}{label}
+% Shows the image once it is uploaded; otherwise a framed placeholder.
+\newcommand{\screenshot}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \IfFileExists{figures/#1}{%
+      \fbox{\includegraphics[width=0.92\linewidth,height=0.36\textheight,keepaspectratio]{figures/#1}}%
+    }{%
+      \fbox{\parbox[c][4.2cm][c]{0.88\linewidth}{\centering
+        \textcolor{softgrey}{\large Screenshot placeholder}\\[0.4em]
+        \small Upload \code{figures/#1} in Overleaf to show it here.}}%
+    }
+    \caption{#2}
+    \label{#3}
+  \end{figure}}
+
+\hypersetup{
+  pdftitle={HCI Evaluation and Redesign of the COMSATS CuOnline Student Portal},
+  pdfauthor={Amir Ali Shah, Haider Tahir, Sadeeque Malik}
+}
+
+% =====================================================================
+\begin{document}
+
+% ---------------------------------------------------------------------
+%  Title page
+% ---------------------------------------------------------------------
+\begin{titlepage}
+  \centering
+  \vspace*{1.2cm}
+  \IfFileExists{figures/comsats-logo.png}{%
+    \includegraphics[width=3.2cm]{figures/comsats-logo.png}\\[1.2em]%
+  }{%
+    \fbox{\parbox[c][3cm][c]{3.2cm}{\centering\small Upload\\\code{figures/comsats-logo.png}}}\\[1.2em]%
+  }
+  {\large COMSATS University Islamabad, Abbottabad Campus\par}
+  \vspace{1.6cm}
+  {\LARGE\bfseries\color{cuiindigo} HCI Evaluation and Redesign of the\\[0.3em]
+   COMSATS CuOnline Student Portal\\[0.3em] (Abbottabad Campus)\par}
+  \vspace{1cm}
+  {\large Human-Computer Interaction \& Computer Graphics --- Final Lab Project\par}
+  \vspace{1.6cm}
+
+  \begin{tabular}{L{5.2cm}L{8.4cm}}
+    \toprule
+    \textbf{Group member} & \textbf{Role} \\
+    \midrule
+    Amir Ali Shah (\code{SP24-BCS-018}) & Team Lead, Frontend Redesign \& Final Approver \\
+    Haider Tahir (\code{SP24-BCS-034}) & Database \& Backend Integration \\
+    Sadeeque Malik (\code{SP24-BCS-089}) & Usability Evaluation \& Google Form Comparison \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{1.4cm}
+  \begin{tabular}{L{3.6cm}L{10cm}}
+    \textbf{GitHub repository} & \url{https://github.com/Amir-shah1/cuonline-portal} \\
+    \textbf{Live website} & \texttt{[Add Live Website URL Before Submission]} \\
+  \end{tabular}
+
+  \vfill
+  {\small\color{softgrey} Original portal studied: \code{sis.cuiatd.edu.pk} (student side)\par}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+% =====================================================================
+\section{Project Overview}
+% =====================================================================
+CUOnline (\code{sis.cuiatd.edu.pk}) is the student information system that COMSATS
+Abbottabad students use for courses, attendance, marks, results, fees, exams and campus
+services. For this lab project we captured 32 screens of the current student portal,
+evaluated them against standard HCI principles (Nielsen's ten usability heuristics,
+Shneiderman's golden rules, Fitts's and Hick's laws, and basic accessibility guidance), and
+built a working redesign of the student side.
+
+The redesign is a multi-page web application made with HTML, Bootstrap~5, Chart.js and plain
+JavaScript. It has 18 screens: a login page, a dashboard and 16 module pages. Student data
+can be read from Google Firebase Cloud Firestore, with a local data file as a fallback, so
+the portal also works offline in the lab.
+
+Our goals were simple:
+\begin{itemize}
+  \item make important information (attendance, dues, deadlines, results) visible without searching;
+  \item keep every screen consistent in layout, wording and buttons;
+  \item prevent errors before they happen and explain them clearly when they do;
+  \item keep the code small and readable so each team member can explain it in the viva.
+\end{itemize}
+
+% =====================================================================
+\section{University Logo Defect in the Legacy Portal \& Our Fix}
+% =====================================================================
+\subsection{What the legacy screenshots show}
+The university emblem in the legacy portal sits at the top of the left sidebar, above the
+``Welcome'' text. In our screenshots we observed the following problems with the branding
+area:
+\begin{itemize}
+  \item \textbf{Busy background.} The circular COMSATS emblem is placed directly on a grainy,
+        noise-textured royal-blue background. The texture competes with the emblem and makes
+        its edges look soft and blurred.
+  \item \textbf{Header covered on some pages.} On the Application Processing System page a
+        plain grey band covers the top of the page, hiding the upper half of the logo and the
+        first rows of the student profile table.
+  \item \textbf{Leftover code on screen.} At the bottom of the sidebar, raw JavaScript text
+        (\code{(function(){ })(); (function() { })(}) is printed in visible text.
+  \item \textbf{Stray separators and low contrast.} The links under the logo read
+        ``Notifications | Sign Out'' and ``User Manual | | |'' with empty separators, and the
+        word ``Welcome,'' is grey text on the dark blue background.
+  \item \textbf{No campus name in the header.} Apart from the emblem, the sidebar header
+        does not name the portal or the Abbottabad campus.
+\end{itemize}
+
+\screenshot{old-sidebar-header.png}{Legacy portal: the sidebar header with the emblem on a textured background, ``Welcome'' text and the ``User Manual | | |'' links.}{fig:old-logo}
+
+\screenshot{old-aps-header-covered.png}{Legacy portal (Application Processing System): a grey band covers the logo and the top of the profile table.}{fig:old-aps}
+
+\subsection{Our fix}
+The redesign uses one logo file, \code{assets/comsats-logo.png}, everywhere the university
+brand appears:
+\begin{itemize}
+  \item \textbf{Sidebar brand block} (built once in \code{js/shell.js}): the emblem sits on a
+        flat indigo colour next to the text ``COMSATS CuOnline'' and ``Abbottabad Campus
+        \textbullet{} SIS''. The sidebar fills the full screen height and stays in view while
+        scrolling.
+  \item \textbf{Mobile menu} (the slide-out drawer on every page) shows the same emblem and text.
+  \item \textbf{Login page} (\code{login.html}) shows the emblem above ``COMSATS University
+        Islamabad \textbullet{} Abbottabad Campus \textbullet{} Student Portal''.
+  \item \textbf{Exam Entry Coupon} uses the same emblem in its printable header.
+  \item Every logo image has the alternative text ``COMSATS University Islamabad logo'' for
+        screen-reader users.
+\end{itemize}
+Because the sidebar is generated by one function (\code{renderPortalShell()} in
+\code{js/shell.js}), no page can show a different or broken header, and there is no leftover
+script text in the layout.
+
+\screenshot{new-sidebar-and-login.png}{Redesign: the same logo asset in the sidebar brand block and on the login screen.}{fig:new-logo}
+
+% =====================================================================
+\section{HCI Principles Violated in the Legacy Portal \& How We Solved Them}
+% =====================================================================
+Each table below names the screen, the principle that was broken, what we saw in the legacy
+screenshots, and what the redesign does instead. ``Visibility'' means Nielsen's
+\emph{visibility of system status}; ``Recognition'' means \emph{recognition rather than recall}.
+
+\subsection{Left navigation sidebar and top utility bar}
+\begin{tabular}{L{2.6cm}L{6.4cm}L{6.4cm}}
+\toprule
+\textbf{Principle} & \textbf{Legacy portal} & \textbf{Redesign} \\
+\midrule
+Aesthetic \& minimalist design &
+A large profile table (photo, father name, CNIC, date of birth, thesis title) is repeated at the top of every screen, so the actual content starts half-way down the page. &
+One line in a sticky top bar shows name, roll number, section and advisor. Content starts at the top of the page. \\
+Recognition; Hick's law &
+18 top-level blue buttons in one long list; sub-pages (e.g.\ Summary, Class Proceedings) only appear after a parent is opened. &
+Pages are grouped under six labels: Overview, Academics, Schedule \& Exams, Finance, Services, Account. All pages are visible at once. \\
+Flexibility \& efficiency &
+No way to jump to a page except by scanning the menu. &
+\textbf{Quick Find} (button or Ctrl+K) matches page names and everyday words such as ``gpa'', ``fee'' or ``exams''. \\
+Visibility &
+A plain ``Notifications'' link with no count. &
+A notification bell with a count for short attendance, pending assignments, unpaid fees, open feedback forms and deadlines in the next 7 days. \\
+\bottomrule
+\end{tabular}
+
+\subsection{Student login / entry screen}
+The legacy login page is not part of our 32-screen capture set, so we do not describe it
+here. The redesigned login screen (\code{login.html}) applies these principles:
+\begin{itemize}
+  \item \textbf{Match with the real world:} the roll number is entered in its three official
+        parts (session, program, digits), e.g.\ SP24 / BCS / 018.
+  \item \textbf{Error prevention:} a Caps Lock warning, a show/hide password button, and a
+        clear message when the page is opened from disk (\code{file://}), where Firebase
+        cannot load.
+  \item \textbf{Help users recover from errors:} if the database cannot be reached, the error
+        box offers \emph{Retry} and \emph{Continue offline}.
+  \item \textbf{Visibility:} a ``Firestore Database'' panel shows the connection state (for
+        example ``Connected \textperiodcentered{} 5 students'') with \emph{Test Connection} and
+        \emph{Seed Firestore} buttons for lab demonstrations.
+\end{itemize}
+
+\subsection{Dashboard and attendance views}
+\begin{tabular}{L{2.6cm}L{6.4cm}L{6.4cm}}
+\toprule
+\textbf{Principle} & \textbf{Legacy portal} & \textbf{Redesign} \\
+\midrule
+Visibility; minimalist design &
+The Dashboard is three dark charts (monthly attendance, overall attendance, session performance) with no summary numbers and nothing to act on. &
+Four zones: profile strip with photo, ``At a glance'' cards (CGPA /4.00, average attendance \%, pending assignments, dues in PKR), charts, and a ``Needs Your Attention'' list where each item links to the right page. \\
+Match with the real world; error prevention &
+Attendance bars use many colours with no link to the eligibility rule. &
+Bars are green (eligible), amber (near eligible) and red (short), with a dashed line at the minimum. The rule lives in one place (\code{PortalUtil} in \code{js/portal-loader.js}); our build uses 80\%. \\
+Visibility &
+The Time Table grid shows empty evening columns and an empty Saturday and does not show what is on today. &
+A ``Today'' panel marks each class as Done, Now, Next (with minutes left) or Later; today's row is highlighted, each course has its own colour, and empty slots are hidden. \\
+\bottomrule
+\end{tabular}
+
+\screenshot{old-dashboard.png}{Legacy Dashboard: three dark charts with no summary or actions.}{fig:old-dash}
+\screenshot{new-dashboard.png}{Redesigned Dashboard: profile strip, key numbers with units, attendance bands and the ``Needs Your Attention'' list.}{fig:new-dash}
+
+\subsection{Courses, Course Portal and Result Card}
+\begin{tabular}{L{2.6cm}L{6.4cm}L{6.4cm}}
+\toprule
+\textbf{Principle} & \textbf{Legacy portal} & \textbf{Redesign} \\
+\midrule
+Recognition &
+The Courses Summary relies on a two-step instruction box (``Click Course Title\ldots'', ``Click attendance percentage\ldots''); eligibility is not shown. &
+A Status column shows Eligible / Near eligible / Short for each course, coloured by the same attendance rule. \\
+Flexibility \& efficiency &
+The Course Portal summary lists every assignment of the semester in one long table with no filter or search; the status text ``NotSubmitted'' is written without a space. &
+Filter buttons with counts (Pending, Submitted, Not Submitted), a course filter and a search box; statuses are shown as coloured labels. Upload appears only while an assignment is open. \\
+Recognition &
+The Result Card is a very long page of semester tables; CGPA appears only inside the tables. &
+A summary strip (CGPA, credit hours earned, semesters completed, best semester, failed courses), jump links for each semester, a Print button, and F grades in red. \\
+\bottomrule
+\end{tabular}
+
+\subsection{OBE: Program PLO Details, Current Semester CLO, Semester-wise CLO, PLO Achievement}
+\begin{tabular}{L{2.6cm}L{6.4cm}L{6.4cm}}
+\toprule
+\textbf{Principle} & \textbf{Legacy portal} & \textbf{Redesign} \\
+\midrule
+Match with the real world &
+Terms such as CLO and PLO are used with no explanation. &
+A plain-language guide at the top: a CLO is an outcome inside one course; a PLO is a degree-level outcome. \\
+Visibility &
+The PLO Achievement page shows a large blank area and a ``PLOs Below 50\%'' header with nothing under it. &
+A PLO attainment chart and a clear note when any PLO is below 50\%. \\
+Consistency &
+Four OBE screens are separate menu entries with different layouts and dark-background charts. &
+One OBE page with four tabs using the same light chart style as the rest of the portal. \\
+\bottomrule
+\end{tabular}
+
+\subsection{Fee Challans \& History}
+\begin{tabular}{L{2.6cm}L{6.4cm}L{6.4cm}}
+\toprule
+\textbf{Principle} & \textbf{Legacy portal} & \textbf{Redesign} \\
+\midrule
+Help \& documentation &
+A large ``How to Pay 1Bill Invoice: Click Here'' banner; no fee office contact on the page. &
+A Fee Department contact panel (phone and email) and a short 1Bill payment guide that opens in place. \\
+Visibility &
+Fee History is split into several sections; empty ones show ``No Fee Information Found''. &
+Challans and history are two tabs; a balance still owed is highlighted. \\
+\bottomrule
+\end{tabular}
+
+\subsection{Scholarships \& Sibling Info}
+\begin{tabular}{L{2.6cm}L{6.4cm}L{6.4cm}}
+\toprule
+\textbf{Principle} & \textbf{Legacy portal} & \textbf{Redesign} \\
+\midrule
+Aesthetic design &
+The scholarship table is wider than its box: a horizontal scrollbar is drawn across the middle of the table and the Remarks column is cut off. &
+A responsive table that fits the panel, plus a list of available scholarship schemes. \\
+Error prevention &
+The Add Sibling form starts with pre-filled ``FA01'' / ``BBA'' values and generic ``Save'' / ``Cancel'' buttons. &
+Clear field labels, a note on how the data is used, and buttons named ``Save Sibling Details'' and ``Clear Form''. \\
+\bottomrule
+\end{tabular}
+
+\subsection{Application Processing System \& University Clearance}
+\begin{tabular}{L{2.6cm}L{6.4cm}L{6.4cm}}
+\toprule
+\textbf{Principle} & \textbf{Legacy portal} & \textbf{Redesign} \\
+\midrule
+Match with the real world &
+Labels such as ``I Agree ?'', ``Internship Specific * Title (To Whom)'' and ``Why is this document required by you? (mandatory)''. &
+Plain labels (``Addressed To'', ``Purpose of this document *'') and a full confirmation sentence. Apply, Application Status and Course Application Status are tabs on one page. \\
+Visibility &
+The form has ``Working Days'' and ``Fee Amount'' fields; in our capture they are empty and 0. &
+Working days and fee amount fill in as soon as a type is chosen (for a result card, the fee is multiplied by the number of semesters selected). \\
+Minimalist design &
+Clearance mixes long instructions, alumni-login steps and the request form on one screen. &
+Two tabs: View Status (with a Print Clearance Form button) and Apply. \\
+\bottomrule
+\end{tabular}
+
+\subsection{Boarding \& Library (Book Reservation and Book Borrow History)}
+\begin{tabular}{L{2.6cm}L{6.4cm}L{6.4cm}}
+\toprule
+\textbf{Principle} & \textbf{Legacy portal} & \textbf{Redesign} \\
+\midrule
+Consistency; error prevention &
+A red ``You do not have a library membership'' error is shown, yet the ``Click Here To Reserve A Book Now'' button is still offered. &
+Membership status is shown first; reservation is only available to members. \\
+Flexibility \& efficiency &
+In our captures the reservation page shows only the error and the button; no book list is visible. &
+A Book Finder with keyword search (title, author, ISBN, call no.), category, status and sort options, a result count, and a Reserve button on available books. \\
+\bottomrule
+\end{tabular}
+
+\screenshot{old-library.png}{Legacy library page: membership error shown together with the reserve button.}{fig:old-lib}
+
+\subsection{Mobile App Activation \& Settings (Profile, Change Password, Login History)}
+\begin{tabular}{L{2.6cm}L{6.4cm}L{6.4cm}}
+\toprule
+\textbf{Principle} & \textbf{Legacy portal} & \textbf{Redesign} \\
+\midrule
+Aesthetic design &
+On Mobile App Activation a reCAPTCHA badge overlaps the page content; the button just says ``Submit''. &
+A single clear sentence explaining the step, a password field with show/hide, and an ``Activate App'' button. \\
+Error prevention &
+Change Password lists five rules as static text under a red ``Note : NEW PASSWORD POLICY'' heading, with ``Ok'' and ``Clear'' buttons. &
+The five rules are checked live as the student types; the form explains exactly what is missing. Buttons read ``Update Password'' and ``Clear Fields''. \\
+Consistency &
+(Profile and Login History screens are not in our capture set.) &
+Profile, Change Password and Login History are three tabs; each can be opened directly from the account menu. \\
+\bottomrule
+\end{tabular}
+
+% =====================================================================
+\section{New Features \& Improvements Added}
+% =====================================================================
+Every item below is implemented in the repository.
+\begin{itemize}
+  \item \textbf{Responsive layout} with Bootstrap 5.3.3: a fixed sidebar on desktops and a
+        slide-out menu on phones; the Time Table switches to a day-by-day list on small screens.
+  \item \textbf{Chart.js 4.4.3 visualisations} on the Dashboard (attendance by course, semester
+        GPA trend, marks per course), Courses (marks), Result Card (grade distribution) and OBE.
+  \item \textbf{Book Finder and reservation flow}: search, filter and sort 15 catalogue books (keyword, category, status); a
+        reservation is saved to Firestore inside a transaction, so the book status and the
+        student's reservation list change together or not at all.
+  \item \textbf{Plain-language OBE guide} explaining CLOs and PLOs.
+  \item \textbf{Fee Department contact panel and 1Bill guide} on the fee page.
+  \item \textbf{Five-rule live password validator} (length 8+, a number, a special character,
+        an upper-case and a lower-case letter). In this demo it checks the rules in the browser;
+        it does not change the stored password.
+  \item \textbf{Academic Calendar page} built from the Fall~2026 notice
+        (\code{CUI/ATD/DR(A)/001}): current teaching week, the next four events and filters.
+  \item \textbf{Faculty Feedback tab} in Courses \& Marks: open from the day after midterm week
+        until the day before terminal exams, nothing pre-selected, submit enabled only when all
+        ten statements are rated; ratings are stored without the student's name or roll number.
+  \item \textbf{Quick Find (Ctrl+K), notification bell, skip-to-content link and back-to-top
+        button} on every page.
+  \item \textbf{Date Sheet countdown} with the next exam highlighted, and \textbf{student
+        photos} on the Dashboard, Student E-Card and Exam Entry Coupon, with initials shown
+        when no photo is on file.
+  \item \textbf{Firebase Cloud Firestore integration} with multi-student test data: five demo
+        students with deliberately different records (for example 10\% and 100\% attendance,
+        academic probation, outstanding dues, scholarships), 15 library books and one campus
+        configuration document.
+\end{itemize}
+
+\screenshot{new-timetable.png}{Redesigned Time Table: ``Today'' panel with Done / Now / Next, course colours and today's row highlighted.}{fig:new-tt}
+
+% =====================================================================
+\section{System Structure \& Viva Explanation Guide}
+% =====================================================================
+\subsection{Files and what they do}
+\begin{tabular}{L{4.4cm}L{11cm}}
+\toprule
+\textbf{File} & \textbf{Purpose (in one line)} \\
+\midrule
+\code{login.html} & Sign-in page; checks roll number and password against Firestore, with offline and demo fallbacks. \\
+\code{index.html} & The Dashboard. \\
+16 module pages & One \code{.html} file per menu item, e.g.\ \code{courses.html}, \code{fee.html}, \code{boarding-library.html}. \\
+\code{css/portal.css} & All colours, spacing, buttons, tables and page-specific styles. \\
+\code{js/data.js} & Default data for every page (\code{PORTAL_DATA}); used when no one is signed in. \\
+\code{js/shell.js} & Builds the sidebar, mobile menu, top bar, Quick Find, notifications and toast messages. \\
+\code{js/portal-loader.js} & Copies the signed-in student's record into \code{PORTAL_DATA}; holds shared helpers such as the attendance rule and photo lookup. \\
+\code{js/firebase-config.js} & Firebase project keys and collection names. \\
+\code{js/firebase-service.js} & Every Firestore read and write (login, books, reservation, feedback). \\
+\code{js/seed-data.js}, \code{js/seed-firestore.js} & Demo students, books and campus data, and the one-click upload of that data. \\
+\code{js/live-sync.js} & Re-reads the student record in the background and refreshes the page once if it changed. \\
+\code{js/academic-calendar.js} & Fall~2026 dates and the feedback-window rule. \\
+\code{js/faculty-feedback.js} & The Faculty Feedback tab. \\
+\bottomrule
+\end{tabular}
+
+\subsection{How data flows (simple steps)}
+\begin{enumerate}
+  \item \textbf{Sign in.} \code{login.html} turns ``SP24 / BCS / 018'' into the record ID
+        \code{SP24-BCS-018}, reads that record from the \code{students} collection and checks the password.
+  \item \textbf{Save for this tab.} The record and the shared campus data are kept in the
+        browser tab's \code{sessionStorage}.
+  \item \textbf{Draw the page.} On every page \code{portal-loader.js} fills \code{PORTAL_DATA}
+        from that record \emph{before} the page script runs, then \code{renderPortalShell()}
+        draws the shared layout and the page draws its own tables and charts.
+  \item \textbf{Stay fresh.} \code{live-sync.js} checks Firestore in the background.
+  \item \textbf{Fallbacks.} No internet: \emph{Continue offline} uses a local copy of the same
+        records. Not signed in: the demo data in \code{data.js}. A badge in the top bar always
+        shows which source is in use.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{L{4.2cm}L{3.2cm}L{7.6cm}}
+\toprule
+\textbf{Firestore collection} & \textbf{Documents} & \textbf{Contents} \\
+\midrule
+\code{students} & 5 (one per student) & Profile, courses, attendance, results, OBE, fees, scholarships, library, login history \\
+\code{library_books} & 15 & Title, author, category, year, status (Available / Reserved / Borrowed) \\
+\code{portal_config} & 1 (\code{campus_info}) & Time table, date sheet, fee office contact, scholarship programs, grading scale \\
+\code{faculty_feedback} & one per submitted form & Course, teacher, term, ten ratings, average, comment, date (no student ID) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Who explains what in the viva}
+\begin{itemize}
+  \item \textbf{Amir Ali Shah:} the shared layout (\code{shell.js}, \code{portal.css}), the
+        Dashboard design, and how changes were reviewed and approved.
+  \item \textbf{Haider Tahir:} the Firestore collections, login, \code{portal-loader.js},
+        the library transaction and the offline fallback.
+  \item \textbf{Sadeeque Malik:} the heuristic evaluation, the Google Form comparison method
+        with the original portal, and the results.
+\end{itemize}
+
+% =====================================================================
+\section{Practical Recommendations for University Officials}
+% =====================================================================
+These suggestions for the production portal (\code{sis.cuiatd.edu.pk}) come directly from the
+problems we observed in the screenshots. Most need small changes, not a new system.
+\begin{enumerate}
+  \item \textbf{Fix the visible defects first.} Remove the JavaScript text printed at the bottom
+        of the sidebar, the empty ``| | |'' separators, the grey band that hides the header on the
+        Application Processing page, and the reCAPTCHA badge that overlaps the Mobile App page.
+  \item \textbf{Shrink the repeated profile header.} Show name, roll number and section in one line
+        and keep CNIC, date of birth and father's name on the profile page only. This shows
+        content sooner and exposes less personal data on every screen.
+  \item \textbf{Group the menu.} Organise the sidebar into a few labelled groups and keep
+        sub-pages visible, so students recognise where things are instead of opening each menu.
+  \item \textbf{Add a summary and an action list to the Dashboard.} Show CGPA, attendance status,
+        dues and pending assignments as numbers with units, and link each warning to the page
+        where it can be fixed.
+  \item \textbf{Show eligibility, not only percentages.} Mark each course as eligible or short
+        against the official attendance rule, on the courses page and on the dashboard.
+  \item \textbf{Keep actions consistent with status.} Do not offer ``Click Here To Reserve A Book
+        Now'' to a student who has just been told they are not a library member.
+  \item \textbf{Use plain labels and named buttons.} Replace ``Ok'', ``Submit'' and ``I Agree ?''
+        with labels that say what happens (e.g.\ ``Update Password'', ``Activate App''), and
+        explain terms such as CLO and PLO on the OBE pages.
+  \item \textbf{Check forms while students type.} Validate the password policy live and show the
+        fee and processing time on the application form before submission.
+  \item \textbf{Make wide tables fit.} Use responsive tables so columns such as Remarks are not
+        cut off, especially on phones.
+  \item \textbf{Fill empty states.} Replace blank areas (e.g.\ PLO Achievement) and ``No Record
+        Found'' with a short explanation of what will appear and when.
+  \item \textbf{Open faculty feedback earlier and never lock the portal for it.} Run it between
+        midterms and finals, with no answers pre-selected.
+\end{enumerate}
+
+\vspace{1em}
+{\small\color{softgrey}All legacy observations in this report come from our own screenshots of
+the student portal. Redesign details refer to the files in the GitHub repository listed on the
+title page.}
+
+\end{document}
