@@ -69,7 +69,11 @@
   // Student photos in assets/images/, keyed by the 3-digit roll number.
   // Add a student by adding one line. Missing photo → initials are shown.
   const PROFILE_PHOTOS = {
-    "034": "assets/images/haider.png"
+    "018": "assets/images/amir.jpg",
+    "034": "assets/images/haider.jpg",
+    "042": "assets/images/ayesha.jpg",
+    "055": "assets/images/bilal.jpg",
+    "089": "assets/images/sadeeque.jpg"
   };
   function photoFor(rollNo) {
     const digits = (String(rollNo).match(/-(\d{3})/) || [])[1];
