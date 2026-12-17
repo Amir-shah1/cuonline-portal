@@ -615,12 +615,12 @@ export const SEED_PORTAL_CONFIG = {
     examLabel: "Final Exam Entry Coupon Fall 2026",
     note: "Please verify your room assignment and bring your Student E-Card and Exam Entry Coupon.",
     rows: [
-      { code: "CSC365", title: "HCI and Computer Graphics", date: "Jan 12, 2027", day: "Tuesday", timing: "09:00 AM – 12:00 PM", room: "S-203 (Main Academic Block)" },
-      { code: "MTH231", title: "Linear Algebra", date: "Jan 14, 2027", day: "Thursday", timing: "09:00 AM – 12:00 PM", room: "C-106 (C-Block)" },
-      { code: "AIC354", title: "Machine Learning Fundamentals", date: "Jan 16, 2027", day: "Saturday", timing: "09:00 AM – 12:00 PM", room: "S-107 (Main Academic Block)" },
-      { code: "EEE341", title: "Introduction to Computer Architecture", date: "Jan 19, 2027", day: "Tuesday", timing: "02:00 PM – 05:00 PM", room: "S-204 (Main Academic Block)" },
-      { code: "CSC303", title: "Mobile Application Development", date: "Jan 21, 2027", day: "Thursday", timing: "09:00 AM – 12:00 PM", room: "C-203 (C-Block)" },
-      { code: "CSC312", title: "Theory of Automata", date: "Jan 23, 2027", day: "Saturday", timing: "09:00 AM – 12:00 PM", room: "S-205 (Main Academic Block)" }
+      { code: "CSC365", title: "HCI and Computer Graphics", date: "Dec 30, 2026", day: "Wednesday", timing: "09:00 AM – 12:00 PM", room: "S-203 (Main Academic Block)" },
+      { code: "MTH231", title: "Linear Algebra", date: "Jan 02, 2027", day: "Saturday", timing: "09:00 AM – 12:00 PM", room: "C-106 (C-Block)" },
+      { code: "AIC354", title: "Machine Learning Fundamentals", date: "Jan 04, 2027", day: "Monday", timing: "09:00 AM – 12:00 PM", room: "S-107 (Main Academic Block)" },
+      { code: "EEE341", title: "Introduction to Computer Architecture", date: "Jan 06, 2027", day: "Wednesday", timing: "02:00 PM – 05:00 PM", room: "S-204 (Main Academic Block)" },
+      { code: "CSC303", title: "Mobile Application Development", date: "Jan 08, 2027", day: "Friday", timing: "09:00 AM – 12:00 PM", room: "C-203 (C-Block)" },
+      { code: "CSC312", title: "Theory of Automata", date: "Jan 11, 2027", day: "Monday", timing: "09:00 AM – 12:00 PM", room: "S-205 (Main Academic Block)" }
     ]
   },
   library: {

@@ -136,15 +136,15 @@ const PORTAL_DATA = {
     ]
   },
   datesheet: {
-    examTitle: "Terminal Examination — Spring / Fall Session",
+    examTitle: "Terminal Examination — Fall 2026",
     note: "Please verify your room assignment and bring your Student E-Card and Exam Entry Coupon.",
     rows: [
       {
         code: "CSC365",
         title: "HCI and Computer Graphics",
         credits: "3 (2, 1)",
-        date: "Jan 12, 2027",
-        day: "Tuesday",
+        date: "Dec 30, 2026",
+        day: "Wednesday",
         timing: "09:00 AM – 12:00 PM",
         room: "S-203 (Main Academic Block)",
         seat: "18"
@@ -153,8 +153,8 @@ const PORTAL_DATA = {
         code: "MTH231",
         title: "Linear Algebra",
         credits: "3 (3, 0)",
-        date: "Jan 14, 2027",
-        day: "Thursday",
+        date: "Jan 02, 2027",
+        day: "Saturday",
         timing: "09:00 AM – 12:00 PM",
         room: "C-106 (C-Block)",
         seat: "12"
@@ -163,8 +163,8 @@ const PORTAL_DATA = {
         code: "AIC354",
         title: "Machine Learning Fundamentals",
         credits: "3 (2, 1)",
-        date: "Jan 16, 2027",
-        day: "Saturday",
+        date: "Jan 04, 2027",
+        day: "Monday",
         timing: "09:00 AM – 12:00 PM",
         room: "S-107 (Main Academic Block)",
         seat: "21"
@@ -173,8 +173,8 @@ const PORTAL_DATA = {
         code: "EEE341",
         title: "Introduction to Computer Architecture",
         credits: "3 (2, 1)",
-        date: "Jan 19, 2027",
-        day: "Tuesday",
+        date: "Jan 06, 2027",
+        day: "Wednesday",
         timing: "02:00 PM – 05:00 PM",
         room: "S-204 (Main Academic Block)",
         seat: "09"
@@ -183,8 +183,8 @@ const PORTAL_DATA = {
         code: "CSC303",
         title: "Mobile Application Development",
         credits: "3 (2, 1)",
-        date: "Jan 21, 2027",
-        day: "Thursday",
+        date: "Jan 08, 2027",
+        day: "Friday",
         timing: "09:00 AM – 12:00 PM",
         room: "C-203 (C-Block)",
         seat: "15"
@@ -193,8 +193,8 @@ const PORTAL_DATA = {
         code: "CSC312",
         title: "Theory of Automata",
         credits: "3 (3, 0)",
-        date: "Jan 23, 2027",
-        day: "Saturday",
+        date: "Jan 11, 2027",
+        day: "Monday",
         timing: "09:00 AM – 12:00 PM",
         room: "S-205 (Main Academic Block)",
         seat: "27"
@@ -209,8 +209,8 @@ const PORTAL_DATA = {
         sn: 1,
         subject: "HCI and Computer Graphics",
         teacher: "Faiza Hameed",
-        date: "12 Jan 27",
-        day: "Tue",
+        date: "30 Dec 26",
+        day: "Wed",
         time: "09:00",
         venue: "S203",
         seat: "18"
@@ -219,8 +219,8 @@ const PORTAL_DATA = {
         sn: 2,
         subject: "Linear Algebra",
         teacher: "Zahoor Muhammad",
-        date: "14 Jan 27",
-        day: "Thu",
+        date: "02 Jan 27",
+        day: "Sat",
         time: "09:00",
         venue: "C106",
         seat: "12"
@@ -229,8 +229,8 @@ const PORTAL_DATA = {
         sn: 3,
         subject: "Machine Learning Fundamentals",
         teacher: "Dr. Ahmad Khan",
-        date: "16 Jan 27",
-        day: "Sat",
+        date: "04 Jan 27",
+        day: "Mon",
         time: "09:00",
         venue: "S107",
         seat: "21"
@@ -239,8 +239,8 @@ const PORTAL_DATA = {
         sn: 4,
         subject: "Introduction to Computer Architecture",
         teacher: "Muhammad Aftab",
-        date: "19 Jan 27",
-        day: "Tue",
+        date: "06 Jan 27",
+        day: "Wed",
         time: "14:00",
         venue: "S204",
         seat: "09"
@@ -249,8 +249,8 @@ const PORTAL_DATA = {
         sn: 5,
         subject: "Mobile Application Development",
         teacher: "Dr. Jawad Khan",
-        date: "21 Jan 27",
-        day: "Thu",
+        date: "08 Jan 27",
+        day: "Fri",
         time: "09:00",
         venue: "C203",
         seat: "15"
@@ -259,8 +259,8 @@ const PORTAL_DATA = {
         sn: 6,
         subject: "Theory of Automata",
         teacher: "Laiba Noor",
-        date: "23 Jan 27",
-        day: "Sat",
+        date: "11 Jan 27",
+        day: "Mon",
         time: "09:00",
         venue: "S205",
         seat: "27"

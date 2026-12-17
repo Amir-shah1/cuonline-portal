@@ -52,6 +52,7 @@
                     <th>Timing</th>
                     <th>Room / Hall</th>
                     <th>Seat No</th>
+                    <th>Countdown</th>
                   </tr>
                 </thead>
                 <tbody id="datesheetBody"></tbody>
@@ -67,6 +68,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/portal-loader.js"></script>
+  <script src="js/academic-calendar.js"></script>
   <script src="js/shell.js"></script>
   <script>
     renderPortalShell("Date Sheet", "datesheet");
@@ -75,17 +77,30 @@
     document.getElementById("datesheetSubtitle").textContent = ds.examTitle;
     document.getElementById("datesheetNote").textContent = ds.note;
 
-    document.getElementById("datesheetBody").innerHTML = ds.rows.map(row => `
-      <tr>
-        <td class="fw-semibold text-indigo">${row.code}</td>
-        <td class="fw-medium">${row.title}</td>
-        <td>${row.date}</td>
-        <td>${row.day}</td>
-        <td>${row.timing}</td>
-        <td>${row.room}</td>
-        <td class="fw-semibold">${row.seat}</td>
-      </tr>
-    `).join("");
+    // Countdown + "next exam" highlight (visibility of system status)
+    const today = PortalCalendar.today();
+    const examDay = row => { const d = new Date(row.date); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+    const next = ds.rows.filter(r => examDay(r) >= today).sort((a, b) => examDay(a) - examDay(b))[0];
+
+    document.getElementById("datesheetBody").innerHTML = ds.rows.map(row => {
+      const days = PortalCalendar.daysBetween(today, examDay(row));
+      const barred = String(row.seat).startsWith("Barred");
+      let countdown;
+      if (days < 0) countdown = `<span class="text-secondary small"><i class="bi bi-check2 me-1"></i>Done</span>`;
+      else if (days === 0) countdown = `<span class="status-pill danger">Today</span>`;
+      else countdown = `<span class="status-pill ${days <= 3 ? "danger" : "ok"}">in ${days} day${days === 1 ? "" : "s"}</span>`;
+      return `
+        <tr class="${row === next ? "table-active" : ""}">
+          <td class="fw-semibold text-indigo">${row.code}</td>
+          <td class="fw-medium">${row.title}${row === next ? ` <span class="status-pill warn ms-1">Next exam</span>` : ""}</td>
+          <td class="text-nowrap">${row.date}</td>
+          <td>${row.day}</td>
+          <td class="text-nowrap">${row.timing}</td>
+          <td>${row.room}</td>
+          <td class="fw-semibold ${barred ? "att-danger" : ""}">${row.seat}</td>
+          <td class="text-nowrap">${countdown}</td>
+        </tr>`;
+    }).join("");
   </script>
   <script type="module" src="js/live-sync.js"></script>
 </body>

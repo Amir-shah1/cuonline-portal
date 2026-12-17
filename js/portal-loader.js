@@ -66,7 +66,21 @@
     return Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
-  window.PortalUtil = { attendanceStatus, money, ATTENDANCE_MIN, ATTENDANCE_NEAR, ATTENDANCE_COLORS };
+  // Student photos in assets/images/, keyed by the 3-digit roll number.
+  // Add a student by adding one line. Missing photo → initials are shown.
+  const PROFILE_PHOTOS = {
+    "034": "assets/images/haider.png"
+  };
+  function photoFor(rollNo) {
+    const digits = (String(rollNo).match(/-(\d{3})/) || [])[1];
+    return PROFILE_PHOTOS[digits] || null;
+  }
+
+  function initials(name) {
+    return String(name || "").split(" ").filter(Boolean).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+  }
+
+  window.PortalUtil = { attendanceStatus, money, photoFor, initials, ATTENDANCE_MIN, ATTENDANCE_NEAR, ATTENDANCE_COLORS };
 
   // Default label when no one is signed in.
   PORTAL_DATA.dataSource = { mode: "demo", label: "Demo data (js/data.js)" };
