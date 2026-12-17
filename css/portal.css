@@ -890,3 +890,14 @@ a.attention-item:hover {
 .att-ok { color: var(--accent-green); font-weight: 600; }
 .att-warn { color: #b45309; font-weight: 600; }
 .att-danger { color: var(--accent-crimson); font-weight: 600; }
+
+/* Faculty feedback: the chosen rating stands out clearly */
+#feedbackQuestions .btn-group .btn {
+  font-size: 0.74rem;
+}
+
+#feedbackQuestions .btn-check:checked + .btn {
+  background-color: var(--brand-blue);
+  border-color: var(--brand-blue);
+  color: #ffffff;
+}

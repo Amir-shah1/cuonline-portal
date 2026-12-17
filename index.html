@@ -181,7 +181,7 @@
               </div>
               <div class="panel-body">
                 <nav class="quick-links" aria-label="Quick links">
-                  <a class="quick-link" href="timetable.html"><i class="bi bi-calendar3"></i>Time Table</a>
+                  <a class="quick-link" href="academic-calendar.html"><i class="bi bi-calendar-range"></i>Academic Calendar</a>
                   <a class="quick-link" href="entry-coupon.html"><i class="bi bi-ticket"></i>Entry Coupon</a>
                   <a class="quick-link" href="fee.html"><i class="bi bi-receipt"></i>Fee Challan</a>
                   <a class="quick-link" href="boarding-library.html"><i class="bi bi-book"></i>Library</a>
@@ -202,6 +202,7 @@
   <script src="js/data.js"></script>
   <script src="js/portal-loader.js"></script>
   <script src="js/shell.js"></script>
+  <script src="js/academic-calendar.js"></script>
   <script>
     renderPortalShell("Dashboard", "dashboard");
 
@@ -289,6 +290,12 @@
     const plo = (PORTAL_DATA.obeModule.ploAchievement.attainment || []).filter(v => v !== null && v < 50).length;
     if (plo > 0) {
       attention.push({ level: "warn", icon: "bi-diagram-3", title: `${plo} PLO${plo > 1 ? "s" : ""} below 50%`, detail: "Review your outcome report with your advisor.", href: "obe.html" });
+    }
+    // Faculty feedback: only while the after-midterm window is open
+    const fbWindow = PortalCalendar.feedbackWindow();
+    const fbPending = PORTAL_DATA.coursesModule.summary.length - PORTAL_DATA.feedbackSubmitted.length;
+    if (fbWindow.state === "open" && fbPending > 0) {
+      attention.push({ level: "warn", icon: "bi-chat-square-text", title: `${fbPending} faculty feedback form${fbPending > 1 ? "s" : ""} to fill`, detail: `Open until ${PortalCalendar.format(fbWindow.closes)} · ${fbWindow.daysLeft} day${fbWindow.daysLeft === 1 ? "" : "s"} left.`, href: "courses.html#feedback" });
     }
     const reservations = PORTAL_DATA.boardingLibraryModule.initialReservations.length;
     if (reservations > 0) {

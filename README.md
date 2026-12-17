@@ -13,7 +13,7 @@ Human-Computer Interaction (HCI) & Computer Graphics — Final Lab Project
 ## 1. Project Overview
 
 ### What is this?
-CUOnline (`sis.cuiatd.edu.pk`) is the website COMSATS students use to see their courses, attendance, results, fees and more. We rebuilt its student side as a modern, responsive web portal with **17 screens**: the login page, the dashboard and 15 module pages.
+CUOnline (`sis.cuiatd.edu.pk`) is the website COMSATS students use to see their courses, attendance, results, fees and more. We rebuilt its student side as a modern, responsive web portal with **18 screens**: the login page, the dashboard and 16 module pages.
 
 ### Why did we redesign it?
 The original portal works, but it is hard to use:
@@ -40,7 +40,7 @@ We used **Nielsen's 10 heuristics**, **Shneiderman's 8 golden rules**, **Fitts's
  ┌──────────────────────────────────────────────────────────────────────┐
  │                        BROWSER (the student)                         │
  │                                                                      │
- │   login.html ──► index.html (Dashboard) ──► 15 module pages          │
+ │   login.html ──► index.html (Dashboard) ──► 16 module pages          │
  │                                                                      │
  │   ┌──────────────── Presentation layer ─────────────────┐            │
  │   │ HTML pages · Bootstrap 5 · css/portal.css (design)  │            │
@@ -80,10 +80,12 @@ We used **Nielsen's 10 heuristics**, **Shneiderman's 8 golden rules**, **Fitts's
 ```text
 cuonline-portal/
 ├── login.html, index.html            Sign-in and Dashboard
-├── *.html                            15 module pages (one per menu item)
+├── *.html                            16 module pages (one per menu item)
 ├── css/portal.css                    Colours, spacing, buttons, tables, dashboard
 ├── js/
 │   ├── shell.js                      Sidebar, mobile menu, top bar, toast messages
+│   ├── academic-calendar.js          Fall 2026 dates + feedback window rule
+│   ├── faculty-feedback.js           Faculty Feedback tab (Courses & Marks)
 │   ├── data.js                       Default data (used when signed out)
 │   ├── portal-loader.js              Signed-in student → PORTAL_DATA
 │   ├── live-sync.js                  Background refresh from Firestore
@@ -102,6 +104,7 @@ cuonline-portal/
 | `students` | `SP24-BCS-018` | Profile, password, courses, attendance, results, OBE, fees, scholarships, library reservations, login history |
 | `library_books` | ISBN | Title, author, category, year, status (Available / Reserved / Borrowed) |
 | `portal_config` | `campus_info` | Timetable, date sheet, fee office contact, scholarship programs, grading scale, attendance rule |
+| `faculty_feedback` | auto ID | Anonymous teacher ratings: course, teacher, term, 10 ratings, average, comment, date (no student ID) |
 
 Reserving a book uses a Firestore **transaction**: the book's status and the student's list change together, or not at all.
 
@@ -131,16 +134,16 @@ Every module already reads from one data object, so a university backend (REST A
 ## 4. UI Screens, Flaw Evaluation & Suggested Changes
 
 ### 4.1 Who evaluates which screens
-The 17 screens are split into three balanced groups:
+The 18 screens are split into three equal groups:
 
-| Amir Ali Shah (6) | Haider Tahir (6) | Sadeeque Malik (5) |
+| Amir Ali Shah (6) | Haider Tahir (6) | Sadeeque Malik (6) |
 | :--- | :--- | :--- |
 | Login | OBE (CLO / PLO) | Application Processing |
 | Dashboard | Time Table | Boarding & Library |
 | Student E-Card | Date Sheet | University Clearance |
 | Courses & Marks | Exam Entry Coupon | Mobile App Activation |
 | Course Portal | Fee Challans & History | Settings |
-| Result Card | Scholarships & Sibling | |
+| Result Card | Scholarships & Sibling | Academic Calendar |
 
 ### 4.2 How each group is evaluated
 Every member checks their screens against the **same checklist**, so the findings can be compared:
@@ -183,6 +186,17 @@ Every member checks their screens against the **same checklist**, so the finding
 - **No dead clicks:** the fake `alert()` pop-ups were replaced with honest, non-blocking messages, and print links became real buttons.
 - **Consistent tables:** one header style, typo-free headers ("Deadline", "Upload Date"), and no duplicate columns.
 - **Dashboard (Section 5):** reorganised into four zones by priority.
+- **Academic Calendar (new):** the Fall 2026 notice (CUI/ATD/DR(A)/001) as a page: current teaching week, the next 4 events, and a filter for "My Deadlines", Exams and Results.
+- **Faculty Feedback (new tab in Courses & Marks):**
+
+  | Original portal | Redesign |
+  | :--- | :--- |
+  | Opens one week before finals | Opens the day after midterm week (Nov 07) and closes the day before finals (Dec 29) |
+  | Locks the whole portal until it is filled | Never blocks the portal; a badge and a Dashboard reminder show what's left |
+  | Every answer pre-set to "Good (3)" | Nothing pre-selected; Submit unlocks only when all 10 are rated |
+  | "System ensures privacy" with no detail | Ratings saved without name or roll number (`faculty_feedback`) |
+
+  All dates come from `js/academic-calendar.js`. Add `?date=2026-10-15` to a page URL to demo another day (e.g. feedback still locked).
 
 ---
 

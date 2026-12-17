@@ -139,3 +139,25 @@ export async function reserveBook(studentId, bookId) {
     return reservedBooks;
   }));
 }
+
+// Saves one faculty evaluation. The ratings go to faculty_feedback
+// WITHOUT the student's ID (anonymous for teachers); the student's own
+// record only remembers which courses are done, so a course cannot be
+// rated twice. Both writes succeed together or not at all (batch).
+export async function submitFacultyFeedback(studentId, entry) {
+  const { db, fs } = await getFirestoreDb();
+  const batch = fs.writeBatch(db);
+  batch.set(fs.doc(fs.collection(db, COLLECTIONS.feedback)), {
+    course: entry.course,
+    teacher: entry.teacher,
+    term: entry.term,
+    ratings: entry.ratings,
+    average: entry.average,
+    comment: entry.comment,
+    submittedOn: new Date().toLocaleDateString("en-CA")
+  });
+  batch.update(fs.doc(db, COLLECTIONS.students, studentId), {
+    feedbackSubmitted: fs.arrayUnion(entry.course)
+  });
+  return withTimeout(batch.commit());
+}
